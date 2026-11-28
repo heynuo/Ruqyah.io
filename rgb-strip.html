@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="heynuo-build" content="2026-11-29-rgb-strip-1">
+  <meta name="theme-color" content="#06090e">
+  <meta name="description" content="A colorful, interactive RGB LED strip light for your browser. Switch lighting modes, tune speed, brightness and glow, then go fullscreen for an ambient room wash.">
+  <title>RGB Strip Light &mdash; Ruqyah</title>
+  <link rel="canonical" href="https://heynuo.github.io/Ruqyah.io/rgb-strip.html">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="RGB Strip Light &mdash; Ruqyah">
+  <meta property="og:description" content="A colorful, interactive RGB LED strip light for your browser. Switch lighting modes, tune speed, brightness and glow, then go fullscreen for an ambient room wash.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://heynuo.github.io/Ruqyah.io/rgb-strip.html">
+  <meta property="og:image" content="https://heynuo.github.io/Ruqyah.io/assets/banners/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RGB Strip Light &mdash; Ruqyah">
+  <meta property="og:site_name" content="Ruqyah">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RGB Strip Light &mdash; Ruqyah">
+  <meta name="twitter:description" content="A colorful, interactive RGB LED strip light for your browser. Switch lighting modes, tune speed, brightness and glow, then go fullscreen for an ambient room wash.">
+  <meta name="twitter:image" content="https://heynuo.github.io/Ruqyah.io/assets/banners/og-banner.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20x='8'%20y='42'%20width='84'%20height='16'%20rx='8'%20fill='%23090d13'/%3E%3Ccircle%20cx='28'%20cy='50'%20r='7'%20fill='%23ff2d78'/%3E%3Ccircle%20cx='50'%20cy='50'%20r='7'%20fill='%2300e5ff'/%3E%3Ccircle%20cx='72'%20cy='50'%20r='7'%20fill='%237cff4d'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ink: #f1f5f9;
+      --muted: #93a4b8;
+      --faint: #5f7288;
+      --line: rgba(255, 255, 255, 0.1);
+      --panel: rgba(255, 255, 255, 0.035);
+      --teal: #2dd4bf;
+      --cyan: #22d3ee;
+      --stage-glow: rgba(34, 211, 238, 0.28);
+    }
+
+    html {
+      background: #06090e;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #06090e;
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wall-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(58% 48% at 50% 54%, rgba(34, 211, 238, 0.18) 0%, rgba(34, 211, 238, 0.06) 42%, transparent 72%);
+      transition: background 0.45s linear;
+      will-change: background;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 78%);
+    }
+
+    .back-nav {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      background: rgba(8, 12, 18, 0.68);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-nav:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateX(-2px);
+    }
+
+    .back-nav:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 3px;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 96px 20px 48px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      max-width: 720px;
+      margin: 0 auto 34px;
+      text-align: center;
+    }
+
+    .kicker {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6.4vw, 4.35rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      color: #fff;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(100deg, #ff2d78 4%, #ffb020 30%, #7cff4d 52%, #22d3ee 72%, #8b5cf6 96%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lede {
+      max-width: 560px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .stage {
+      position: relative;
+      overflow: hidden;
+      padding: 16px 16px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 28px;
+      background:
+        radial-gradient(120% 160% at 50% -30%, rgba(255, 255, 255, 0.07) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(16, 22, 32, 0.92) 0%, rgba(7, 10, 15, 0.96) 100%);
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.5),
+        0 0 70px -18px var(--stage-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: box-shadow 0.5s ease;
+    }
+
+    .stage-topline,
+    .stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .stage-topline {
+      padding: 2px 6px 8px;
+    }
+
+    .stage-footer {
+      padding: 4px 6px 0;
+    }
+
+    .live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 10px var(--teal);
+      animation: blink 2.4s ease-in-out infinite;
+    }
+
+    .stage.is-off .live-dot {
+      background: #475569;
+      box-shadow: none;
+      animation: none;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .hex {
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(210px, 31vw, 300px);
+      min-height: 180px;
+    }
+
+    #stripCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .motion-note {
+      color: #d3a94a;
+    }
+
+    .ghost-btn {
+      padding: 5px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .ghost-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .exit-fs {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 5;
+      padding: 8px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 9999px;
+      background: rgba(6, 9, 14, 0.72);
+      color: #fff;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .exit-fs[hidden] {
+      display: none;
+    }
+
+    .panel {
+      margin-top: 20px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--panel);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .panel-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .panel-title h2 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-title p {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .power {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      transition: color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .power svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .power[aria-pressed="true"] {
+      border-color: rgba(45, 212, 191, 0.55);
+      background: rgba(45, 212, 191, 0.14);
+      color: #d7fff9;
+      box-shadow: 0 0 0 5px rgba(45, 212, 191, 0.08), 0 0 30px rgba(45, 212, 191, 0.22);
+    }
+
+    .modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .mode-btn {
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.045);
+      color: #b6c4d4;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mode-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      border-color: transparent;
+      background: linear-gradient(110deg, #5eead4, #22d3ee);
+      color: #041014;
+      box-shadow: 0 0 24px -6px rgba(34, 211, 238, 0.65);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 26px;
+      margin-top: 22px;
+    }
+
+    .control {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .control-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .control-head label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #c6d2df;
+    }
+
+    .control-head output {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--teal);
+      letter-spacing: 0.04em;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      margin: 4px 0;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      margin-top: -6px;
+      border: 2px solid #0b1018;
+      border-radius: 50%;
+      background: #f8fafc;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12), 0 0 16px rgba(34, 211, 238, 0.35);
+      transition: box-shadow 0.2s ease;
+    }
+
+    input[type="range"]:hover::-webkit-slider-thumb {
+      box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.16), 0 0 22px rgba(34, 211, 238, 0.55);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    input[type="range"]::-moz-range-progress {
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(45, 212, 191, 0.55);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #0b1018;
+      border-radius: 50%;
+      background: #f8fafc;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12), 0 0 16px rgba(34, 211, 238, 0.35);
+    }
+
+    .hue-range {
+      background: linear-gradient(90deg, #ff004c 0%, #ffb300 17%, #7cff00 34%, #00ffd5 51%, #008cff 68%, #7a00ff 84%, #ff004c 100%);
+    }
+
+    .presets-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.075);
+    }
+
+    .presets-head h3 {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .preset {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px 7px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.035);
+      color: #b9c6d5;
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .preset:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+    }
+
+    .preset.active {
+      border-color: rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .swatch {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24), 0 0 10px rgba(255, 255, 255, 0.12);
+    }
+
+    .preset[data-preset="cyber"] .swatch { background: linear-gradient(135deg, #00e5ff, #c026d3); }
+    .preset[data-preset="sunset"] .swatch { background: linear-gradient(135deg, #ff8a00, #ff2d78); }
+    .preset[data-preset="ocean"] .swatch { background: linear-gradient(135deg, #38bdf8, #14b8a6); }
+    .preset[data-preset="candy"] .swatch { background: linear-gradient(135deg, #f472b6, #8b5cf6); }
+    .preset[data-preset="emerald"] .swatch { background: linear-gradient(135deg, #a3e635, #10b981); }
+    .preset[data-preset="royal"] .swatch { background: linear-gradient(135deg, #818cf8, #d946ef); }
+
+    .panel-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.075);
+    }
+
+    .panel-foot p {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      line-height: 1.6;
+      letter-spacing: 0.05em;
+      color: var(--faint);
+    }
+
+    .fs-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #d3deea;
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .fs-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+
+    .fs-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .site-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+      padding: 0 4px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .site-foot a {
+      color: #8ea2b7;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(142, 162, 183, 0.3);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .site-foot nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .site-foot a:hover {
+      color: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .stage:fullscreen {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100vw;
+      height: 100vh;
+      padding: 28px;
+      border: 0;
+      border-radius: 0;
+      background: #06090e;
+    }
+
+    .stage:fullscreen .canvas-wrap {
+      height: min(62vh, 560px);
+    }
+
+    .stage:fullscreen .stage-topline,
+    .stage:fullscreen .stage-footer {
+      padding-left: 18px;
+      padding-right: 18px;
+    }
+
+    @media (max-width: 700px) {
+      .shell {
+        padding: 84px 14px 36px;
+      }
+
+      .hero {
+        margin-bottom: 26px;
+      }
+
+      .stage {
+        padding: 12px 10px 10px;
+        border-radius: 22px;
+      }
+
+      .canvas-wrap {
+        height: clamp(190px, 52vw, 250px);
+      }
+
+      .panel {
+        padding: 18px 16px;
+        border-radius: 20px;
+      }
+
+      .controls-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+      }
+
+      .stage-footer {
+        flex-wrap: wrap;
+        row-gap: 6px;
+      }
+
+      .presets-head {
+        margin-top: 20px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .back-nav {
+        top: 12px;
+        left: 12px;
+      }
+
+      .shell {
+        padding-top: 76px;
+      }
+
+      .hero h1 {
+        font-size: 2.45rem;
+      }
+
+      .lede {
+        font-size: 13.5px;
+      }
+
+      .mode-btn {
+        padding: 8px 11px;
+        font-size: 11px;
+      }
+
+      .power {
+        width: 48px;
+        height: 48px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .live-dot {
+        animation: none;
+      }
+
+      .back-nav,
+      .power,
+      .mode-btn,
+      .preset,
+      .fs-btn,
+      .ghost-btn,
+      .wall-glow,
+      .stage {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="back-nav" href="index.html" aria-label="Back to Ruqyah home">&larr; Ruqyah</a>
+  <div class="wall-glow" id="wallGlow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="hero">
+      <p class="kicker">Ambient Lab &middot; 06</p>
+      <h1>RGB <span>Strip Light</span></h1>
+      <p class="lede">A living ribbon of color for the room. Pick a mood, shape the light, and let the strip breathe.</p>
+    </header>
+
+    <section class="stage" id="stage" aria-label="RGB strip light preview">
+      <div class="stage-topline">
+        <span class="live"><span class="live-dot" aria-hidden="true"></span><span id="stageMode">Rainbow Wave</span></span>
+        <span class="hex" id="hexOut">#22D3EE</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="stripCanvas" role="img" aria-label="Animated RGB LED strip in Rainbow Wave mode"></canvas>
+      </div>
+
+      <div class="stage-footer">
+        <span id="ledMeta">72 LEDs &middot; 24-bit color</span>
+        <span class="motion-note" id="motionNote" hidden>Reduced motion &middot; paused</span>
+        <button class="ghost-btn" id="motionBtn" type="button" hidden>Enable motion</button>
+      </div>
+
+      <button class="exit-fs" id="exitFs" type="button" hidden>Exit</button>
+    </section>
+
+    <section class="panel" aria-labelledby="controlsTitle">
+      <div class="panel-head">
+        <div class="panel-title">
+          <h2 id="controlsTitle">Light controls</h2>
+          <p>Live &middot; no uploads &middot; no cookies</p>
+        </div>
+        <button class="power" id="powerBtn" type="button" aria-pressed="true" aria-label="Turn strip light off">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 2.6v8.2"></path>
+            <path d="M6.2 5.6a8 8 0 1 0 11.6 0"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modes" role="group" aria-label="Lighting mode">
+        <button class="mode-btn" type="button" data-mode="rainbow" aria-pressed="true">Rainbow Wave</button>
+        <button class="mode-btn" type="button" data-mode="chase" aria-pressed="false">Color Chase</button>
+        <button class="mode-btn" type="button" data-mode="aurora" aria-pressed="false">Aurora</button>
+        <button class="mode-btn" type="button" data-mode="breathe" aria-pressed="false">Breathe</button>
+        <button class="mode-btn" type="button" data-mode="comet" aria-pressed="false">Comet</button>
+        <button class="mode-btn" type="button" data-mode="duo" aria-pressed="false">Duo Blend</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control">
+          <div class="control-head">
+            <label for="speed">Speed</label>
+            <output id="speedOut" for="speed">1.0&times;</output>
+          </div>
+          <input id="speed" type="range" min="0.2" max="3" step="0.1" value="1">
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="brightness">Brightness</label>
+            <output id="brightnessOut" for="brightness">85%</output>
+          </div>
+          <input id="brightness" type="range" min="10" max="100" step="1" value="85">
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="hue">Base hue</label>
+            <output id="hueOut" for="hue">190&deg;</output>
+          </div>
+          <input class="hue-range" id="hue" type="range" min="0" max="360" step="1" value="190">
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="glow">Room glow</label>
+            <output id="glowOut" for="glow">80%</output>
+          </div>
+          <input id="glow" type="range" min="0" max="100" step="1" value="80">
+        </div>
+      </div>
+
+      <div class="presets-head">
+        <h3>Color presets</h3>
+      </div>
+      <div class="presets" role="group" aria-label="Color presets">
+        <button class="preset" type="button" data-preset="cyber" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Cyber</button>
+        <button class="preset" type="button" data-preset="sunset" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Sunset</button>
+        <button class="preset" type="button" data-preset="ocean" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Ocean</button>
+        <button class="preset" type="button" data-preset="candy" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Candy</button>
+        <button class="preset" type="button" data-preset="emerald" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Emerald</button>
+        <button class="preset" type="button" data-preset="royal" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Royal</button>
+      </div>
+
+      <div class="panel-foot">
+        <p>Tip: press <strong>Space</strong> to toggle power &middot; <strong>F</strong> for ambient mode</p>
+        <button class="fs-btn" id="fullscreenBtn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3"></path>
+            <path d="M16 3h3a2 2 0 0 1 2 2v3"></path>
+            <path d="M8 21H5a2 2 0 0 1-2-2v-3"></path>
+            <path d="M16 21h3a2 2 0 0 0 2-2v-3"></path>
+          </svg>
+          <span id="fsLabel">Ambient mode</span>
+        </button>
+      </div>
+
+      <p class="sr-only" id="status" aria-live="polite"></p>
+    </section>
+
+    <footer class="site-foot">
+      <span>Ruqyah &middot; Ambient Lab</span>
+      <nav aria-label="Footer links">
+        <a href="rainbow.html">RGB divider customizer</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="rss.xml">RSS</a>
+        <a href="end.html">The End</a>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const canvas = document.getElementById('stripCanvas');
+      const ctx = canvas.getContext('2d');
+      const stage = document.getElementById('stage');
+      const wallGlow = document.getElementById('wallGlow');
+      const stageMode = document.getElementById('stageMode');
+      const hexOut = document.getElementById('hexOut');
+      const ledMeta = document.getElementById('ledMeta');
+      const motionNote = document.getElementById('motionNote');
+      const motionBtn = document.getElementById('motionBtn');
+      const status = document.getElementById('status');
+      const powerBtn = document.getElementById('powerBtn');
+      const speed = document.getElementById('speed');
+      const speedOut = document.getElementById('speedOut');
+      const brightness = document.getElementById('brightness');
+      const brightnessOut = document.getElementById('brightnessOut');
+      const hue = document.getElementById('hue');
+      const hueOut = document.getElementById('hueOut');
+      const glow = document.getElementById('glow');
+      const glowOut = document.getElementById('glowOut');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const fsLabel = document.getElementById('fsLabel');
+      const exitFs = document.getElementById('exitFs');
+      const modeBtns = Array.from(document.querySelectorAll('[data-mode]'));
+      const presetBtns = Array.from(document.querySelectorAll('[data-preset]'));
+
+      const MODE_NAMES = {
+        rainbow: 'Rainbow Wave',
+        chase: 'Color Chase',
+        aurora: 'Aurora',
+        breathe: 'Breathe',
+        comet: 'Comet',
+        duo: 'Duo Blend'
+      };
+
+      const PRESETS = {
+        cyber: { hue: 186, hue2: 308, name: 'Cyber' },
+        sunset: { hue: 18, hue2: 330, name: 'Sunset' },
+        ocean: { hue: 198, hue2: 162, name: 'Ocean' },
+        candy: { hue: 320, hue2: 265, name: 'Candy' },
+        emerald: { hue: 142, hue2: 86, name: 'Emerald' },
+        royal: { hue: 262, hue2: 212, name: 'Royal' }
+      };
+
+      const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const state = {
+        on: true,
+        mode: 'rainbow',
+        speed: 1,
+        brightness: 0.85,
+        hue: 190,
+        hue2: 280,
+        glow: 0.8,
+        preset: null,
+        motion: !reduceMotionQuery.matches
+      };
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let ledCount = 72;
+      let lastFrame = 0;
+      let lastTs = 0;
+      let lastGlow = 0;
+      let clock = 0;
+
+      function clamp(value, min, max) {
+        return Math.min(max, Math.max(min, value));
+      }
+
+      function hsvToRgb(h, s, v) {
+        h = ((h % 360) + 360) % 360;
+        const c = v * s;
+        const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+        const m = v - c;
+        let r = 0;
+        let g = 0;
+        let b = 0;
+
+        if (h < 60) {
+          r = c;
+          g = x;
+        } else if (h < 120) {
+          r = x;
+          g = c;
+        } else if (h < 180) {
+          g = c;
+          b = x;
+        } else if (h < 240) {
+          g = x;
+          b = c;
+        } else if (h < 300) {
+          r = x;
+          b = c;
+        } else {
+          r = c;
+          b = x;
+        }
+
+        return [
+          Math.round((r + m) * 255),
+          Math.round((g + m) * 255),
+          Math.round((b + m) * 255)
+        ];
+      }
+
+      function ledColor(index, count, time) {
+        const p = count <= 1 ? 0 : index / (count - 1);
+        const level = state.on ? state.brightness : 0.035;
+
+        switch (state.mode) {
+          case 'rainbow': {
+            return hsvToRgb(p * 360 + time * 46, 0.96, level);
+          }
+          case 'chase': {
+            const head = (time * 0.22) % 1;
+            let distance = Math.abs(p - head);
+            distance = Math.min(distance, 1 - distance);
+            const intensity = Math.max(0, 1 - distance * 7.5);
+            return hsvToRgb(state.hue + distance * 130, 0.92, level * (0.07 + 0.93 * intensity));
+          }
+          case 'aurora': {
+            const h = 165 + 58 * Math.sin(p * 6.2 + time * 0.7) + 34 * Math.sin(p * 13.5 - time * 0.42);
+            const v = 0.52 + 0.4 * Math.sin(p * 8.5 + time * 1.05);
+            return hsvToRgb(h, 0.74, level * clamp(v, 0.08, 1));
+          }
+          case 'breathe': {
+            const pulse = 0.5 + 0.5 * Math.sin(time * 1.45);
+            return hsvToRgb(state.hue + p * 20, 0.86, level * (0.16 + 0.84 * pulse));
+          }
+          case 'comet': {
+            const head1 = (time * 0.18) % 1;
+            const head2 = (1 - head1 + 0.5) % 1;
+            let d1 = Math.abs(p - head1);
+            let d2 = Math.abs(p - head2);
+            d1 = Math.min(d1, 1 - d1);
+            d2 = Math.min(d2, 1 - d2);
+            const g1 = Math.max(0, 1 - d1 * 9);
+            const g2 = Math.max(0, 1 - d2 * 9);
+            const strongest = Math.max(g1, g2);
+            return hsvToRgb(state.hue + (g2 > g1 ? 140 : 0), 0.95, level * (0.05 + 0.95 * strongest));
+          }
+          case 'duo':
+          default: {
+            const mix = 0.5 + 0.5 * Math.sin(p * Math.PI * 2 - time * 0.8);
+            const h = state.hue + (state.hue2 - state.hue) * mix;
+            const v = 0.58 + 0.42 * Math.sin(p * Math.PI + time * 0.9);
+            return hsvToRgb(h, 0.9, level * clamp(v, 0.1, 1));
+          }
+        }
+      }
+
+      function roundRect(context, x, y, w, h, r) {
+        const radius = Math.min(r, h / 2, w / 2);
+        context.beginPath();
+        context.moveTo(x + radius, y);
+        context.arcTo(x + w, y, x + w, y + h, radius);
+        context.arcTo(x + w, y + h, x, y + h, radius);
+        context.arcTo(x, y + h, x, y, radius);
+        context.arcTo(x, y, x + w, y, radius);
+        context.closePath();
+      }
+
+      function draw(time) {
+        if (!width || !height) return;
+
+        ctx.clearRect(0, 0, width, height);
+
+        const stripW = Math.min(width - 36, 980);
+        const x0 = (width - stripW) / 2;
+        const cy = height * 0.52;
+        const housingH = clamp(height * 0.3, 52, 76);
+        const housingY = cy - housingH / 2;
+        const trackH = Math.max(14, housingH * 0.3);
+        const margin = Math.max(16, stripW * 0.022);
+        const usable = stripW - margin * 2;
+        const step = usable / (ledCount - 1);
+
+        ctx.save();
+        roundRect(ctx, x0 - 12, housingY, stripW + 24, housingH, housingH / 2);
+        ctx.fillStyle = '#080b10';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+
+        roundRect(ctx, x0, cy - trackH / 2, stripW, trackH, trackH / 2);
+        ctx.fillStyle = '#030507';
+        ctx.fill();
+
+        const colors = [];
+        let sumR = 0;
+        let sumG = 0;
+        let sumB = 0;
+
+        for (let i = 0; i < ledCount; i += 1) {
+          const color = ledColor(i, ledCount, time);
+          colors.push(color);
+          sumR += color[0];
+          sumG += color[1];
+          sumB += color[2];
+        }
+
+        const avgR = Math.round(sumR / ledCount);
+        const avgG = Math.round(sumG / ledCount);
+        const avgB = Math.round(sumB / ledCount);
+
+        const gradient = ctx.createLinearGradient(x0 + margin, 0, x0 + stripW - margin, 0);
+        const stopStep = Math.max(1, Math.floor(ledCount / 12));
+        for (let i = 0; i < ledCount; i += stopStep) {
+          gradient.addColorStop(i / (ledCount - 1), `rgb(${colors[i].join(',')})`);
+        }
+        gradient.addColorStop(1, `rgb(${colors[ledCount - 1].join(',')})`);
+
+        ctx.save();
+        ctx.shadowColor = `rgba(${avgR}, ${avgG}, ${avgB}, ${0.8 * state.brightness})`;
+        ctx.shadowBlur = 34;
+        roundRect(ctx, x0 + margin, cy - 4, usable, 8, 4);
+        ctx.fillStyle = gradient;
+        ctx.globalAlpha = state.on ? 1 : 0.22;
+        ctx.fill();
+        ctx.restore();
+
+        const radius = clamp(step * 0.36, 2.6, 7);
+
+        for (let i = 0; i < ledCount; i += 1) {
+          const x = x0 + margin + i * step;
+          const color = colors[i];
+          const peak = Math.max(color[0], color[1], color[2]) / 255;
+
+          ctx.beginPath();
+          ctx.arc(x, cy, radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgb(${color[0]}, ${color[1]}, ${color[2]})`;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(x - radius * 0.18, cy - radius * 0.22, radius * 0.34, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${0.55 * peak})`;
+          ctx.fill();
+        }
+
+        const reflection = ctx.createLinearGradient(0, housingY + housingH, 0, housingY + housingH + 74);
+        reflection.addColorStop(0, `rgba(${avgR}, ${avgG}, ${avgB}, 0.16)`);
+        reflection.addColorStop(1, `rgba(${avgR}, ${avgG}, ${avgB}, 0)`);
+        ctx.fillStyle = reflection;
+        ctx.fillRect(x0, housingY + housingH, stripW, 74);
+
+        const now = performance.now();
+        if (now - lastGlow > 120) {
+          lastGlow = now;
+          const alpha = (state.on ? 0.24 : 0.04) * state.glow * (0.45 + state.brightness * 0.55);
+          wallGlow.style.background = `radial-gradient(58% 48% at 50% 54%, rgba(${avgR}, ${avgG}, ${avgB}, ${alpha}) 0%, rgba(${avgR}, ${avgG}, ${avgB}, ${alpha * 0.34}) 42%, transparent 72%)`;
+          stage.style.setProperty('--stage-glow', `rgba(${avgR}, ${avgG}, ${avgB}, ${state.on ? 0.3 * state.glow : 0.04})`);
+
+          const middle = colors[Math.floor(ledCount / 2)];
+          hexOut.textContent = `#${middle.map((value) => value.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+        }
+      }
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(300, Math.round(rect.width));
+        height = Math.max(170, Math.round(rect.height));
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ledCount = clamp(Math.floor(width / 13), 36, 110);
+        ledMeta.textContent = `${ledCount} LEDs · 24-bit color`;
+        draw(clock);
+      }
+
+      function frame(timestamp) {
+        window.requestAnimationFrame(frame);
+
+        if (!lastTs) lastTs = timestamp;
+        const delta = Math.min(0.05, (timestamp - lastTs) / 1000);
+        lastTs = timestamp;
+
+        if (state.on && state.motion) {
+          clock += delta * state.speed;
+        }
+
+        if (timestamp - lastFrame < 33) return;
+        lastFrame = timestamp;
+        draw(clock);
+      }
+
+      function announce(message) {
+        status.textContent = '';
+        window.setTimeout(() => {
+          status.textContent = message;
+        }, 30);
+      }
+
+      function syncUI() {
+        modeBtns.forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.mode === state.mode));
+        });
+
+        presetBtns.forEach((button) => {
+          const isActive = button.dataset.preset === state.preset;
+          button.classList.toggle('active', isActive);
+          button.setAttribute('aria-pressed', String(isActive));
+        });
+
+        powerBtn.setAttribute('aria-pressed', String(state.on));
+        powerBtn.setAttribute('aria-label', state.on ? 'Turn strip light off' : 'Turn strip light on');
+        stage.classList.toggle('is-off', !state.on);
+        stageMode.textContent = state.on ? MODE_NAMES[state.mode] : 'Lights off';
+        canvas.setAttribute(
+          'aria-label',
+          state.on
+            ? `Animated RGB LED strip in ${MODE_NAMES[state.mode]} mode`
+            : 'RGB LED strip with the lights off'
+        );
+      }
+
+      function setMode(mode) {
+        if (!MODE_NAMES[mode]) return;
+        state.mode = mode;
+        state.preset = null;
+        syncUI();
+        draw(clock);
+        announce(`${MODE_NAMES[mode]} mode selected.`);
+      }
+
+      function setPreset(name) {
+        const preset = PRESETS[name];
+        if (!preset) return;
+        state.hue = preset.hue;
+        state.hue2 = preset.hue2;
+        state.preset = name;
+        state.mode = 'duo';
+        hue.value = String(preset.hue);
+        hueOut.textContent = `${preset.hue}°`;
+        syncUI();
+        draw(clock);
+        announce(`${preset.name} preset applied with Duo Blend.`);
+      }
+
+      function setPower(on) {
+        state.on = on;
+        syncUI();
+        draw(clock);
+        announce(on ? 'Strip light on.' : 'Strip light off.');
+      }
+
+      modeBtns.forEach((button) => {
+        button.addEventListener('click', () => setMode(button.dataset.mode));
+      });
+
+      presetBtns.forEach((button) => {
+        button.addEventListener('click', () => setPreset(button.dataset.preset));
+      });
+
+      powerBtn.addEventListener('click', () => setPower(!state.on));
+
+      speed.addEventListener('input', () => {
+        state.speed = parseFloat(speed.value);
+        speedOut.textContent = `${state.speed.toFixed(1)}×`;
+        draw(clock);
+      });
+
+      brightness.addEventListener('input', () => {
+        state.brightness = parseInt(brightness.value, 10) / 100;
+        brightnessOut.textContent = `${brightness.value}%`;
+        draw(clock);
+      });
+
+      hue.addEventListener('input', () => {
+        state.hue = parseInt(hue.value, 10);
+        state.hue2 = (state.hue + 90) % 360;
+        state.preset = null;
+        hueOut.textContent = `${state.hue}°`;
+        syncUI();
+        draw(clock);
+      });
+
+      glow.addEventListener('input', () => {
+        state.glow = parseInt(glow.value, 10) / 100;
+        glowOut.textContent = `${glow.value}%`;
+        draw(clock);
+      });
+
+      motionBtn.addEventListener('click', () => {
+        state.motion = true;
+        motionBtn.hidden = true;
+        motionNote.hidden = true;
+        announce('Animation enabled.');
+      });
+
+      fullscreenBtn.addEventListener('click', async () => {
+        try {
+          if (!document.fullscreenElement) {
+            await stage.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch (error) {
+          announce('Fullscreen is not available in this browser.');
+        }
+      });
+
+      exitFs.addEventListener('click', async () => {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+        } catch (error) {
+          announce('Could not exit fullscreen.');
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        const isFullscreen = Boolean(document.fullscreenElement);
+        fullscreenBtn.setAttribute('aria-pressed', String(isFullscreen));
+        fsLabel.textContent = isFullscreen ? 'Exit ambient mode' : 'Ambient mode';
+        exitFs.hidden = !isFullscreen;
+        window.setTimeout(resize, 80);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        const target = event.target;
+        if (target && typeof target.closest === 'function' && target.closest('input, button, select, textarea, a')) return;
+        if (event.code === 'Space') {
+          event.preventDefault();
+          setPower(!state.on);
+        } else if (event.key.toLowerCase() === 'f') {
+          fullscreenBtn.click();
+        }
+      });
+
+      canvas.addEventListener('dblclick', () => setPower(!state.on));
+
+      if (reduceMotionQuery.matches) {
+        motionNote.hidden = false;
+        motionBtn.hidden = false;
+      }
+
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(resize).observe(canvas);
+      } else {
+        window.addEventListener('resize', resize);
+      }
+
+      syncUI();
+      resize();
+      window.requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

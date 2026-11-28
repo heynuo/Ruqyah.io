@@ -27,6 +27,7 @@ const PRECACHE_URLS = [
   'end.html',
   'privacy.html',
   'rainbow.html',
+  'rgb-strip.html',
   '404.html',
   'manifest.json',
   'rss.xml',
