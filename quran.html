@@ -7,7 +7,7 @@
   <meta content="web_standard" name="shell-type">
   <meta name="theme-color" content="#005c55">
   <meta name="color-scheme" content="light dark">
-  <meta name="heynuo-build" content="2026-11-19-perf-fast-1">
+  <meta name="heynuo-build" content="2026-11-24-posters-a11y-2">
 
   <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
   <script>
@@ -117,14 +117,14 @@
   <link rel="dns-prefetch" href="https://cdn.islamic.network">
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <!-- Shared Design System Tokens (Light / Dark / Sepia) -->
-  <link rel="stylesheet" href="css/shared-layout.css?v=2026-11-19-perf-fast-1">
+  <link rel="stylesheet" href="css/shared-layout.css?v=2026-11-24-posters-a11y-2">
 
-  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-11-19-perf-fast-1">
+  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-11-24-posters-a11y-2">
 
   <!-- Qur'an is a Light Luminous Glow Stylesheet -->
-  <link rel="stylesheet" href="css/quran-light.css?v=2026-11-19-perf-fast-1">
+  <link rel="stylesheet" href="css/quran-light.css?v=2026-11-24-posters-a11y-2">
   <script defer src="js/r2-config.js"></script>
-  <script defer src="js/r2-media.js?v=2026-11-19-perf-fast-1"></script>
+  <script defer src="js/r2-media.js?v=2026-11-24-posters-a11y-2"></script>
 </head>
 
 <body class="bg-bg-canvas font-body-article text-on-surface antialiased min-h-screen flex flex-col pb-32 transition-colors duration-200">
@@ -336,6 +336,22 @@
         </div>
       </section>
 
+      <!-- Spiritual Reflection Block: Light to Darkness -->
+      <section aria-labelledby="reflection-light-darkness-title" class="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-8 pb-space-lg">
+        <div class="quran-light-card relative overflow-hidden rounded-2xl border border-subtle bg-surface-container-lowest shadow-md p-6 sm:p-8 lg:p-10 text-center flex flex-col items-center justify-center gap-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary quran-light-icon" aria-hidden="true">brightness_medium</span>
+            <span class="font-caption-meta text-caption-meta text-primary font-semibold tracking-wider uppercase">Spiritual Reflection</span>
+          </div>
+          <div class="quran-light-title-wrap items-center text-center max-w-3xl">
+            <h3 class="font-heading-section text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-on-surface quran-light-title uppercase" id="reflection-light-darkness-title" data-reflection="EVERTHING IS IN BEETWEEN LIGHT TO DARKNESS">
+              Everything is in between <span class="quran-light-glow-word">light</span> to darkness
+            </h3>
+            <div class="quran-light-beam mx-auto" style="transform-origin: center center;" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
       <!-- 114 Surahs Directory Grid & Fast Search -->
       <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-8 py-space-xl">
         <!-- Filter Chrome -->
@@ -377,7 +393,7 @@
           <!-- Quick Fast Search Box with Keyboard Shortcut -->
           <div class="relative w-full">
             <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline/80 text-[18px] pointer-events-none">search</span>
-            <input class="w-full pl-10 pr-16 py-2.5 rounded-lg bg-surface border border-border-subtle text-on-surface font-body-article text-[13px] placeholder:text-outline/70 focus:outline-none focus:ring-1 focus:ring-primary shadow-sm transition-all" id="surah-search-input" placeholder="Search by Surah name, number 1-114, Arabic e.g. الفاتحة, or English meaning..." type="text" autocomplete="off" spellcheck="false">
+            <input class="w-full pl-10 pr-16 py-2.5 rounded-lg bg-surface border border-border-subtle text-on-surface font-body-article text-[13px] placeholder:text-outline/70 focus:outline-none focus:ring-1 focus:ring-primary shadow-sm transition-all" id="surah-search-input" aria-label="Search surahs by name, number, Arabic text, or English meaning" placeholder="Search by Surah name, number 1-114, Arabic e.g. الفاتحة, or English meaning..." type="text" autocomplete="off" spellcheck="false">
             <button id="surah-search-clear" type="button" class="hidden absolute right-9 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full hover:bg-surface-container flex items-center justify-center text-outline/80 hover:text-on-surface transition-colors cursor-pointer" aria-label="Clear search input">✕</button>
             <div class="absolute right-3.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5 pointer-events-none">
               <span id="search-result-count" class="font-code-mono text-[11px] text-on-surface-variant hidden" role="status" aria-live="polite" aria-atomic="true"></span>
@@ -4385,6 +4401,6 @@
   <script src="js/script.js" defer></script>
   <script src="js/quran-page.js" defer></script>
   <!-- Shared Layout: Header, Footer, Theme Switcher -->
-  <script src="js/shared-layout.js?v=2026-11-19-perf-fast-1"></script>
+  <script src="js/shared-layout.js?v=2026-11-24-posters-a11y-2"></script>
 </body>
 </html>

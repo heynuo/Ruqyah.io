@@ -7,7 +7,7 @@
   <meta name="shell-type" content="web_standard">
   <meta name="theme-color" content="#005c55">
   <meta name="color-scheme" content="light dark">
-  <meta name="heynuo-build" content="2026-11-19-perf-fast-1">
+  <meta name="heynuo-build" content="2026-11-24-posters-a11y-2">
 
   <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
   <script>
@@ -76,9 +76,9 @@
   <link rel="dns-prefetch" href="https://everyayah.com">
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <!-- Shared Design System Tokens (Light / Dark / Sepia) -->
-  <link rel="stylesheet" href="css/shared-layout.css?v=2026-11-19-perf-fast-1">
+  <link rel="stylesheet" href="css/shared-layout.css?v=2026-11-24-posters-a11y-2">
 
-  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-11-19-perf-fast-1">
+  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-11-24-posters-a11y-2">
 
   <style>
     .is-playing-card {
@@ -115,7 +115,7 @@
     }
   </style>
   <script defer src="js/r2-config.js"></script>
-  <script defer src="js/r2-media.js?v=2026-11-19-perf-fast-1"></script>
+  <script defer src="js/r2-media.js?v=2026-11-24-posters-a11y-2"></script>
 </head>
 
 <body class="bg-bg-canvas font-body-article text-on-surface antialiased min-h-screen flex flex-col pb-32 transition-colors duration-200">
@@ -496,7 +496,7 @@
         <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5">
           <div class="relative flex-1">
             <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
-            <input id="corpusSearchInput" name="q" class="w-full pl-9 pr-24 py-1.5 bg-surface text-on-surface text-xs rounded border border-outline-variant/50 focus:outline-none focus:ring-1 focus:ring-primary shadow-2xs" placeholder="Search 108 verses by Surah name, verse (e.g. 2:255), Arabic text, topic, or source..." type="search" autocomplete="off" spellcheck="false">
+            <input id="corpusSearchInput" name="q" class="w-full pl-9 pr-24 py-1.5 bg-surface text-on-surface text-xs rounded border border-outline-variant/50 focus:outline-none focus:ring-1 focus:ring-primary shadow-2xs" aria-label="Search verses by surah name, verse reference, Arabic text, topic, or source" placeholder="Search 108 verses by Surah name, verse (e.g. 2:255), Arabic text, topic, or source..." type="search" autocomplete="off" spellcheck="false">
             <span id="verseCountBadge" class="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-xs text-primary font-semibold">108 shown</span>
           </div>
 
@@ -860,7 +860,7 @@
   </div>
 
   <!-- Shared Layout: Inject the navigation before the heavier verse data and rendering scripts. -->
-  <script src="js/shared-layout.js?v=2026-11-19-perf-fast-1"></script>
+  <script src="js/shared-layout.js?v=2026-11-24-posters-a11y-2"></script>
 
   <!-- LOAD DATA & CLIENT INTERACTIVITY SCRIPT -->
   <script src="js/data/master-verses-data.js"></script>

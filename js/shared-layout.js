@@ -109,7 +109,7 @@
     <div class="flex items-center gap-2 sm:gap-space-sm">
       <!-- Search Button Trigger -->
       <button id="navSearchBtn" type="button" title="Search the archive (${searchShortcutLabel})"
-        aria-label="Search the archive" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"
+        aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"
         class="header-search-trigger flex items-center rounded-lg border border-border-subtle bg-surface-container-low text-on-surface-variant cursor-pointer">
         <span aria-hidden="true" class="material-symbols-outlined text-[17px] text-primary">search</span>
         <span class="header-search-label hidden sm:inline font-ui-interactive">Search</span>
@@ -137,10 +137,10 @@
   <!-- Mobile Navigation Drawer -->
   <nav id="heynuo-mobile-nav" class="lg:hidden absolute top-14 left-0 right-0 bg-surface shadow-xl border-t border-b border-border-subtle px-4 py-3 z-50" aria-label="Mobile Navigation" aria-hidden="true" inert>
     <div class="mb-3 pt-1">
-      <button id="mobileNavSearchBtn" aria-label="Search the archive" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="Search the archive (${searchShortcutLabel})" class="w-full min-h-[44px] flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container-low text-on-surface-variant text-xs font-ui-interactive border border-border-subtle cursor-pointer" type="button">
+      <button id="mobileNavSearchBtn" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="Search the archive (${searchShortcutLabel})" class="w-full min-h-[44px] flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container-low text-on-surface-variant text-xs font-ui-interactive border border-border-subtle cursor-pointer" type="button">
         <span class="flex items-center gap-2">
           <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">search</span>
-          <span>Search the archive...</span>
+          <span>Search the archive</span>
         </span>
         <kbd class="px-1.5 py-0.5 rounded text-[10px] bg-surface border border-border-subtle font-code-mono">${searchShortcutLabel}</kbd>
       </button>

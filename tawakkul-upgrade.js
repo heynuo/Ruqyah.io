@@ -283,6 +283,7 @@
   }
 
   audio.addEventListener('ended', finishVideo);
+  window.addEventListener('ruqyah:tawakkul:finished', finishVideo);
 
   playBtn.addEventListener('click', () => {
     hasStarted = true;
@@ -297,14 +298,6 @@
 
   scrubber.addEventListener('input', () => {
     finished = false;
-  });
-
-  /* Audio filename fallback (dot vs underscore) */
-  audio.addEventListener('error', () => {
-    if (!audio.dataset.retry) {
-      audio.dataset.retry = '1';
-      audio.src = window.r2MediaUrl('assets/audio/audio_6af41204e4ea39.02321364.mp3');
-    }
   });
 
   window.RuqyahTawakkulEffects = fx;

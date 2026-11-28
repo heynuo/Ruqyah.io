@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="heynuo-build" content="2026-11-19-perf-fast-1">
+  <meta name="heynuo-build" content="2026-11-24-posters-a11y-2">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Tawakkul — A Cinematic Reflection | Ruqyah</title>
   <meta name="description"
@@ -63,7 +63,6 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      user-select: none;
     }
 
     .sr-only {
@@ -300,7 +299,15 @@
       }
 
       #audio-status {
-        display: none;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
 
       .hide-hint {
@@ -2262,6 +2269,40 @@
       background: rgba(10, 17, 18, 0.88);
     }
 
+    @media (min-width: 769px) and (max-width: 1024px) {
+      #controls {
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        padding: 6px 8px;
+        border-radius: 18px;
+      }
+
+      #controls .btn {
+        padding: 5px 8px;
+      }
+
+      #controls #scrubber {
+        width: 120px;
+        min-width: 88px;
+        flex: 0 1 120px;
+      }
+
+      #controls #control-eq,
+      #controls .hide-hint {
+        display: none;
+      }
+      #controls #audio-status {
+        flex: 0 1 112px;
+        max-width: 112px;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
     @media (max-width: 768px) {
       .back-to-archive {
         top: calc(10px + env(safe-area-inset-top, 0px));
@@ -2400,10 +2441,21 @@
       body.is-embedded #controls #ratio-btn,
       body.is-embedded #controls #fullscreen-btn,
       body.is-embedded #controls #upload-label,
-      body.is-embedded #controls #audio-status,
       body.is-embedded #controls .control-eq,
       body.is-embedded #controls .hide-hint {
         display: none !important;
+      }
+
+      body.is-embedded #controls #audio-status {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
 
       body.is-embedded #controls #scrubber {
@@ -2430,7 +2482,7 @@
     }
   </style>
   <script defer src="js/r2-config.js"></script>
-  <script defer src="js/r2-media.js?v=2026-11-19-perf-fast-1"></script>
+  <script defer src="js/r2-media.js?v=2026-11-24-posters-a11y-2"></script>
 </head>
 
 <body>
@@ -2454,13 +2506,13 @@
 
   <!-- Drag & Drop Audio Banner -->
   <div id="drop-banner">
-    <div>📥 Drop <code>audio_6af41204e4ea39.02321364.mp3</code> Here</div>
+    <div>📥 Drop <code>Tawakkul.mp3</code> Here</div>
     <div style="font-size:15px;font-weight:500;color:#93c5fd;">It will be saved inside your browser storage
       automatically</div>
   </div>
 
   <!-- Top Control Bar (Press H to hide) -->
-  <div id="controls">
+  <div id="controls" role="group" aria-label="Reflection playback controls">
     <button type="button" id="play-btn" class="btn primary" aria-label="Play or pause reflection" aria-pressed="false">▶ Play</button>
     <button type="button" id="seek-back-btn" class="btn" title="Rewind 5 seconds" aria-label="Rewind 5s"><span aria-hidden="true">↺</span> 5s</button>
     <button type="button" id="seek-fwd-btn" class="btn" title="Forward 5 seconds" aria-label="Forward 5s">5s <span aria-hidden="true">↻</span></button>
@@ -2472,19 +2524,19 @@
       <span class="eq-bar"></span>
       <span class="eq-bar"></span>
     </div>
-    <input id="scrubber" type="range" min="0" max="50.83" step="0.02" value="0" aria-label="Timeline position">
+    <input id="scrubber" type="range" min="0" max="50.4533" step="0.02" value="0" aria-label="Timeline position">
     <span id="time-display">00:00 / 00:50</span>
     <button type="button" id="ratio-btn" class="btn" title="Switch aspect ratio">16:9 Wide</button>
     <button type="button" id="fullscreen-btn" class="btn" title="Toggle fullscreen" aria-label="Toggle fullscreen"><span aria-hidden="true">⛶</span>
       Fullscreen</button>
-    <button type="button" class="btn" id="upload-label">🎵 Audio</button>
+    <button type="button" class="btn" id="upload-label" aria-label="Add narration audio" aria-controls="audio-upload" title="Add or replace the narration track">🎵 Add audio</button>
     <input id="audio-upload" type="file" accept="audio/*" style="display:none">
-    <span id="audio-status">MP3 Ready</span>
+    <span id="audio-status" role="status" aria-live="polite" aria-atomic="true">Loading Tawakkul.mp3</span>
     <span class="hide-hint" style="font-size:11px;color:#9ca3af;">Press <b>H</b> to hide</span>
   </div>
 
   <!-- Audio Element (auto-checks local file + IndexedDB) -->
-  <audio id="audio-player" data-media-src="assets/audio/audio_6af41204e4ea39.02321364.mp3" preload="none" data-media-eager></audio>
+  <audio id="audio-player" data-media-src="assets/audio/Tawakkul.mp3" preload="metadata" data-media-eager></audio>
 
   <!-- Main Viewport -->
   <main id="stage-wrapper" class="ratio-16-9" aria-label="Tawakkul animated reflection">
@@ -2750,9 +2802,9 @@
               <div style="display:flex;flex-direction:column;gap:8px;">
                 <span class="np-red-tag">A PROPHETIC TEACHING</span>
                 <div class="np-big-head" id="np-type-1">THE PROPHET ﷺ TAUGHT</div>
-                <div class="np-deck">If all creation gathered to benefit you—</div>
+                <div class="np-deck">If everyone in the world joined together to benefit you—</div>
                 <div class="np-cols-2">
-                  <p>—you would receive only what Allah had already decreed for you.</p>
+                  <p>—they could not benefit you beyond what Allah had decreed for you.</p>
                   <p>We take the available means, while knowing that their outcomes are not independent of Allah.</p>
                 </div>
               </div>
@@ -2770,7 +2822,7 @@
               <div style="display:flex;flex-direction:column;gap:8px;">
                 <span class="np-red-tag">MATCH REPORT</span>
                 <div class="np-big-head" id="np-type-2">NAHI POHANCHA SAKTE!</div>
-                <div class="np-deck">Benefit cannot reach you beyond what Allah has decreed.</div>
+                <div class="np-deck">Benefit reaches you only by Allah's decree.</div>
                 <div class="np-cols-2">
                   <p>People and resources may help, but none controls the outcome independently.</p>
                   <p>Take the means; place your trust in Allah.</p>
@@ -3018,8 +3070,8 @@
     const stageAmbient = document.getElementById('stage-ambient');
     const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
-    const BASE_DURATION = 50.83;
-    let TOTAL_DURATION = 50.83;
+    const BASE_DURATION = 50.4533;
+    let TOTAL_DURATION = 50.4533;
 
     let isPlaying = false;
     let currentTime = 0;
@@ -3028,12 +3080,21 @@
     let synthStart = 0;
     let lastTypedTick = 0;
     let animationFrameId = null;
+    let completionEventFired = false;
 
     /* ==========================================================
        1. INDEXED-DB PERSISTENT AUDIO STORAGE
        ========================================================== */
     const DB_NAME = 'TawakkulVideoAudioDB';
     const STORE_NAME = 'audioFiles';
+    let audioSourceName = 'Tawakkul.mp3';
+
+    function setAudioActionState(hasAudio) {
+      uploadLabel.classList.toggle('success', hasAudio);
+      uploadLabel.textContent = hasAudio ? '✓ Replace audio' : '🎵 Add audio';
+      uploadLabel.setAttribute('aria-label', hasAudio ? 'Replace narration audio' : 'Add narration audio');
+      uploadLabel.title = hasAudio ? 'Replace the narration track' : 'Add a narration track';
+    }
 
     function openAudioDB() {
       return new Promise((resolve, reject) => {
@@ -3073,21 +3134,25 @@
 
     loadAudioFromDB().then((blob) => {
       if (blob) {
+        audioSourceName = 'Saved audio';
         audio.src = URL.createObjectURL(blob);
-        uploadLabel.classList.add('success');
-        uploadLabel.textContent = '✔ Audio Embedded';
-        audioStatus.textContent = 'MP3 Loaded (Saved)';
+        setAudioActionState(true);
+        audioStatus.textContent = 'Saved narration loaded';
       }
     });
 
     function attachAudioFile(file) {
       if (!file) return;
+      if (!file.type.startsWith('audio/') && !/\.(?:mp3|wav|ogg|m4a|aac|flac|webm)$/i.test(file.name)) {
+        audioStatus.textContent = 'Choose an audio file to replace this track';
+        return;
+      }
+      audioSourceName = file.name;
       saveAudioToDB(file);
       const url = URL.createObjectURL(file);
       audio.src = url;
-      uploadLabel.classList.add('success');
-      uploadLabel.textContent = '✔ Audio Embedded';
-      audioStatus.textContent = file.name.slice(0, 18);
+      setAudioActionState(true);
+      audioStatus.textContent = `Loading ${file.name.slice(0, 18)}`;
       currentTime = 0;
       audio.currentTime = 0;
       initWebAudio();
@@ -3108,14 +3173,23 @@
 
     audio.addEventListener('loadedmetadata', () => {
       if (isFinite(audio.duration) && audio.duration > 5) {
+        setAudioActionState(true);
         TOTAL_DURATION = audio.duration;
         scrubber.max = TOTAL_DURATION;
-        renderFrame(Math.min(currentTime, TOTAL_DURATION));
-        audioStatus.textContent = 'MP3 Ready';
+        currentTime = Math.min(currentTime, Math.max(0, TOTAL_DURATION - 0.05));
+        scrubber.value = currentTime;
+        renderFrame(currentTime);
+        if (!isPlaying) audioStatus.textContent = `${audioSourceName} ready`;
       }
     });
     audio.addEventListener('error', () => {
-      audioStatus.textContent = 'MP3 not found — use 🎵 button';
+      const failedSource = audio.currentSrc;
+      window.setTimeout(() => {
+        // r2-media.js may be switching from a missing remote copy to the local track.
+        if (audio.currentSrc !== failedSource || audio.readyState >= HTMLMediaElement.HAVE_METADATA) return;
+        setAudioActionState(false);
+        audioStatus.textContent = 'Narration unavailable. Use Add audio to choose a track.';
+      }, 0);
     });
 
     audioUpload.addEventListener('change', (e) => attachAudioFile(e.target.files[0]));
@@ -3213,24 +3287,25 @@
     }
 
     /* ==========================================================
-       3. TRUE REAL-TIME SUBTITLES (0.00s - 50.83s)
+       3. TRUE REAL-TIME SUBTITLES (0.00s - 50.45s)
        ========================================================== */
+    const CUTS = [3.35, 8.45, 16.60, 23.45, 34.85, 37.35, 41.65, 46.25];
     const subtitles = [
-      { start: 0.00, end: 3.35, urdu: "صرف اللہ ہی پر توکل رکھیں", eng: "A reflection: trust Allah alone." },
-      { start: 3.35, end: 6.80, urdu: "آج ہمارا توکل جو ہے وہ مادی اسباب و وسائل پر ہے", eng: "Today, we place our reliance on material means and resources—" },
-      { start: 6.80, end: 8.45, urdu: "اللّٰہ کو بھول گئے!", eng: "—and have forgotten Allah." },
-      { start: 8.45, end: 11.00, urdu: "اللّٰہ تعالیٰ مسبب الاسباب ہے", eng: "Allah is the One who brings every cause to fruition." },
-      { start: 11.00, end: 16.60, urdu: "ہمارا جو ایمان ہے وہ تو یہ ہے کہ لا حول ولا قوۃ الا باللّٰہ", eng: "Our faith is: there is no power or strength except through Allah." },
-      { start: 16.60, end: 20.95, urdu: "کوئی طاقت نہیں ہے نہ خیر کی نہ شر کی جب تک کہ اذنِ رب نہ ہو", eng: "No power for good or harm acts except by the Lord's permission." },
-      { start: 20.95, end: 23.45, urdu: "اللّٰہ نہ چاہے تو کچھ نہیں ہو سکتا", eng: "Nothing can happen unless Allah wills it." },
-      { start: 23.45, end: 28.45, urdu: "حضور ﷺ نے فرمایا: اگر تمام دنیا کے انسان مل کر تمہیں کوئی فائدہ پہنچانا چاہیں", eng: "The Prophet ﷺ taught: if all creation gathered to benefit you—" },
-      { start: 28.45, end: 31.35, urdu: "نہیں پہنچا سکتے! اگر اللّٰہ کا اذن نہیں ہے", eng: "—you would receive only what Allah had already decreed for you." },
-      { start: 31.35, end: 34.85, urdu: "نہ نقصان نہ فائدہ — جب تک کہ اللّٰہ کا اذن نہ ہو", eng: "And they could harm you only with what Allah had decreed for you." },
-      { start: 34.85, end: 37.35, urdu: "گویا کہ مسبب الاسباب ہے اصل میں", eng: "Allah alone is the true Originator of all causes." },
-      { start: 37.35, end: 39.60, urdu: "جس کے ہاتھ میں اختیارِ مطلق ہے", eng: "All sovereignty belongs to Allah." },
-      { start: 39.60, end: 41.65, urdu: "یہ اسباب تو ظاہری ہیں", eng: "These means are real; their outcomes are not independent of Allah." },
-      { start: 41.65, end: 46.25, urdu: "ان کے نتائج نکلتے ہیں اگر اللّٰہ چاہے تو نکلیں گے ورنہ نہیں", eng: "Outcomes unfold only when Allah wills; otherwise, they do not." },
-      { start: 46.25, end: 50.83, urdu: "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ", eng: "Sufficient for me is Allah; there is no deity except Him. On Him I have relied, and He is the Lord of the Great Throne." }
+      { start: 0.00, end: 3.50, urdu: "صرف اللہ ہی پر توکل رکھیں", eng: "A reflection: trust Allah alone." },
+      { start: 3.50, end: 7.78, urdu: "آج ہمارا توکل جو ہے وہ مادی اسباب و وسائل پر ہے", eng: "Today, we place our reliance on material means and resources—" },
+      { start: 7.78, end: 9.20, urdu: "اللّٰہ کو بھول گئے!", eng: "—and have forgotten Allah." },
+      { start: 9.20, end: 11.80, urdu: "اللّٰہ تعالیٰ مسبب الاسباب ہے", eng: "Allah is the Causer of all causes." },
+      { start: 11.80, end: 16.46, urdu: "ہمارا جو ایمان ہے وہ تو یہ ہے کہ لا حول ولا قوۃ الا باللّٰہ", eng: "Our faith is: there is no power or strength except through Allah." },
+      { start: 16.46, end: 20.95, urdu: "کوئی طاقت نہیں ہے نہ خیر کی نہ شر کی جب تک کہ اذنِ رب نہ ہو", eng: "No power for good or harm acts except by the Lord's permission." },
+      { start: 20.95, end: 22.10, urdu: "اللّٰہ نہ چاہے تو کچھ نہیں ہو سکتا", eng: "Nothing can happen unless Allah wills it." },
+      { start: 22.10, end: 28.45, urdu: "حضور ﷺ نے فرمایا: اگر تمام دنیا کے انسان مل کر تمہیں کوئی فائدہ پہنچانا چاہیں", eng: "The Prophet ﷺ said: if everyone in the world joined together to benefit you—" },
+      { start: 28.45, end: 31.35, urdu: "نہیں پہنچا سکتے! اگر اللّٰہ کا اذن نہیں ہے", eng: "—they could not benefit you beyond what Allah had decreed for you." },
+      { start: 31.35, end: CUTS[4], urdu: "نہ نقصان نہ فائدہ — جب تک کہ اللّٰہ کا اذن نہ ہو", eng: "No harm or benefit can reach you except by Allah's decree." },
+      { start: CUTS[4], end: CUTS[5], urdu: "گویا کہ مسبب الاسباب ہے اصل میں", eng: "In reality, Allah is the Causer of all causes." },
+      { start: CUTS[5], end: 39.60, urdu: "جس کے ہاتھ میں اختیارِ مطلق ہے", eng: "He alone holds absolute authority." },
+      { start: 39.60, end: CUTS[6], urdu: "یہ اسباب تو ظاہری ہیں", eng: "These are only outward means." },
+      { start: CUTS[6], end: CUTS[7], urdu: "ان کے نتائج نکلتے ہیں اگر اللّٰہ چاہے تو نکلیں گے ورنہ نہیں", eng: "Outcomes unfold only when Allah wills; otherwise, they do not." },
+      { start: CUTS[7], end: BASE_DURATION, urdu: "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ", eng: "Sufficient for me is Allah; there is no deity except Him. On Him I have relied, and He is the Lord of the Great Throne." }
     ];
 
     function clamp(v, min = 0, max = 1) {
@@ -3330,7 +3405,6 @@
       scenes.forEach((s, i) => s.classList.toggle('active', i === idx));
     }
 
-    const CUTS = [3.35, 8.45, 16.60, 23.45, 34.85, 37.35, 41.65, 46.25];
     const sceneAccents = [
       '218, 184, 106', '91, 190, 177', '75, 183, 128',
       '220, 122, 157', '211, 172, 112', '151, 182, 133',
@@ -3410,7 +3484,8 @@
       updateSceneProgress(t);
       updateOpeningTitle(t);
 
-      const sub = subtitles.find(s => t >= s.start && t <= s.end) || subtitles[subtitles.length - 1];
+      const subtitleTime = t + 0.000001;
+      const sub = subtitles.find((s, i) => subtitleTime >= s.start && (subtitleTime < s.end || i === subtitles.length - 1)) || subtitles[subtitles.length - 1];
       document.getElementById('sub-urdu').textContent = sub.urdu;
       document.getElementById('sub-eng').textContent = sub.eng;
 
@@ -3458,7 +3533,7 @@
         activateScene(1);
         const rig = document.getElementById('rig-2');
 
-        const sTxt = "Today our reliance rests on material means and resources";
+        const sTxt = "Today, we place our reliance on material means and resources";
         document.getElementById('earth-type').innerHTML =
           typeText(sTxt, (t - 3.35) / 2.85) + '<span class="caret"></span>';
 
@@ -3491,7 +3566,7 @@
 
         fillSpotifyLine(
           document.getElementById('sp-1'),
-          "Allah is the One who brings every cause to fruition",
+          "Allah is the Causer of all causes",
           (t - 8.50) / 2.45
         );
         fillSpotifyLine(
@@ -3677,13 +3752,13 @@
         }
 
         if (currentTime >= TOTAL_DURATION - 0.05 || (!useSynthClock && audio.ended)) {
-          currentTime = 0;
-          if (!useSynthClock) {
-            audio.currentTime = 0;
-            audio.play();
-          } else {
-            synthStart = performance.now();
-          }
+          currentTime = Math.max(0, TOTAL_DURATION - 0.05);
+          setPlaybackState(false);
+          audio.pause();
+          controls.classList.remove('playing');
+          renderFrame(currentTime);
+          announceFinished();
+          return;
         }
         renderFrame(currentTime);
         if (typeof window.RuqyahTawakkulEffects === 'function') {
@@ -3692,6 +3767,14 @@
       }
       if (isPlaying) animationFrameId = requestAnimationFrame(animate);
     }
+
+    function announceFinished() {
+      if (completionEventFired) return;
+      completionEventFired = true;
+      window.dispatchEvent(new Event('ruqyah:tawakkul:finished'));
+    }
+
+    audio.addEventListener('ended', announceFinished);
 
     function startAnimationLoop() {
       if (animationFrameId === null) animationFrameId = requestAnimationFrame(animate);
@@ -3713,17 +3796,25 @@
     playBtn.addEventListener('click', () => {
       initWebAudio();
       if (!isPlaying) {
+        completionEventFired = false;
+        if (audio.ended || currentTime >= TOTAL_DURATION - 0.05) {
+          currentTime = 0;
+          if (!useSynthClock) audio.currentTime = 0;
+          renderFrame(0);
+        }
         audio.play().then(() => {
           useSynthClock = false;
           setPlaybackState(true);
-          audioStatus.textContent = 'Playing MP3 + Foley';
+          audioStatus.textContent = `Playing ${audioSourceName.slice(0, 18)}`;
           controls.classList.add('playing');
           startAnimationLoop();
         }).catch(() => {
           useSynthClock = true;
           synthStart = performance.now() - currentTime * 1000;
           setPlaybackState(true);
-          audioStatus.textContent = 'Playing Foley Synth (Drop MP3)';
+          audioStatus.textContent = audio.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && !audio.error
+            ? 'Narration could not start; visuals are playing.'
+            : 'Playing visuals without narration. Use Add audio to hear a track.';
           controls.classList.add('playing');
           startAnimationLoop();
         });
@@ -3791,9 +3882,19 @@
     }
 
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'l' || e.key === 'L') seekBy(e.key === 'ArrowRight' ? 2 : 5);
-      else if (e.key === 'ArrowLeft' || e.key === 'j' || e.key === 'J') seekBy(e.key === 'ArrowLeft' ? -2 : -5);
-      else if (e.key.toLowerCase() === 'h') {
+      const target = e.target instanceof Element ? e.target : null;
+      const isInteractiveTarget = target?.closest(
+        'input, textarea, select, button, a[href], [role="button"], [role="slider"], [role="textbox"], [contenteditable]:not([contenteditable="false"])'
+      );
+      if (e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || isInteractiveTarget) return;
+
+      if (e.key === 'ArrowRight' || e.key === 'l' || e.key === 'L') {
+        if (e.key === 'ArrowRight') e.preventDefault();
+        seekBy(e.key === 'ArrowRight' ? 2 : 5);
+      } else if (e.key === 'ArrowLeft' || e.key === 'j' || e.key === 'J') {
+        if (e.key === 'ArrowLeft') e.preventDefault();
+        seekBy(e.key === 'ArrowLeft' ? -2 : -5);
+      } else if (e.key.toLowerCase() === 'h') {
         controls.classList.toggle('hidden');
       } else if (e.key.toLowerCase() === 'm') {
         muteBtn?.click();

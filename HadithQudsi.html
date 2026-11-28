@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="heynuo-build" content="2026-11-19-perf-fast-1">
+  <meta name="heynuo-build" content="2026-11-24-posters-a11y-2">
   <title>Hadith Qudsi — Al-Fatiha, Do Hisse</title>
   <meta name="description"
     content="A cinematic retelling of Hadith Qudsi (Sahih Muslim 395): Al-Fatiha in two parts — Allah's share and the servant's share — with recitation and visuals.">
@@ -1010,6 +1010,34 @@
       border-color: rgba(255, 215, 120, 0.55);
     }
 
+    .skip-to-content {
+      position: fixed;
+      z-index: 200;
+      top: 12px;
+      left: 12px;
+      transform: translateY(-160%);
+      padding: 10px 16px;
+      border: 2px solid #ffd97e;
+      border-radius: 999px;
+      background: #0f1614;
+      color: #fffdf2;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+
+    .skip-to-content:focus {
+      transform: translateY(0);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #ffd97e;
+      outline-offset: 4px;
+      box-shadow: 0 0 0 2px rgba(15, 22, 20, 0.95);
+    }
+
     .ctrl-btn.pulse {
       color: #ffd97e;
       border-color: rgba(255, 215, 120, 0.65);
@@ -1046,8 +1074,23 @@
       transform: translateY(-1px);
     }
 
-    body.is-embedded .back-to-archive {
+    body.is-embedded .archive-nav {
       display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .grain {
+        animation: none !important;
+      }
     }
 
     /* drop highlight */
@@ -1070,15 +1113,18 @@
     }
   </style>
   <script defer src="js/r2-config.js"></script>
-  <script defer src="js/r2-media.js?v=2026-11-19-perf-fast-1"></script>
+  <script defer src="js/r2-media.js?v=2026-11-24-posters-a11y-2"></script>
 </head>
 
 <body>
-  <a href="index.html" class="back-to-archive" id="backToArchiveBtn" title="Back to Ruqyah Archive"
-    aria-label="Back to Ruqyah Archive">
-    &#8592; Archive
-  </a>
-  <main id="stage">
+  <a class="skip-to-content" href="#stage">Skip to Hadith Qudsi experience</a>
+  <nav class="archive-nav" aria-label="Site navigation">
+    <a href="index.html" class="back-to-archive" id="backToArchiveBtn" title="Back to Ruqyah Archive"
+      aria-label="Back to Ruqyah Archive">
+      &#8592; Archive
+    </a>
+  </nav>
+  <main id="stage" tabindex="-1">
     <div id="cam">
       <video id="mediaTrack" playsinline preload="metadata" muted style="display:none" data-media-eager>
         <source src="assets/videos/reference-preview.mp4" data-media-src="assets/videos/reference-preview.mp4" type="video/mp4">
@@ -1198,9 +1244,9 @@
     </svg>
 
     <div class="controls needs-gesture" id="ctrlBar">
-      <button class="ctrl-btn pulse" id="soundBtn" title="Play with Audio" type="button">SOUND ON</button>
-      <button class="ctrl-btn" id="replay" type="button">REPLAY</button>
-      <button class="ctrl-btn" id="fsBtn" type="button">FULLSCREEN</button>
+      <button class="ctrl-btn pulse" id="soundBtn" title="Play with Audio" aria-label="Toggle audio narration" type="button">SOUND ON</button>
+      <button class="ctrl-btn" id="replay" aria-label="Replay the Al-Fatiha reflection" type="button">REPLAY</button>
+      <button class="ctrl-btn" id="fsBtn" aria-label="Toggle fullscreen" type="button">FULLSCREEN</button>
     </div>
   </main>
 
@@ -1210,7 +1256,8 @@
 
       /* =====================================================================
          CINEMATIC CAMERA ENGINE (whole composition)
-         ===================================================================== */
+      ===================================================================== */
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const KT = { zoom: 1.4, intro: 0.42, step: 0.24, minStep: 0.12, fade: 0.28, out: 0.65, hold: 0.45, pull: 0.5 };
       const shots = [];
       let curBase = 0;
@@ -1260,6 +1307,14 @@
 
       function runKT(container, startDelaySec, budgetSec, extra = 0, useCam = true) {
         if (!container) return;
+        if (prefersReducedMotion) {
+          container.querySelectorAll('.w').forEach(word => {
+            word.getAnimations().forEach(animation => animation.cancel());
+            word.style.opacity = '1';
+            word.style.transform = 'none';
+          });
+          return;
+        }
         const rows = [...container.querySelectorAll('.kt-row')];
         if (!rows.length) return;
 
@@ -1353,6 +1408,16 @@
       }
 
       function applyCamera(t) {
+        if (prefersReducedMotion) {
+          camTx = 0;
+          camTy = 0;
+          camS = 1.02;
+          camEl.style.transform = 'translate3d(0, 0, 0) scale(1.02)';
+          camEl.style.filter = '';
+          mbOn = false;
+          return;
+        }
+
         let sumA = 0, maxA = 0, sx = 0, sy = 0;
         if (shots.length) {
           const sr = stageEl.getBoundingClientRect();
@@ -1868,6 +1933,8 @@
          gold/teal ornament underline, audio waveform bars, hold-breathing glow
          ===================================================================== */
       (function fxAddon() {
+        if (prefersReducedMotion) return;
+
         /* ---------- CSS ---------- */
         const css = document.createElement('style');
         css.textContent = `
@@ -2033,6 +2100,8 @@
          WORD-BY-WORD HIGHLIGHT — exact audio timestamps in WORD_OVERRIDE
          ===================================================================== */
       (function fxWords() {
+        if (prefersReducedMotion) return;
+
         const WORD_OVERRIDE = {
           '0-0': [[1.85, 2.30], [2.30, 2.68], [2.68, 3.05], [3.05, 3.65]],
           '1-0': [[4.45, 5.10], [5.10, 5.65]],
@@ -2115,7 +2184,7 @@
       function ease(cur, tgt, k) { return cur + (tgt - cur) * (1 - Math.exp(-k * (1 / 60))); }
 
       function fxFrame(ms) {
-        requestAnimationFrame(fxFrame);
+        if (!prefersReducedMotion) requestAnimationFrame(fxFrame);
         const dt = Math.min(0.05, Math.max(0, (ms - lastMs) / 1000));
         lastMs = ms;
         const t = ms / 1000;
@@ -2164,7 +2233,7 @@
         FX.myT = (e.clientY - r.top) / r.height - 0.5;
       });
       stageEl.addEventListener('pointerdown', primeAudio);
-      requestAnimationFrame(fxFrame);
+      if (!prefersReducedMotion) requestAnimationFrame(fxFrame);
 
       /* =======================================================================
          SEGMENT ACTIVATION
@@ -2324,7 +2393,7 @@
         }
 
         if (elapsed >= TOTAL_DUR || (usingMediaClock && mediaTrack.ended)) {
-          setTimeout(() => play(true), 1400);
+          if (!prefersReducedMotion) setTimeout(() => play(true), 1400);
           return;
         }
         rafId = requestAnimationFrame(tick);
@@ -2466,7 +2535,14 @@
       fitStage();
 
       (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => {
-        play(true);
+        if (prefersReducedMotion) {
+          startTime = performance.now() - 800;
+          tick();
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        } else {
+          play(true);
+        }
       });
     })();
   </script>
