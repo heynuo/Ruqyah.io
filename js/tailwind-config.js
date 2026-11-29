@@ -6,7 +6,6 @@
  * tailwind.config.cjs loads this file to generate a local static stylesheet.
  */
 tailwind.config = {
-  darkMode: "class",
   theme: {
     extend: {
       colors: {

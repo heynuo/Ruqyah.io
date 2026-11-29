@@ -4,7 +4,7 @@ Ruqyah – Global Scripts (Production Final v3)
 
 // Build stamp injected by tools/stamp-build.ps1 before each release. Declared
 // here so the service-worker registration can reference it without a guard.
-var __HEYNUO_BUILD__ = '2026-11-29-rgb-strip-1';
+var __HEYNUO_BUILD__ = '2026-11-29-light-only-1';
 
 const CONFIG = Object.freeze({
   siteUrl: 'https://heynuo.github.io/Ruqyah.io',
@@ -214,57 +214,23 @@ const Bookmarks = {
   }
 };
 
-// ---------- Theme Management ----------
-// NOTE: Theme switching is handled by js/shared-layout.js (window.setTheme).
-// This legacy applyTheme is kept only for the #theme-toggle button (old pages).
-// The theme-switching class has been removed to prevent header glitch on new tab load.
+// ---------- Theme Management (light only) ----------
+// Sepia and dark themes were retired; the site always renders in the light
+// palette. These functions stay as compatibility shims for older callers.
 
 function initTheme() {
-  // Defer to shared-layout.js setTheme if available (prevents double-apply glitch)
-  const saved = safeStorage.get('localStorage', 'heynuo-theme');
-  const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
-  const theme = saved || (prefersDark ? 'dark' : 'light');
-  // Only call applyTheme if shared-layout hasn't already set the theme
-  if (!document.documentElement.getAttribute('data-theme')) {
-    applyTheme(theme);
-  }
+  document.documentElement.setAttribute('data-theme', 'light');
+  document.documentElement.classList.remove('dark', 'sepia');
 }
 
-function applyTheme(theme) {
+function applyTheme() {
   const root = document.documentElement;
-  // Removed: root.classList.add('theme-switching') — was causing header flash on new tab
-  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-theme', 'light');
   root.classList.remove('dark', 'sepia');
-  if (theme === 'dark') root.classList.add('dark');
-  if (theme === 'sepia') root.classList.add('sepia');
-  safeStorage.set('localStorage', 'heynuo-theme', theme);
-
-  // Sync shared-layout theme buttons if present
-  if (typeof window.__heynuoUpdateThemeBtns === 'function') {
-    window.__heynuoUpdateThemeBtns(theme);
-  }
-
-  const btn = $.get('#theme-toggle');
-  if (btn) {
-    btn.innerHTML = theme === 'dark'
-      ? '<svg class="theme-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>'
-      : '<svg class="theme-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
-  }
+  try { safeStorage.remove('localStorage', 'heynuo-theme'); } catch (e) { /* noop */ }
 }
 
-function initThemeToggle() {
-  const btn = $.get('#theme-toggle');
-  if (!btn) return;
-  $.on(btn, 'click', () => {
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
-    const next = current === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    showToast(
-      next === 'dark' ? 'Switched to Dark Mode' : 'Switched to Light Mode',
-      next === 'dark' ? '🌙' : '☀️'
-    );
-  });
-}
+function initThemeToggle() { /* theme toggle removed */ }
 
 // ---------- Mobile Menu ----------
 function initMobileMenu() {
@@ -1450,10 +1416,6 @@ function initArticleSuite() {
   if (Number.isFinite(savedFontSize) && savedFontSize >= 13 && savedFontSize <= 24) {
     prose.style.fontSize = `${savedFontSize}px`;
   }
-  const savedReadingTheme = safeStorage.get('localStorage', 'heynuo-reading-theme');
-  if (savedReadingTheme === 'sepia' || savedReadingTheme === 'slate') {
-    document.documentElement.setAttribute('data-reading-theme', savedReadingTheme);
-  }
   const savedFont = safeStorage.get('localStorage', 'heynuo-reading-font');
   if (savedFont === 'serif') {
     document.body.classList.add('reading-font-serif');
@@ -1481,11 +1443,6 @@ function initArticleSuite() {
       </div>
       <div class="article-toolbar-right">
         <span class="reading-time-left" id="readingTimeLeft">⏱ reading</span>
-        <div class="article-reading-modes" role="group" aria-label="Reading comfort theme">
-          <button type="button" class="theme-pill-btn active" data-theme-mode="default" title="Default Theme">Default</button>
-          <button type="button" class="theme-pill-btn" data-theme-mode="sepia" title="Sepia Eye Comfort Mode">📜 Sepia</button>
-          <button type="button" class="theme-pill-btn" data-theme-mode="slate" title="Slate Night Mode">🌑 Slate</button>
-        </div>
         <button type="button" class="tool-btn-sm" id="btnToggleFont" title="Toggle Serif / Sans typography" aria-label="Toggle typography">Serif</button>
         <span class="font-size-label">Text:</span>
         <button type="button" class="tool-btn-sm" id="btnFontDec" title="Decrease font size" aria-label="Smaller text">A−</button>
@@ -1495,27 +1452,6 @@ function initArticleSuite() {
     const header = $.get('.article-header', articleEnhanced) || prose;
     header.parentNode.insertBefore(toolbar, header.nextSibling);
   }
-
-  // Wire up reading comfort theme pills
-  const themePills = $.getAll('.theme-pill-btn', toolbar);
-  const currentMode = document.documentElement.getAttribute('data-reading-theme') || 'default';
-  themePills.forEach(pill => {
-    pill.classList.toggle('active', pill.dataset.themeMode === currentMode);
-    $.on(pill, 'click', () => {
-      themePills.forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      const mode = pill.dataset.themeMode;
-      if (mode === 'default') {
-        document.documentElement.removeAttribute('data-reading-theme');
-        safeStorage.remove('localStorage', 'heynuo-reading-theme');
-        showToast('Default theme restored', '✨');
-      } else {
-        document.documentElement.setAttribute('data-reading-theme', mode);
-        safeStorage.set('localStorage', 'heynuo-reading-theme', mode);
-        showToast(mode === 'sepia' ? 'Sepia reading mode active 📜' : 'Slate night mode active 🌑', mode === 'sepia' ? '📜' : '🌑');
-      }
-    });
-  });
 
   // Wire up font family toggle (Sans vs Serif)
   const fontToggleBtn = $.get('#btnToggleFont', toolbar);
@@ -2056,20 +1992,6 @@ const CommandPalette = {
   getStaticActions() {
     return [
       {
-        id: 'act-theme',
-        section: '⚡ Quick Actions',
-        type: 'action',
-        title: 'Toggle Dark / Light Mode',
-        subtitle: 'Switch theme appearance with smooth transition',
-        icon: '🌓',
-        kbd: 'T',
-        tag: 'Theme',
-        run: () => {
-          const btn = $.get('#theme-toggle');
-          if (btn) btn.click();
-        }
-      },
-      {
         id: 'act-quran-toggle',
         section: '⚡ Quick Actions',
         type: 'action',
@@ -2148,34 +2070,6 @@ const CommandPalette = {
           }
         }
       },
-      {
-        id: 'act-reading-sepia',
-        section: '⚡ Quick Actions',
-        type: 'action',
-        title: 'Apply Sepia Reading Comfort Mode',
-        subtitle: 'Warm parchment tone for relaxed eye comfort',
-        icon: '📜',
-        tag: 'Theme',
-        run: () => {
-          document.documentElement.setAttribute('data-reading-theme', 'sepia');
-          safeStorage.set('localStorage', 'heynuo-reading-theme', 'sepia');
-          showToast('Sepia reading mode active 📜', '📜');
-        }
-      },
-      {
-        id: 'act-reading-slate',
-        section: '⚡ Quick Actions',
-        type: 'action',
-        title: 'Apply Slate Night Reading Mode',
-        subtitle: 'Deep charcoal contrast for low-light night reading',
-        icon: '🌑',
-        tag: 'Theme',
-        run: () => {
-          document.documentElement.setAttribute('data-reading-theme', 'slate');
-          safeStorage.set('localStorage', 'heynuo-reading-theme', 'slate');
-          showToast('Slate night mode active 🌑', '🌑');
-        }
-      }
     ];
   },
 
@@ -2723,8 +2617,7 @@ function initHeroParticles() {
   }
 
   function getColorRgb() {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    return isDark ? '96, 165, 250' : '37, 99, 235';
+    return '37, 99, 235';
   }
 
   function render() {
@@ -2983,7 +2876,6 @@ function initShortcutsModal() {
         </div>
         <div class="shortcuts-list">
           <div class="shortcut-row"><span class="shortcut-desc">Search &amp; Command Palette</span><span><kbd class="shortcut-key">Ctrl + K</kbd> or <kbd class="shortcut-key">/</kbd></span></div>
-          <div class="shortcut-row"><span class="shortcut-desc">Toggle Dark / Light Mode</span><kbd class="shortcut-key">T</kbd></div>
           <div class="shortcut-row"><span class="shortcut-desc">Quran Play / Pause</span><kbd class="shortcut-key">Space</kbd></div>
           <div class="shortcut-row"><span class="shortcut-desc">Surah Playlist Queue</span><kbd class="shortcut-key">Q</kbd></div>
           <div class="shortcut-row"><span class="shortcut-desc">Fullscreen Player Modal</span><kbd class="shortcut-key">F</kbd></div>
@@ -3070,26 +2962,6 @@ function initShortcutsModal() {
       } else {
         openModal();
       }
-      return;
-    }
-
-    if (e.key === 't' || e.key === 'T') {
-      e.preventDefault();
-      const THEMES = ['light', 'sepia', 'dark'];
-      const current = document.documentElement.getAttribute('data-theme') || 'light';
-      const nextIdx = (THEMES.indexOf(current) + 1) % THEMES.length;
-      const next = THEMES[nextIdx];
-      if (typeof window.setTheme === 'function') {
-        window.setTheme(next);
-      } else {
-        applyTheme(next);
-      }
-      const labels = { light: 'Light Theme', sepia: 'Sepia Scholastic Theme', dark: 'Dark Theme' };
-      const icons = { light: '☀️', sepia: '📖', dark: '🌙' };
-      showToast(
-        `Switched to ${labels[next] || next}`,
-        icons[next] || '✨'
-      );
       return;
     }
 

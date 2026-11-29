@@ -957,10 +957,10 @@
       } else {
         card.classList.remove('active-surah');
         if (numBadge) {
-          numBadge.className = 'w-[34px] h-[34px] rounded-lg bg-[#e6f4f1] text-[#0f766e] dark:bg-primary/20 dark:text-primary font-mono text-[12px] font-bold tracking-wider flex items-center justify-center shrink-0 surah-num-badge';
+          numBadge.className = 'w-[34px] h-[34px] rounded-lg bg-[#e6f4f1] text-[#0f766e] font-mono text-[12px] font-bold tracking-wider flex items-center justify-center shrink-0 surah-num-badge';
         }
         if (playBtn) {
-          playBtn.className = 'surah-card-play w-7 h-7 rounded-lg bg-[#e6f4f1] text-[#0f766e] hover:bg-[#005c55] hover:text-white dark:bg-primary/20 dark:text-primary dark:hover:bg-primary dark:hover:text-black flex items-center justify-center shadow-xs transition-colors cursor-pointer';
+          playBtn.className = 'surah-card-play w-7 h-7 rounded-lg bg-[#e6f4f1] text-[#0f766e] hover:bg-[#005c55] hover:text-white flex items-center justify-center shadow-xs transition-colors cursor-pointer';
         }
       }
     });
@@ -1468,7 +1468,7 @@
           if (!firstSurahName) firstSurahName = verse.surahName;
           if (currentSurahId !== verses[0].surahId) {
             const surahHeading = document.createElement('h4');
-            surahHeading.className = 'w-full pt-4 mt-3 border-t border-[#8B7B63]/30 text-center font-arabic-sacred text-2xl text-[#0F5F58] dark:text-[#67d9c8] font-bold';
+            surahHeading.className = 'w-full pt-4 mt-3 border-t border-[#8B7B63]/30 text-center font-arabic-sacred text-2xl text-[#0F5F58] font-bold';
             surahHeading.dir = 'rtl';
             surahHeading.lang = 'ar';
             surahHeading.textContent = verse.surahName;
@@ -1477,12 +1477,12 @@
         }
 
         const line = document.createElement('p');
-        line.className = 'font-arabic-sacred text-xl leading-[3.25rem] text-right text-stone-900 dark:text-stone-100';
+        line.className = 'font-arabic-sacred text-xl leading-[3.25rem] text-right text-stone-900';
         line.dir = 'rtl';
         line.lang = 'ar';
         if (verse.opening) {
           const opening = document.createElement('p');
-          opening.className = 'py-3 text-center font-arabic-sacred text-xl text-[#0F5F58] dark:text-[#67d9c8]';
+          opening.className = 'py-3 text-center font-arabic-sacred text-xl text-[#0F5F58]';
           opening.dir = 'rtl';
           opening.lang = 'ar';
           opening.textContent = verse.opening;

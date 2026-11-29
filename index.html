@@ -6,22 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="shell-type" content="web_standard">
   <meta name="theme-color" content="#0F766E">
-  <meta name="color-scheme" content="light dark">
-  <meta name="heynuo-build" content="2026-11-29-rgb-strip-1">
+  <meta name="color-scheme" content="light">
+  <meta name="heynuo-build" content="2026-11-29-light-only-1">
 
   <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
   <script>
     (function () {
       try {
-        var savedTheme = localStorage.getItem('heynuo-theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        var theme = 'light';
         document.documentElement.setAttribute('data-theme', theme);
-        if (theme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else if (theme === 'sepia') {
-          document.documentElement.classList.add('sepia');
-        }
+
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }
@@ -229,8 +223,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
-  <!-- Shared Design System Tokens (Light / Dark / Sepia) -->
-  <link rel="stylesheet" href="css/shared-layout.css?v=2026-11-29-rgb-strip-1">
+  <!-- Shared Design System Tokens (Light) -->
+  <link rel="stylesheet" href="css/shared-layout.css?v=2026-11-29-light-only-1">
   <link rel="stylesheet" href="css/allah-tribute.css?v=2026-11-14-1">
   <style>
     #heynuo-footer {
@@ -246,15 +240,21 @@
 
   </style>
 
-  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-11-29-rgb-strip-1">
+  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-11-29-light-only-1">
   <!-- Deferred before the home-page controller so this data stays off the parser-critical path. -->
   <script src="js/audio-reciter-data.js" defer></script>
   <script src="js/r2-config.js" defer></script>
-  <script defer src="js/r2-media.js?v=2026-11-29-rgb-strip-1"></script>
+  <script defer src="js/r2-media.js?v=2026-11-29-light-only-1"></script>
 </head>
 
 <body
   class="bg-bg-canvas font-body-article text-on-surface antialiased min-h-screen flex flex-col pb-32 transition-colors duration-200">
+  <div class="rgb-ambient" aria-hidden="true">
+    <span class="rgb-ambient__band rgb-ambient__band--one"></span>
+    <span class="rgb-ambient__band rgb-ambient__band--two"></span>
+    <span class="rgb-ambient__core rgb-ambient__core--one"></span>
+    <span class="rgb-ambient__core rgb-ambient__core--two"></span>
+  </div>
   <a href="#main-content"
     class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-on-primary focus:rounded-md focus:shadow-lg focus:outline-none">Skip
     to main content</a>
@@ -1924,11 +1924,6 @@
               + K</kbd>
           </div>
           <div class="flex items-center justify-between py-1 border-b border-border-subtle/50">
-            <span class="text-on-surface">Toggle Light / Sepia / Dark Theme</span>
-            <kbd
-              class="px-2 py-0.5 rounded bg-surface-container border border-border-subtle font-code-mono text-[10px]">T</kbd>
-          </div>
-          <div class="flex items-center justify-between py-1 border-b border-border-subtle/50">
             <span class="text-on-surface">Open Shortcuts Help</span>
             <kbd
               class="px-2 py-0.5 rounded bg-surface-container border border-border-subtle font-code-mono text-[10px]">?</kbd>
@@ -1969,7 +1964,7 @@
   <script src="js/script.js" defer></script>
   <script src="js/home-page.js" defer></script>
   <!-- Shared Layout: Header, Footer, Theme Switcher -->
-  <script src="js/shared-layout.js?v=2026-11-29-rgb-strip-1"></script>
+  <script src="js/shared-layout.js?v=2026-11-29-light-only-1"></script>
 </body>
 
 </html>

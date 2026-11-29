@@ -116,18 +116,6 @@
         <kbd class="header-search-kbd hidden md:inline-flex items-center font-code-mono">${searchShortcutLabel}</kbd>
       </button>
 
-      <!-- Theme Switcher -->
-      <div aria-label="Color theme" class="header-theme-switch flex items-center" role="group" id="heynuo-theme-switcher">
-        <button aria-label="Light theme" title="Light theme" aria-pressed="false" class="heynuo-theme-btn" data-theme-value="light" type="button">
-          <span aria-hidden="true" class="material-symbols-outlined text-[17px]">light_mode</span>
-        </button>
-        <button aria-label="Sepia theme" title="Sepia theme" aria-pressed="false" class="heynuo-theme-btn" data-theme-value="sepia" type="button">
-          <span aria-hidden="true" class="material-symbols-outlined text-[17px]">auto_stories</span>
-        </button>
-        <button aria-label="Dark theme" title="Dark theme" aria-pressed="false" class="heynuo-theme-btn" data-theme-value="dark" type="button">
-          <span aria-hidden="true" class="material-symbols-outlined text-[17px]">dark_mode</span>
-        </button>
-      </div>
       <!-- Mobile Menu Toggle -->
       <button aria-label="Open navigation menu" aria-controls="heynuo-mobile-nav" aria-expanded="false" class="lg:hidden w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer" id="heynuo-mobile-menu-btn" type="button">
         <span aria-hidden="true" class="material-symbols-outlined text-[22px]">menu</span>
@@ -172,35 +160,20 @@
 </footer>`;
   }
 
-  // ── Theme Switching Logic ───────────────────────────────────────────────
+  // ── Theme (light only) ──────────────────────────────────────────────────
+  // Sepia and dark themes were retired; the site now always renders in the
+  // light palette. setTheme stays as a no-op API so older callers keep working.
   function getCurrentTheme() {
-    return document.documentElement.getAttribute('data-theme') || 'light';
+    return 'light';
   }
 
-  function setTheme(theme) {
-    // Remove all theme classes
+  function setTheme() {
     document.documentElement.classList.remove('dark', 'sepia');
-    document.documentElement.setAttribute('data-theme', theme);
-
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else if (theme === 'sepia') {
-      document.documentElement.classList.add('sepia');
-    }
-
-    // Persist
-    try { localStorage.setItem('heynuo-theme', theme); } catch (e) { /* noop */ }
-
-    // Update button states
-    updateThemeButtons();
+    document.documentElement.setAttribute('data-theme', 'light');
+    try { localStorage.removeItem('heynuo-theme'); } catch (e) { /* noop */ }
   }
 
-  function updateThemeButtons() {
-    const current = getCurrentTheme();
-    document.querySelectorAll('.heynuo-theme-btn').forEach(function (btn) {
-      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-value') === current));
-    });
-  }
+  function updateThemeButtons() { /* theme switcher removed */ }
 
   // ── Inject Components ───────────────────────────────────────────────────
   function injectLayout() {
@@ -276,14 +249,6 @@
       }, true);
     }
 
-    // ── Wire up Theme Buttons ───────────────────────────────────────────────
-    document.querySelectorAll('.heynuo-theme-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        setTheme(btn.getAttribute('data-theme-value'));
-      });
-    });
-    updateThemeButtons();
-
     var footerYear = document.querySelector('[data-footer-year]');
     if (footerYear) footerYear.textContent = String(new Date().getFullYear());
 
@@ -340,12 +305,29 @@
   // Expose updateThemeButtons so script.js can sync button states without re-applying theme
   window.__heynuoUpdateThemeBtns = updateThemeButtons;
 
+  // ── Ambient RGB Backdrop ────────────────────────────────────────────────
+  // The blurred strip-light glow behind the page. Pages that include this
+  // shared layout get it automatically; the CSS lives in shared-layout.css.
+  function injectAmbient() {
+    if (!document.body || document.querySelector('.rgb-ambient')) return;
+    var ambient = document.createElement('div');
+    ambient.className = 'rgb-ambient';
+    ambient.setAttribute('aria-hidden', 'true');
+    ambient.innerHTML =
+      '<span class="rgb-ambient__band rgb-ambient__band--one"></span>' +
+      '<span class="rgb-ambient__band rgb-ambient__band--two"></span>' +
+      '<span class="rgb-ambient__core rgb-ambient__core--one"></span>' +
+      '<span class="rgb-ambient__core rgb-ambient__core--two"></span>';
+    document.body.insertBefore(ambient, document.body.firstChild);
+  }
+
   // ── Execute ─────────────────────────────────────────────────────────────
   var layoutInjected = false;
   function safeInjectLayout() {
     if (layoutInjected) return;
     if (document.body) {
       layoutInjected = true;
+      injectAmbient();
       injectLayout();
     }
   }

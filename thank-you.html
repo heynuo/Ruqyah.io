@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="heynuo-build" content="2026-11-29-rgb-strip-1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="heynuo-build" content="2026-11-29-light-only-1">
+  <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f7faf7">
   <title>Thank You, Allah | Shukriya</title>
   <meta name="description"
@@ -43,7 +43,7 @@
   <!-- Separated, high-performance, cacheable stylesheet -->
   <link rel="stylesheet" href="css/thank-you.css">
   <script defer src="js/r2-config.js"></script>
-  <script defer src="js/r2-media.js?v=2026-11-29-rgb-strip-1"></script>
+  <script defer src="js/r2-media.js?v=2026-11-29-light-only-1"></script>
 </head>
 
 <body>
@@ -70,11 +70,7 @@
         <span class="label-desktop" id="audioLabel">Chimes</span>
       </button>
 
-      <!-- Theme Switcher -->
-      <button type="button" class="chip-btn" id="themeToggleBtn" title="Cycle Theme (Light / Sepia / Dark)">
-        <span id="themeIcon" aria-hidden="true">☀️</span>
-        <span class="label-desktop" id="themeLabel">Theme</span>
-      </button>
+      <!-- Theme switcher retired: the page always uses the light palette. -->
 
       <!-- Fullscreen Toggle -->
       <button type="button" class="chip-btn" id="fullscreenToggleBtn" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
@@ -184,85 +180,14 @@
         document.body.classList.add('is-standalone');
       }
 
-      // ── 2. Theme Management ──────────────────────────────────
-      var VALID_THEMES = ['light', 'sepia', 'dark'];
-
-      function getParentTheme() {
-        if (!isEmbedded) return null;
-        try {
-          if (window.parent && window.parent.document && window.parent.document.documentElement) {
-            return window.parent.document.documentElement.getAttribute('data-theme');
-          }
-        } catch (e) { /* Cross-origin fallback */ }
-        return null;
-      }
-
-      function currentTheme() {
-        var parentTheme = getParentTheme();
-        if (parentTheme && VALID_THEMES.indexOf(parentTheme) >= 0) return parentTheme;
-        try {
-          var saved = localStorage.getItem('heynuo-theme');
-          if (saved && VALID_THEMES.indexOf(saved) >= 0) return saved;
-        } catch (e) { /* noop */ }
-
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          return 'dark';
-        }
-        return 'light';
-      }
-
-      function updateThemeUI(theme) {
-        var themeIcon = document.getElementById('themeIcon');
-        var themeLabel = document.getElementById('themeLabel');
-        var themeMeta = document.querySelector('meta[name="theme-color"]');
-        var colors = { light: '#f8faf8', sepia: '#f6efe2', dark: '#030807' };
-
-        if (themeMeta) themeMeta.setAttribute('content', colors[theme] || '#f8faf8');
-        if (themeIcon) {
-          if (theme === 'dark') themeIcon.textContent = '🌙';
-          else if (theme === 'sepia') themeIcon.textContent = '📜';
-          else themeIcon.textContent = '☀️';
-        }
-        if (themeLabel) {
-          var themeName = theme.charAt(0).toUpperCase() + theme.slice(1);
-          themeLabel.textContent = themeName;
-          var themeToggle = document.getElementById('themeToggleBtn');
-          if (themeToggle) themeToggle.setAttribute('aria-label', 'Theme: ' + themeName + '. Change theme');
-        }
-      }
-
-      function applyTheme(theme) {
-        if (!theme || VALID_THEMES.indexOf(theme) < 0) theme = currentTheme();
-        document.documentElement.setAttribute('data-theme', theme);
-        try { localStorage.setItem('heynuo-theme', theme); } catch (e) { }
-        updateThemeUI(theme);
+      // -- 2. Theme Management (light only) ------------------------------
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.documentElement.classList.remove('dark', 'sepia');
+        try { localStorage.removeItem('heynuo-theme'); } catch (e) { }
       }
 
       applyTheme();
-
-      // Sync theme with parent window observer if embedded
-      if (isEmbedded) {
-        try {
-          if (window.parent && window.parent.document) {
-            new MutationObserver(function () {
-              applyTheme(getParentTheme());
-            }).observe(window.parent.document.documentElement, {
-              attributes: true,
-              attributeFilter: ['data-theme']
-            });
-          }
-        } catch (e) { }
-      }
-
-      window.addEventListener('storage', function (e) {
-        if (e.key === 'heynuo-theme' && e.newValue) applyTheme(e.newValue);
-      });
-
-      window.addEventListener('message', function (e) {
-        if (e.data && e.data.type === 'heynuo-theme-change' && e.data.theme) {
-          applyTheme(e.data.theme);
-        }
-      });
 
       // ── 3. Web Audio Synthesized Sacred Chimes ────────────────
       var audioCtx = null;
@@ -589,15 +514,6 @@
       }, { passive: true });
 
       // ── 8. Controls & Keyboard Navigation ────────────────────
-      var themeBtn = document.getElementById('themeToggleBtn');
-      if (themeBtn) {
-        themeBtn.addEventListener('click', function () {
-          var cur = document.documentElement.getAttribute('data-theme') || 'light';
-          var nextIdx = (VALID_THEMES.indexOf(cur) + 1) % VALID_THEMES.length;
-          applyTheme(VALID_THEMES[nextIdx]);
-        });
-      }
-
       var audioBtn = document.getElementById('audioToggleBtn');
       if (audioBtn) audioBtn.addEventListener('click', toggleAudio);
 
@@ -632,10 +548,6 @@
         if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
         if (e.key === 'a' || e.key === 'A') {
           if (alhamdulillahBtn) alhamdulillahBtn.click();
-        } else if (e.key === 't' || e.key === 'T') {
-          var cur = document.documentElement.getAttribute('data-theme') || 'light';
-          var nextIdx = (VALID_THEMES.indexOf(cur) + 1) % VALID_THEMES.length;
-          applyTheme(VALID_THEMES[nextIdx]);
         } else if (e.key === 'f' || e.key === 'F') {
           toggleFullscreen();
         } else if (e.key === 'm' || e.key === 'M') {

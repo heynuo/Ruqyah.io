@@ -202,15 +202,6 @@
         transform: scale(1) translateY(0);
       }
 
-      [data-theme="dark"] .ruqyah-ai-card {
-        background: #0d1615;
-        border-color: rgba(15, 118, 110, 0.4);
-        box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75);
-      }
-      [data-theme="sepia"] .ruqyah-ai-card {
-        background: #fbf5e8;
-        border-color: rgba(15, 118, 110, 0.3);
-      }
 
       /* Header */
       .ruqyah-ai-header {
@@ -307,14 +298,6 @@
         max-width: 94%;
         word-break: break-word;
       }
-      [data-theme="dark"] .ruqyah-ai-bubble-ai {
-        background: rgba(15, 118, 110, 0.14);
-        border-color: rgba(15, 118, 110, 0.3);
-      }
-      [data-theme="sepia"] .ruqyah-ai-bubble-ai {
-        background: rgba(15, 118, 110, 0.06);
-        border-color: rgba(15, 118, 110, 0.18);
-      }
 
       .ruqyah-ai-code {
         font-family: 'JetBrains Mono', monospace;
@@ -322,9 +305,6 @@
         background: rgba(0, 0, 0, 0.07);
         padding: 2px 5px;
         border-radius: 4px;
-      }
-      [data-theme="dark"] .ruqyah-ai-code {
-        background: rgba(255, 255, 255, 0.1);
       }
 
       .ruqyah-ai-li {
@@ -356,10 +336,6 @@
         gap: 4px;
         transition: all 0.15s ease;
       }
-      [data-theme="dark"] .ruqyah-ai-action-btn {
-        color: #2dd4bf;
-        border-color: rgba(45, 212, 191, 0.3);
-      }
       .ruqyah-ai-action-btn:hover {
         background: #0F766E;
         color: #ffffff !important;
@@ -380,11 +356,6 @@
         transition: all 0.15s ease;
         text-align: left;
       }
-      [data-theme="dark"] .ruqyah-ai-chip {
-        color: #5eead4;
-        background: rgba(15, 118, 110, 0.18);
-        border-color: rgba(94, 234, 212, 0.25);
-      }
       .ruqyah-ai-chip:hover {
         background: #0F766E;
         color: #ffffff !important;
@@ -396,10 +367,6 @@
         padding: 12px 18px;
         border-top: 1px solid rgba(15, 118, 110, 0.15);
         background: var(--color-surface, #ffffff);
-      }
-      [data-theme="dark"] .ruqyah-ai-input-bar {
-        background: #0a1110;
-        border-top-color: rgba(15, 118, 110, 0.25);
       }
       .ruqyah-ai-form {
         display: flex;
@@ -416,10 +383,6 @@
         color: inherit;
         outline: none;
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
-      }
-      [data-theme="dark"] .ruqyah-ai-input {
-        background: rgba(255, 255, 255, 0.05);
-        border-color: rgba(15, 118, 110, 0.35);
       }
       .ruqyah-ai-input:focus {
         border-color: #0F766E;
@@ -439,10 +402,6 @@
         cursor: pointer;
         font-size: 16px;
         transition: all 0.15s ease;
-      }
-      [data-theme="dark"] .ruqyah-ai-mic-btn {
-        color: #2dd4bf;
-        border-color: rgba(45, 212, 191, 0.3);
       }
       .ruqyah-ai-mic-btn.is-recording {
         background: #dc2626;
@@ -483,9 +442,6 @@
         color: rgba(15, 118, 110, 0.7);
         text-align: center;
         margin-top: 6px;
-      }
-      [data-theme="dark"] .ruqyah-ai-footer-note {
-        color: rgba(94, 234, 212, 0.6);
       }
     `;
     document.head.appendChild(style);

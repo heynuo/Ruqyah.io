@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="heynuo-build" content="2026-11-29-rgb-strip-1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="heynuo-build" content="2026-11-29-light-only-1">
+  <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f7faf7">
   <title>Animated Movie Heart Emoji | Ruqyah.io</title>
   <meta name="description"
@@ -18,12 +18,8 @@
   <script>
     (function () {
       try {
-        var savedTheme = localStorage.getItem('heynuo-theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = ['light', 'dark', 'sepia'].indexOf(savedTheme) !== -1
-          ? savedTheme
-          : (prefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.documentElement.classList.remove('dark', 'sepia');
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }
@@ -76,31 +72,6 @@
       --page-border: rgba(51, 39, 66, 0.12);
       --page-accent: #6d3c88;
       --page-accent-border: rgba(139, 92, 246, 0.28);
-    }
-
-    html[data-theme="dark"] {
-      color-scheme: dark;
-      --page-solid: #0b0a10;
-      --page-background: radial-gradient(circle at 50% 30%, rgba(36, 27, 46, 0.68) 0%, rgba(21, 18, 29, 0.76) 58%, rgba(11, 10, 16, 0.84) 100%);
-      --page-foreground: #f1f0f5;
-      --page-muted: #a7a1b2;
-      --page-surface: rgba(30, 27, 46, 0.84);
-      --page-surface-hover: rgba(48, 41, 69, 0.96);
-      --page-border: rgba(255, 255, 255, 0.13);
-      --page-accent: #d8b4fe;
-      --page-accent-border: rgba(167, 139, 250, 0.34);
-    }
-
-    html[data-theme="sepia"] {
-      --page-solid: #f5ead6;
-      --page-background: radial-gradient(circle at 50% 30%, rgba(255, 244, 227, 0.7) 0%, rgba(243, 232, 213, 0.76) 50%, rgba(238, 227, 209, 0.84) 100%);
-      --page-foreground: #3e2d20;
-      --page-muted: #74604e;
-      --page-surface: rgba(255, 250, 240, 0.84);
-      --page-surface-hover: rgba(255, 252, 246, 0.98);
-      --page-border: rgba(62, 45, 32, 0.16);
-      --page-accent: #8b4c63;
-      --page-accent-border: rgba(139, 76, 99, 0.3);
     }
 
     body {
@@ -313,7 +284,7 @@
     }
   </style>
   <script defer src="js/r2-config.js"></script>
-  <script defer src="js/r2-media.js?v=2026-11-29-rgb-strip-1"></script>
+  <script defer src="js/r2-media.js?v=2026-11-29-light-only-1"></script>
 </head>
 
 <body>

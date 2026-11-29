@@ -20,11 +20,6 @@
   pointer-events: none;
 }
 
-[data-theme="dark"] .heart-glow {
-  background: #f43f5e;
-  opacity: 0.25;
-  filter: blur(75px);
-}
 
 .heart-emoji {
   width: min(58vw, 220px);
@@ -35,9 +30,6 @@
   filter: drop-shadow(0 20px 18px rgba(165, 111, 41, 0.2));
 }
 
-[data-theme="dark"] .heart-emoji {
-  filter: drop-shadow(0 20px 22px rgba(0, 0, 0, 0.6));
-}
 
 .heart-sparkle {
   position: absolute;
@@ -83,10 +75,6 @@
   pointer-events: none;
 }
 
-[data-theme="dark"] .heart-shadow {
-  background: #000;
-  opacity: 0.4;
-}
 
 .heart-control {
   display: inline-flex;
@@ -144,9 +132,6 @@
   filter: drop-shadow(0 4px 6px rgba(165, 111, 41, 0.28));
 }
 
-[data-theme="dark"] .heart-emoji-inline {
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
-}
 
 .heart-glow-mini {
   position: absolute;
@@ -159,11 +144,6 @@
   pointer-events: none;
 }
 
-[data-theme="dark"] .heart-glow-mini {
-  background: #f43f5e;
-  opacity: 0.35;
-  filter: blur(12px);
-}
 
 .heart-sparkle-mini {
   position: absolute;
