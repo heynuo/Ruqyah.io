@@ -39,25 +39,6 @@
       hasSource = true;
     });
 
-    if (baseUrl && (media.tagName === 'VIDEO' || media.tagName === 'AUDIO')) {
-      media.addEventListener('error', function onMediaError() {
-        let fallbackApplied = false;
-        if (media.dataset.mediaSrc && media.src !== media.dataset.mediaSrc) {
-          media.src = media.dataset.mediaSrc;
-          fallbackApplied = true;
-        }
-        media.querySelectorAll('source[data-media-src]').forEach((source) => {
-          if (source.dataset.mediaSrc && source.src !== source.dataset.mediaSrc) {
-            source.src = source.dataset.mediaSrc;
-            fallbackApplied = true;
-          }
-        });
-        if (fallbackApplied && typeof media.load === 'function') {
-          media.load();
-        }
-      }, { once: true });
-    }
-
     populateDownloadLinks(media);
     media.dataset.mediaLoaded = 'true';
     if (hasSource && typeof media.load === 'function') media.load();
@@ -78,8 +59,10 @@
         const viewportBottom = window.innerHeight + margin;
 
         pending.forEach((media) => {
+          if (media.hidden || (media.closest && media.closest('[hidden], [inert]'))) return;
           const bounds = media.getBoundingClientRect();
-          if (bounds.bottom < -margin || bounds.top > viewportBottom) return;
+          if (bounds.width <= 0 || bounds.height <= 0 ||
+              bounds.bottom < -margin || bounds.top > viewportBottom) return;
           loadMedia(media);
           pending.delete(media);
         });
@@ -107,7 +90,9 @@
     const eagerMedia = mediaElements.filter((media) => media.hasAttribute('data-media-eager'));
     eagerMedia.forEach(loadMedia);
 
-    const lazyMedia = mediaElements.filter((media) => !media.hasAttribute('data-media-eager'));
+    const lazyMedia = mediaElements.filter((media) =>
+      !media.hasAttribute('data-media-eager') && !media.hasAttribute('data-media-on-demand')
+    );
     if (!lazyMedia.length) return;
 
     if (!('IntersectionObserver' in window)) {
@@ -134,6 +119,8 @@
       if (pending.length) observeNearViewport(pending);
     }, 2500);
   }
+
+  window.loadRuqyahMedia = loadMedia;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initializeMedia, { once: true });

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080711">
+  <meta name="description" content="A standalone animated RGB disco light show.">
+  <title>RGB Disco Lights</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #080711;
+      color: #f7f3ff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --accent: #c9a7ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      position: relative;
+      isolation: isolate;
+      min-width: 0;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(84, 36, 132, .2), transparent 55%),
+        #080711;
+    }
+
+    body::before,
+    body::after {
+      position: fixed;
+      z-index: -1;
+      inset: -12%;
+      content: "";
+      pointer-events: none;
+    }
+
+    body::before {
+      opacity: .7;
+      background:
+        linear-gradient(90deg, transparent 4%, rgba(98, 36, 166, .2) 12%, transparent 24%),
+        linear-gradient(90deg, transparent 26%, rgba(35, 106, 192, .16) 36%, transparent 48%),
+        linear-gradient(90deg, transparent 48%, rgba(190, 43, 139, .16) 58%, transparent 70%),
+        linear-gradient(90deg, transparent 72%, rgba(58, 65, 194, .18) 82%, transparent 94%);
+      background-size: 180% 100%;
+      filter: blur(54px);
+      mix-blend-mode: screen;
+      animation: atmosphere-drift 24s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      background:
+        radial-gradient(ellipse at 82% 86%, rgba(125, 45, 205, .2), transparent 34%),
+        radial-gradient(ellipse at 12% 72%, rgba(29, 119, 190, .12), transparent 32%);
+      filter: blur(42px);
+    }
+
+    button, input { font: inherit; }
+
+    .page {
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 48px 24px;
+    }
+
+    .show {
+      width: min(100%, 1000px);
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: #c9a7ff;
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.8rem, 9vw, 6.6rem);
+      font-weight: 900;
+      letter-spacing: -.075em;
+      line-height: .95;
+      background: linear-gradient(100deg, #ff3f9f, #ffcb55 36%, #73ffe0 67%, #9c79ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      margin: 18px 0 34px;
+      color: #a7a1b8;
+      font-size: clamp(.9rem, 2vw, 1.05rem);
+      letter-spacing: .04em;
+    }
+
+    .stage {
+      position: relative;
+      display: grid;
+      min-height: 350px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .09);
+      border-radius: 24px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .085), transparent 55%),
+        radial-gradient(ellipse at 50% 100%, rgba(107, 35, 178, .12), transparent 58%),
+        linear-gradient(180deg, #15111f, #0d0b15 70%);
+      box-shadow:
+        0 30px 100px rgba(0, 0, 0, .5),
+        0 0 70px rgba(119, 55, 190, .11),
+        inset 0 1px rgba(255, 255, 255, .08);
+      isolation: isolate;
+    }
+
+    .stage::before,
+    .stage::after {
+      position: absolute;
+      z-index: -1;
+      inset: -20%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .stage::before {
+      background: conic-gradient(from 220deg at 50% 0%,
+        transparent 0deg, rgba(255, 30, 130, .2) 25deg, transparent 53deg,
+        transparent 90deg, rgba(30, 205, 255, .18) 118deg, transparent 150deg,
+        transparent 180deg, rgba(167, 65, 255, .2) 205deg, transparent 238deg,
+        transparent 270deg, rgba(255, 191, 44, .15) 300deg, transparent 330deg);
+      filter: blur(36px);
+      animation: beam-drift 18s linear infinite;
+    }
+
+    .stage::after {
+      background:
+        radial-gradient(ellipse at 50% 80%, rgba(136, 55, 207, .2), transparent 45%),
+        radial-gradient(ellipse at 50% 100%, rgba(39, 177, 255, .08), transparent 55%);
+    }
+
+    .stage:fullscreen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      border: 0;
+      border-radius: 0;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(131, 43, 214, .34), transparent 62%),
+        radial-gradient(ellipse at 14% 48%, rgba(24, 144, 255, .2), transparent 42%),
+        radial-gradient(ellipse at 86% 44%, rgba(255, 35, 136, .19), transparent 44%),
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .1), transparent 46%),
+        linear-gradient(145deg, #090812 8%, #171022 52%, #0a0913);
+      box-shadow: none;
+    }
+
+    .stage:fullscreen::before {
+      inset: -35%;
+      background:
+        linear-gradient(108deg, transparent 15%, rgba(53, 142, 255, .17) 29%, transparent 43%),
+        linear-gradient(76deg, transparent 39%, rgba(255, 55, 155, .16) 52%, transparent 66%),
+        linear-gradient(118deg, transparent 59%, rgba(153, 69, 255, .2) 72%, transparent 85%),
+        radial-gradient(ellipse at 50% 100%, rgba(255, 93, 197, .2), transparent 54%);
+      filter: blur(72px);
+      opacity: .9;
+      animation: fullscreen-beam-flow 18s ease-in-out infinite alternate;
+    }
+
+    .stage:fullscreen::after {
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 52%, transparent 15%, rgba(5, 5, 13, .08) 80%),
+        linear-gradient(180deg, rgba(5, 5, 13, .16), transparent 24%, transparent 72%, rgba(5, 5, 13, .22));
+    }
+
+    .bulb-grid {
+      display: grid;
+      width: min(82%, 730px);
+      grid-template-columns: repeat(12, minmax(12px, 1fr));
+      gap: clamp(18px, 4vw, 34px) clamp(10px, 3.2vw, 30px);
+      padding: 54px 0;
+    }
+
+    .stage:fullscreen .bulb-grid {
+      width: min(88%, 1320px);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(28px, 6vh, 58px) clamp(14px, 4vw, 50px);
+      padding: 0;
+    }
+
+    .bulb {
+      position: relative;
+      width: clamp(13px, 2.4vw, 22px);
+      aspect-ratio: 1;
+      justify-self: center;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .95), transparent 19%),
+        radial-gradient(circle, hsl(var(--hue) 100% 72%), hsl(var(--hue) 100% 52%) 62%, hsl(var(--hue) 100% 40%));
+      opacity: .52;
+      transform: scale(.82);
+      box-shadow:
+        0 0 10px 1px hsl(var(--hue) 100% 58% / .42),
+        0 0 22px hsl(var(--hue) 100% 55% / .16);
+      transition: opacity .18s ease, transform .18s ease, background-color .25s ease, box-shadow .18s ease;
+    }
+
+    .stage:fullscreen .bulb {
+      width: clamp(20px, 2.8vw, 38px);
+      opacity: .68;
+      box-shadow:
+        0 0 14px 2px hsl(var(--hue) 100% 58% / .52),
+        0 0 30px hsl(var(--hue) 100% 55% / .22);
+    }
+
+    .bulb::after {
+      position: absolute;
+      inset: -7px;
+      border: 1px solid hsl(var(--hue) 100% 82% / .3);
+      border-radius: inherit;
+      content: "";
+      box-shadow: 0 0 10px hsl(var(--hue) 100% 60% / .15);
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .bulb.is-lit {
+      opacity: 1;
+      transform: scale(1.35);
+      box-shadow:
+        0 0 12px 4px hsl(var(--hue) 100% 68% / .95),
+        0 0 30px 12px hsl(var(--hue) 100% 56% / .68),
+        0 0 62px 22px hsl(var(--hue) 100% 52% / .3);
+    }
+
+    .stage:fullscreen .bulb.is-lit {
+      transform: scale(1.45);
+      box-shadow:
+        0 0 18px 6px hsl(var(--hue) 100% 70% / .98),
+        0 0 42px 18px hsl(var(--hue) 100% 56% / .75),
+        0 0 90px 34px hsl(var(--hue) 100% 52% / .38);
+    }
+
+    .bulb.is-lit::after {
+      border-color: hsl(var(--hue) 100% 88% / .72);
+      box-shadow: 0 0 17px 4px hsl(var(--hue) 100% 62% / .35);
+    }
+
+    .status {
+      position: absolute;
+      top: 20px;
+      left: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #b7b0c7;
+      font-size: .69rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .stage:fullscreen .status {
+      top: clamp(20px, 3vh, 38px);
+      left: clamp(20px, 3vw, 42px);
+      z-index: 1;
+      font-size: .75rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #73ffe0;
+      box-shadow: 0 0 12px #73ffe0;
+    }
+
+    .paused .status-dot {
+      background: #777181;
+      box-shadow: none;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px 20px;
+      margin: 22px auto 0;
+      padding: 16px 20px;
+      border: 1px solid rgba(255, 255, 255, .09);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .control-button {
+      min-height: 42px;
+      padding: 0 17px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .07);
+      color: #f7f3ff;
+      font-size: .88rem;
+      font-weight: 650;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+    .control-button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(201, 167, 255, .55);
+      background: rgba(201, 167, 255, .13);
+    }
+
+    .control-button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid #c9a7ff;
+      outline-offset: 3px;
+    }
+
+    .speed-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: #b7b0c7;
+      font-size: .8rem;
+    }
+
+    input[type="range"] {
+      width: 118px;
+      accent-color: #c9a7ff;
+      cursor: pointer;
+    }
+
+    .speed-value {
+      min-width: 39px;
+      color: #f7f3ff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hint {
+      margin: 18px 0 0;
+      color: #716b80;
+      font-size: .75rem;
+    }
+
+    @keyframes beam-drift {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fullscreen-beam-flow {
+      from { transform: translate3d(-2%, 0, 0) rotate(-2deg); }
+      to { transform: translate3d(2%, 1%, 0) rotate(2deg); }
+    }
+
+    @keyframes atmosphere-drift {
+      from { transform: translate3d(-2%, 0, 0); }
+      to { transform: translate3d(2%, 1%, 0); }
+    }
+
+    @media (max-width: 560px) {
+      .page { padding: 34px 14px; }
+      .stage { min-height: 290px; border-radius: 18px; }
+      .bulb-grid { width: 88%; grid-template-columns: repeat(8, minmax(12px, 1fr)); gap: 22px 12px; }
+      .controls { gap: 12px; padding: 14px; }
+      .speed-control { order: 1; width: 100%; justify-content: center; }
+    }
+
+    @media (max-width: 720px) {
+      .stage:fullscreen .bulb-grid {
+        width: min(88%, 720px);
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: clamp(22px, 5vh, 42px) clamp(12px, 4vw, 28px);
+      }
+
+      .stage:fullscreen .bulb {
+        width: clamp(18px, 5vw, 30px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="show" aria-labelledby="page-title">
+      <p class="eyebrow">Lights on · music up</p>
+      <h1 id="page-title">RGB DISCO</h1>
+      <p class="subtitle">A little color for your corner of the internet.</p>
+
+      <div class="stage" id="stage" aria-label="Animated RGB disco lights">
+        <div class="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="statusText">Show is live</span>
+        </div>
+        <div class="bulb-grid" id="bulbGrid" aria-hidden="true"></div>
+      </div>
+
+      <div class="controls" aria-label="Disco light controls">
+        <button class="control-button" id="toggleButton" type="button" aria-pressed="true">Pause lights</button>
+        <label class="speed-control" for="speed">
+          <span>Speed</span>
+          <input id="speed" type="range" min="50" max="400" step="10" value="140">
+          <span class="speed-value" id="speedValue">140 ms</span>
+        </label>
+        <button class="control-button" id="fullscreenButton" type="button">Full screen</button>
+      </div>
+      <p class="hint">Lights chase one after another and change color as they go.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const grid = document.getElementById("bulbGrid");
+      const stage = document.getElementById("stage");
+      const toggleButton = document.getElementById("toggleButton");
+      const fullscreenButton = document.getElementById("fullscreenButton");
+      const speedInput = document.getElementById("speed");
+      const speedValue = document.getElementById("speedValue");
+      const statusText = document.getElementById("statusText");
+      const bulbCount = 48;
+      const bulbs = [];
+      let activeIndex = 0;
+      let colorShift = 0;
+      let timer;
+      let isPlaying = true;
+
+      for (let index = 0; index < bulbCount; index += 1) {
+        const bulb = document.createElement("span");
+        bulb.className = "bulb";
+        bulb.style.setProperty("--hue", (index * 29) % 360);
+        grid.appendChild(bulb);
+        bulbs.push(bulb);
+      }
+
+      function advanceLights() {
+        bulbs[activeIndex].classList.remove("is-lit");
+        activeIndex = (activeIndex + 1) % bulbCount;
+        colorShift = (colorShift + 19) % 360;
+        bulbs.forEach(function (bulb, index) {
+          bulb.style.setProperty("--hue", (index * 29 + colorShift) % 360);
+        });
+        bulbs[activeIndex].classList.add("is-lit");
+      }
+
+      function startShow() {
+        window.clearInterval(timer);
+        timer = window.setInterval(advanceLights, Number(speedInput.value));
+      }
+
+      toggleButton.addEventListener("click", function () {
+        isPlaying = !isPlaying;
+        toggleButton.textContent = isPlaying ? "Pause lights" : "Play lights";
+        toggleButton.setAttribute("aria-pressed", String(isPlaying));
+        statusText.textContent = isPlaying ? "Show is live" : "Show is paused";
+        stage.classList.toggle("paused", !isPlaying);
+        if (isPlaying) {
+          startShow();
+        } else {
+          window.clearInterval(timer);
+        }
+      });
+
+      speedInput.addEventListener("input", function () {
+        speedValue.textContent = speedInput.value + " ms";
+        if (isPlaying) startShow();
+      });
+
+      fullscreenButton.addEventListener("click", function () {
+        if (!document.fullscreenElement) {
+          if (stage.requestFullscreen) stage.requestFullscreen();
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      });
+
+      document.addEventListener("fullscreenchange", function () {
+        fullscreenButton.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
+      });
+
+      bulbs[activeIndex].classList.add("is-lit");
+      startShow();
+    }());
+  </script>
+</body>
+</html>

@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0F766E">
   <meta name="color-scheme" content="light">
   <!-- Build stamp for service-worker cache busting. Maintained by tools/stamp-build.ps1. -->
-  <meta name="heynuo-build" content="2026-11-29-light-only-1">
+  <meta name="heynuo-build" content="2026-11-30-ui-refresh-3">
 
   <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
   <script>
@@ -60,10 +60,11 @@
   <link rel="preload" href="assets/fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <!-- Shared Design System Tokens (Light) -->
-  <link rel="stylesheet" href="css/shared-layout.css?v=2026-11-29-light-only-1">
+  <link rel="stylesheet" href="css/shared-layout.css?v=2026-11-30-ui-refresh-3">
 
-  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-11-29-light-only-1">
+  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-11-30-ui-refresh-3">
 
+  <link rel="stylesheet" href="css/rgb-header-strip.css">
 </head>
 
 <body class="bg-bg-canvas font-body-article text-body-article text-on-surface antialiased selection:bg-primary-container selection:text-on-primary min-h-screen flex flex-col transition-colors duration-200">
@@ -681,8 +682,9 @@
               updateCharCount();
             }
           }
-        } catch (e) {
-          console.warn('LocalStorage draft retrieval suppressed', e);
+        } catch (error) {
+          console.warn('Unable to restore the contact draft.', error);
+          setFeedback('A saved draft could not be restored in this browser.', true);
         }
       }
 
@@ -695,7 +697,10 @@
             message: messageInput ? messageInput.value : ''
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-        } catch (e) {}
+        } catch (error) {
+          console.warn('Unable to save the contact draft.', error);
+          setFeedback('Draft storage is unavailable. Copy your message before leaving.', true);
+        }
       }
 
       function updateCharCount() {
@@ -725,9 +730,18 @@
             if (emailInput) emailInput.value = '';
             if (subjectInput) subjectInput.value = '';
             if (messageInput) messageInput.value = '';
-            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            let draftRemoved = true;
+            try {
+              localStorage.removeItem(STORAGE_KEY);
+            } catch (error) {
+              draftRemoved = false;
+              console.warn('Unable to remove the saved contact draft.', error);
+            }
             updateCharCount();
-            setFeedback('Draft successfully cleared.');
+            setFeedback(
+              draftRemoved ? 'Draft successfully cleared.' : 'Form cleared, but the saved draft could not be removed.',
+              !draftRemoved
+            );
           }
         });
       }
@@ -897,6 +911,6 @@
   <script src="buttons.js" defer></script>
   <script src="js/script.js" defer></script>
   <!-- Shared Layout: Header, Footer, Theme Switcher -->
-  <script src="js/shared-layout.js?v=2026-11-29-light-only-1"></script>
+  <script src="js/shared-layout.js?v=2026-11-30-ui-refresh-3"></script>
 </body>
 </html>

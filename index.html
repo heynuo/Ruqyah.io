@@ -7,7 +7,7 @@
   <meta name="shell-type" content="web_standard">
   <meta name="theme-color" content="#0F766E">
   <meta name="color-scheme" content="light">
-  <meta name="heynuo-build" content="2026-11-29-light-only-1">
+  <meta name="heynuo-build" content="2026-11-30-ui-refresh-3">
 
   <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
   <script>
@@ -224,7 +224,7 @@
     href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
   <!-- Shared Design System Tokens (Light) -->
-  <link rel="stylesheet" href="css/shared-layout.css?v=2026-11-29-light-only-1">
+  <link rel="stylesheet" href="css/shared-layout.css?v=2026-11-30-ui-refresh-3">
   <link rel="stylesheet" href="css/allah-tribute.css?v=2026-11-14-1">
   <style>
     #heynuo-footer {
@@ -240,11 +240,12 @@
 
   </style>
 
-  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-11-29-light-only-1">
+  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-11-30-ui-refresh-3">
   <!-- Deferred before the home-page controller so this data stays off the parser-critical path. -->
   <script src="js/audio-reciter-data.js" defer></script>
   <script src="js/r2-config.js" defer></script>
-  <script defer src="js/r2-media.js?v=2026-11-29-light-only-1"></script>
+  <script defer src="js/r2-media.js?v=2026-11-30-ui-refresh-3"></script>
+  <link rel="stylesheet" href="css/rgb-header-strip.css">
 </head>
 
 <body
@@ -341,7 +342,7 @@
           <section class="w-full mb-4" aria-label="Featured video">
             <div class="overflow-hidden rounded-lg border border-border-subtle bg-black shadow-xs">
               <video class="block w-full aspect-video object-contain bg-black" controls playsinline preload="metadata" data-media-eager
-                aria-label="Featured video" width="1280" height="720" poster="assets/videos/posters/featured.jpg"
+                aria-label="Featured video" width="1280" height="720" poster="assets/videos/posters/featured.jpg.svg"
                 style="display:block;width:100%;height:auto;aspect-ratio:16 / 9;">
                 <source data-media-src="assets/videos/recreated_video_v3.mp4" type="video/mp4">
                 Your browser does not support HTML5 video playback. <a
@@ -1148,7 +1149,7 @@
         <article class="rounded-xl border border-border-strong/30 bg-surface shadow-xs overflow-hidden">
           <div class="aspect-video bg-black">
             <video class="w-full h-full" controls playsinline preload="none" width="1280" height="720"
-              poster="assets/videos/posters/reflection-01.jpg" aria-labelledby="video-one-title">
+              poster="assets/videos/posters/reflection-01.jpg.svg" aria-labelledby="video-one-title">
               <source data-media-src="assets/videos/video-1.mp4" type="video/mp4">
               Your browser does not support in-page video playback. <a href="assets/videos/video-1.mp4" data-media-href="assets/videos/video-1.mp4">Download the
                 MP4</a> instead.
@@ -1167,7 +1168,7 @@
         <article class="rounded-xl border border-border-strong/30 bg-surface shadow-xs overflow-hidden">
           <div class="aspect-video bg-black">
             <video class="w-full h-full" controls playsinline preload="none" width="1280" height="720"
-              poster="assets/videos/posters/reflection-02.jpg" aria-labelledby="video-two-title">
+              poster="assets/videos/posters/reflection-02.jpg.svg" aria-labelledby="video-two-title">
               <source data-media-src="assets/videos/video-2.mp4?v=2026-11-15-video2" type="video/mp4">
               Your browser does not support in-page video playback. <a href="assets/videos/video-2.mp4?v=2026-11-15-video2" data-media-href="assets/videos/video-2.mp4?v=2026-11-15-video2">Download the
                 MP4</a> instead.
@@ -1186,7 +1187,7 @@
         <article class="rounded-xl border border-border-strong/30 bg-surface shadow-xs overflow-hidden">
           <div class="aspect-video bg-black">
             <video class="w-full h-full" controls playsinline preload="none" width="1280" height="720"
-              poster="assets/videos/posters/reflection-03.jpg" aria-labelledby="video-three-title">
+              poster="assets/videos/posters/reflection-03.jpg.svg" aria-labelledby="video-three-title">
               <source data-media-src="assets/videos/video-3.mp4?v=2026-11-14-video3" type="video/mp4">
               Your browser does not support in-page video playback. <a href="assets/videos/video-3.mp4?v=2026-11-14-video3"
                 data-media-href="assets/videos/video-3.mp4?v=2026-11-14-video3">Download the MP4</a> instead.
@@ -1205,7 +1206,7 @@
         <article class="rounded-xl border border-border-strong/30 bg-surface shadow-xs overflow-hidden">
           <div class="aspect-video bg-black">
             <video class="w-full h-full" controls playsinline preload="none" width="1280" height="720"
-              poster="assets/videos/posters/reflection-04.jpg" aria-labelledby="video-four-title">
+              poster="assets/videos/posters/reflection-04.jpg.svg" aria-labelledby="video-four-title">
               <source data-media-src="assets/videos/video-4.mp4?v=2026-11-04-video4" type="video/mp4">
               Your browser does not support in-page video playback. <a href="assets/videos/video-4.mp4?v=2026-11-04-video4"
                 data-media-href="assets/videos/video-4.mp4?v=2026-11-04-video4">Download the MP4</a> instead.
@@ -1225,7 +1226,7 @@
           class="rounded-xl border border-border-strong/30 bg-surface shadow-xs overflow-hidden lg:col-span-2 lg:w-1/2 lg:justify-self-center">
           <div class="aspect-video bg-black">
             <video class="w-full h-full" controls playsinline preload="none" width="1280" height="720"
-              poster="assets/videos/posters/reflection-05.jpg" aria-labelledby="video-five-title">
+              poster="assets/videos/posters/reflection-05.jpg.svg" aria-labelledby="video-five-title">
               <source data-media-src="assets/videos/video-5-final.mp4" type="video/mp4">
               Your browser does not support in-page video playback. <a href="assets/videos/video-5-final.mp4" data-media-href="assets/videos/video-5-final.mp4">Download
                 the MP4</a> instead.
@@ -1964,7 +1965,7 @@
   <script src="js/script.js" defer></script>
   <script src="js/home-page.js" defer></script>
   <!-- Shared Layout: Header, Footer, Theme Switcher -->
-  <script src="js/shared-layout.js?v=2026-11-29-light-only-1"></script>
+  <script src="js/shared-layout.js?v=2026-11-30-ui-refresh-3"></script>
 </body>
 
 </html>

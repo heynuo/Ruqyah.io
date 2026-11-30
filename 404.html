@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0F766E">
   <meta name="color-scheme" content="light">
   <!-- Build stamp for service-worker cache busting. Maintained by tools/stamp-build.ps1. -->
-  <meta name="heynuo-build" content="2026-11-29-light-only-1">
+  <meta name="heynuo-build" content="2026-11-30-ui-refresh-3">
 
   <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
   <script>
@@ -49,9 +49,9 @@
   <link rel="preload" href="assets/fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <!-- Shared Design System Tokens (Light) -->
-  <link rel="stylesheet" href="css/shared-layout.css?v=2026-11-29-light-only-1">
+  <link rel="stylesheet" href="css/shared-layout.css?v=2026-11-30-ui-refresh-3">
 
-  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-11-29-light-only-1">
+  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-11-30-ui-refresh-3">
 
   <!-- Page-specific: 404 error hero styles -->
   <style>
@@ -104,6 +104,7 @@
       background: rgb(var(--color-primary)); transition: width 0.1s linear;
     }
   </style>
+  <link rel="stylesheet" href="css/rgb-header-strip.css">
 </head>
 <body class="bg-bg-canvas font-body-article text-on-surface antialiased min-h-screen flex flex-col pb-32 transition-colors duration-200">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-on-primary focus:rounded-md focus:shadow-lg focus:outline-none">Skip to main content</a>
@@ -250,7 +251,7 @@
   <script src="buttons.js" defer></script>
   <script src="js/script.js" defer></script>
   <!-- Shared Layout: Header, Footer, Theme Switcher -->
-  <script src="js/shared-layout.js?v=2026-11-29-light-only-1"></script>
+  <script src="js/shared-layout.js?v=2026-11-30-ui-refresh-3"></script>
   <script>
     (function () {
       var searchBtn = document.getElementById('notFoundSearchBtn');

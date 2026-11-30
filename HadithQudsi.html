@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="heynuo-build" content="2026-11-29-light-only-1">
+  <meta name="heynuo-build" content="2026-11-30-ui-refresh-3">
   <title>Hadith Qudsi — Al-Fatiha, Do Hisse</title>
   <meta name="description"
     content="A cinematic retelling of Hadith Qudsi (Sahih Muslim 395): Al-Fatiha in two parts — Allah's share and the servant's share — with recitation and visuals.">
@@ -1113,7 +1113,8 @@
     }
   </style>
   <script defer src="js/r2-config.js"></script>
-  <script defer src="js/r2-media.js?v=2026-11-29-light-only-1"></script>
+  <script defer src="js/r2-media.js?v=2026-11-30-ui-refresh-3"></script>
+  <link rel="stylesheet" href="css/rgb-header-strip.css">
 </head>
 
 <body>
@@ -1127,7 +1128,7 @@
   <main id="stage" tabindex="-1">
     <div id="cam">
       <video id="mediaTrack" playsinline preload="metadata" muted style="display:none" data-media-eager>
-        <source src="assets/videos/reference-preview.mp4" data-media-src="assets/videos/reference-preview.mp4" type="video/mp4">
+        <source src="https://pub-d881766908374a05ad89716ad70518eb.r2.dev/assets/videos/reference-preview.mp4" type="video/mp4">
         <source src="assets/audio/audio.mp3" data-media-src="assets/audio/audio.mp3" type="audio/mpeg">
       </video>
 
@@ -1263,8 +1264,53 @@
       let curBase = 0;
       const camEl = document.getElementById('cam');
       const stageEl = document.getElementById('stage');
+      const EFFECT_DPR = Math.min(window.devicePixelRatio || 1, 1.5);
       let camS = 1, camTx = 0, camTy = 0;
       const OX = 640, OY = 360;
+
+      function createFrameLoop(callback) {
+        let frameId = 0;
+        let running = false;
+
+        function schedule() {
+          if (running && !frameId && document.visibilityState === 'visible') {
+            frameId = requestAnimationFrame(frame);
+          }
+        }
+
+        function frame(now) {
+          frameId = 0;
+          if (!running || document.visibilityState !== 'visible') return;
+          if (callback(now) === false) {
+            running = false;
+            return;
+          }
+          schedule();
+        }
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            schedule();
+          } else if (frameId) {
+            cancelAnimationFrame(frameId);
+            frameId = 0;
+          }
+        });
+
+        return {
+          start() {
+            running = true;
+            schedule();
+          },
+          stop() {
+            running = false;
+            if (frameId) {
+              cancelAnimationFrame(frameId);
+              frameId = 0;
+            }
+          }
+        };
+      }
 
       const clamp01 = x => Math.max(0, Math.min(1, x));
       const easeIO = x => { x = clamp01(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
@@ -1357,10 +1403,13 @@
       }
 
       function localCenter(el, sr, k) {
-        const r = el.getBoundingClientRect();
-        const qx = (r.left + r.width / 2 - sr.left) / k;
-        const qy = (r.top + r.height / 2 - sr.top) / k;
-        return { x: OX + (qx - OX - camTx) / camS, y: OY + (qy - OY - camTy) / camS };
+        if (!el.center) {
+          const r = el.el.getBoundingClientRect();
+          const qx = (r.left + r.width / 2 - sr.left) / k;
+          const qy = (r.top + r.height / 2 - sr.top) / k;
+          el.center = { x: OX + (qx - OX - camTx) / camS, y: OY + (qy - OY - camTy) / camS };
+        }
+        return el.center;
       }
 
       function evalShot(sh, t, sr, k) {
@@ -1372,11 +1421,11 @@
         if (a <= 0.0001) return null;
 
         const keys = sh.keys;
-        let prev = localCenter(keys[0].el, sr, k);
+        let prev = localCenter(keys[0], sr, k);
         let fx = prev.x, fy = prev.y;
         for (let j = 1; j < keys.length; j++) {
           const f = easeIO((t - (keys[j].t - 0.04)) / sh.move);
-          const p = localCenter(keys[j].el, sr, k);
+          const p = localCenter(keys[j], sr, k);
           if (f > 0) { fx += f * (p.x - prev.x); fy += f * (p.y - prev.y); }
           prev = p;
         }
@@ -1390,6 +1439,21 @@
         tx = Math.max(-mx, Math.min(mx, tx));
         ty = Math.max(-my, Math.min(my, ty));
         return { a, tx, ty };
+      }
+
+      let stageBounds = null;
+      let stageScale = 1;
+      function refreshStageMetrics() {
+        const bounds = stageEl.getBoundingClientRect();
+        stageBounds = { left: bounds.left, top: bounds.top };
+        stageScale = bounds.width / 1280 || 1;
+        shots.forEach(shot => shot.keys.forEach(key => { key.center = null; }));
+      }
+
+      function resetCameraCenters(target) {
+        shots.forEach(shot => shot.keys.forEach(key => {
+          if (!target || target.contains(key.el)) key.center = null;
+        }));
       }
 
       const mbEl = document.getElementById('mbBlur');
@@ -1419,11 +1483,9 @@
         }
 
         let sumA = 0, maxA = 0, sx = 0, sy = 0;
-        if (shots.length) {
-          const sr = stageEl.getBoundingClientRect();
-          const k = sr.width / 1280 || 1;
+        if (shots.length && stageBounds) {
           shots.forEach(sh => {
-            const r = evalShot(sh, t, sr, k);
+            const r = evalShot(sh, t, stageBounds, stageScale);
             if (r) { sumA += r.a; maxA = Math.max(maxA, r.a); sx += r.a * r.tx; sy += r.a * r.ty; }
           });
         }
@@ -1568,6 +1630,11 @@
           el.innerHTML = `${headerHTML}<div class="arabic-wrap ${wrapPos}">${arLines}</div>${romanHTML}${creditHTML}`;
         }
         segWrap.appendChild(el);
+      });
+      segWrap.addEventListener('transitionend', (event) => {
+        if (event.target.matches('.header-group, .muahida-center')) {
+          resetCameraCenters(event.target);
+        }
       });
 
       let activeTimers = [];
@@ -1789,7 +1856,9 @@
       }
 
       const dCv = document.getElementById('dust'), dctx = dCv.getContext('2d');
-      const DPR = 2; dCv.width = 1280 * DPR; dCv.height = 720 * DPR;
+      const DPR = EFFECT_DPR;
+      dCv.width = Math.round(1280 * DPR);
+      dCv.height = Math.round(720 * DPR);
       const rayCv = document.getElementById('rays'), rctx = rayCv.getContext('2d');
       rayCv.width = 1280; rayCv.height = 720;
       const specCv = document.getElementById('spectrum'), sctx = specCv.getContext('2d');
@@ -1899,7 +1968,7 @@
 
       let currentIdx = -1;
       let startTime = 0;
-      let rafId = null;
+      let playbackLoop;
       let usingMediaClock = false;
       let soundEnabled = false;
 
@@ -1956,9 +2025,9 @@
         document.head.appendChild(css);
 
         /* ---------- overlay canvas (embers + waveform) ---------- */
-        const DPR = 2;
+        const DPR = EFFECT_DPR;
         const cv = document.createElement('canvas');
-        cv.id = 'fxOverlay'; cv.width = 1280 * DPR; cv.height = 720 * DPR;
+        cv.id = 'fxOverlay'; cv.width = Math.round(1280 * DPR); cv.height = Math.round(720 * DPR);
         stageEl.insertBefore(cv, stageEl.querySelector('.lens'));
         const cx = cv.getContext('2d');
 
@@ -1973,6 +2042,12 @@
           o.innerHTML = '<i class="l"></i><i class="r"></i><b></b>';
           seg.appendChild(o);
           orns[i] = { o, wrap, l: o.querySelector('.l'), r: o.querySelector('.r'), d: o.querySelector('b') };
+        });
+        orns.forEach(od => {
+          if (od) od.top = od.wrap.offsetTop + od.wrap.offsetHeight + 2;
+        });
+        orns.forEach(od => {
+          if (od) od.o.style.top = od.top + 'px';
         });
 
         /* ---------- helpers ---------- */
@@ -2049,7 +2124,6 @@
             const x = (t - st) / 0.7;
             const out = (s.end - t) < 0.5 ? Math.max(0, (s.end - t) / 0.5) : 1;
             if (x <= 0) { od.o.style.opacity = '0'; return; }
-            od.o.style.top = (od.wrap.offsetTop + od.wrap.offsetHeight + 2) + 'px';
             od.o.style.opacity = out.toFixed(3);
             const e = eo(x);
             od.l.style.transform = od.r.style.transform = `scaleX(${e.toFixed(3)})`;
@@ -2091,9 +2165,8 @@
               cx.fillRect(x0 + i * (bw + gap), base - h / 2, bw, h);
             }
           }
-          requestAnimationFrame(loop);
         }
-        requestAnimationFrame(loop);
+        createFrameLoop(loop).start();
       })();
 
       /* =====================================================================
@@ -2174,9 +2247,8 @@
               sp.classList.toggle('on', t >= a && t < b + 0.14);
             });
           });
-          requestAnimationFrame(loop);
         }
-        requestAnimationFrame(loop);
+        createFrameLoop(loop).start();
       })();
 
       // 8) Frame loop — everything derived from elapsed time
@@ -2184,7 +2256,6 @@
       function ease(cur, tgt, k) { return cur + (tgt - cur) * (1 - Math.exp(-k * (1 / 60))); }
 
       function fxFrame(ms) {
-        if (!prefersReducedMotion) requestAnimationFrame(fxFrame);
         const dt = Math.min(0.05, Math.max(0, (ms - lastMs) / 1000));
         lastMs = ms;
         const t = ms / 1000;
@@ -2233,7 +2304,7 @@
         FX.myT = (e.clientY - r.top) / r.height - 0.5;
       });
       stageEl.addEventListener('pointerdown', primeAudio);
-      if (!prefersReducedMotion) requestAnimationFrame(fxFrame);
+      if (!prefersReducedMotion) createFrameLoop(fxFrame).start();
 
       /* =======================================================================
          SEGMENT ACTIVATION
@@ -2394,13 +2465,15 @@
 
         if (elapsed >= TOTAL_DUR || (usingMediaClock && mediaTrack.ended)) {
           if (!prefersReducedMotion) setTimeout(() => play(true), 1400);
-          return;
+          return false;
         }
-        rafId = requestAnimationFrame(tick);
+        return true;
       }
 
+      playbackLoop = createFrameLoop(tick);
+
       function play(fromStart = true) {
-        cancelAnimationFrame(rafId);
+        playbackLoop.stop();
         clearTimers();
         currentIdx = -2;
         const seekOff = fromStart ? (parseFloat((location.hash.match(/t=([\d.]+)/) || [])[1]) || 0) : 0;
@@ -2414,7 +2487,7 @@
               .catch(() => { usingMediaClock = false; updateSoundUI(); });
           }
         }
-        tick();
+        if (tick() !== false) playbackLoop.start();
       }
 
       function loadAudioFile(file) {
@@ -2523,6 +2596,7 @@
         const scale = Math.min(viewportWidth / 1280, viewportHeight / 720);
         stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
         document.documentElement.style.setProperty('--stage-scale', String(scale));
+        refreshStageMetrics();
       }
       try {
         if (window.self !== window.top) document.body.classList.add('is-embedded');
@@ -2538,8 +2612,6 @@
         if (prefersReducedMotion) {
           startTime = performance.now() - 800;
           tick();
-          cancelAnimationFrame(rafId);
-          rafId = 0;
         } else {
           play(true);
         }

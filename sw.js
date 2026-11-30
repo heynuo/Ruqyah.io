@@ -71,7 +71,13 @@ const PRECACHE_URLS = [
   'assets/icons/share.png',
   'assets/icons/bookmark.png',
   'assets/icons/icon-192.png',
-  'assets/icons/icon-512.png'
+  'assets/icons/icon-512.png',
+  'assets/videos/posters/featured.jpg.svg',
+  'assets/videos/posters/reflection-01.jpg.svg',
+  'assets/videos/posters/reflection-02.jpg.svg',
+  'assets/videos/posters/reflection-03.jpg.svg',
+  'assets/videos/posters/reflection-04.jpg.svg',
+  'assets/videos/posters/reflection-05.jpg.svg'
 ];
 
 // Install Event - Pre-cache the app shell before taking control.

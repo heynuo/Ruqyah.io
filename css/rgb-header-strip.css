@@ -1,0 +1,39 @@
+html::before {
+  content: "";
+  position: fixed;
+  inset: env(safe-area-inset-top, 0px) 0 auto;
+  z-index: 2147483647;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #ff3b64 0%,
+    #ff8a24 18%,
+    #f6d54a 34%,
+    #35c77b 50%,
+    #20b8d5 66%,
+    #3975e8 82%,
+    #ec4b9b 100%
+  );
+  background-size: 200% 100%;
+  animation: rgb-header-strip-flow 24s linear infinite;
+}
+
+@keyframes rgb-header-strip-flow {
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html::before {
+    animation: none;
+    background-position: 50% 50%;
+  }
+}
+
+@media print {
+  html::before {
+    display: none;
+  }
+}

@@ -1,0 +1,192 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const vm = require('node:vm');
+
+const mediaScript = fs.readFileSync(
+  path.join(__dirname, '..', 'js', 'r2-media.js'),
+  'utf8'
+);
+const quranHtml = fs.readFileSync(path.join(__dirname, '..', 'quran.html'), 'utf8');
+const verseHtml = fs.readFileSync(path.join(__dirname, '..', 'quran-verses.html'), 'utf8');
+
+test('the initial Qur’an document does not duplicate all directory cards', () => {
+  const staticCardCount = (quranHtml.match(/class="surah-card(?:\s|")/g) || []).length;
+  assert.equal(staticCardCount, 0);
+});
+
+test('the verse archive loads its data and page controller without blocking HTML parsing', () => {
+  const dataScript = '<script defer src="js/data/master-verses-data.js"></script>';
+  const controllerScript = '<script defer src="js/quran-verses-page.js"></script>';
+  const dataIndex = verseHtml.indexOf(dataScript);
+  const controllerIndex = verseHtml.indexOf(controllerScript);
+
+  assert.notEqual(dataIndex, -1);
+  assert.notEqual(controllerIndex, -1);
+  assert.ok(dataIndex < controllerIndex);
+});
+
+test('pages loading the media helper use an invalidated and consistent cache stamp', () => {
+  const root = path.join(__dirname, '..');
+  const mediaPages = fs.readdirSync(root)
+    .filter((file) => file.endsWith('.html'))
+    .map((file) => ({
+      file,
+      html: fs.readFileSync(path.join(root, file), 'utf8')
+    }))
+    .filter(({ html }) => html.includes('js/r2-media.js'));
+
+  assert.ok(mediaPages.length > 0);
+  for (const { file, html } of mediaPages) {
+    const buildStamp = html.match(/<meta name="heynuo-build" content="([^"]+)">/);
+    const mediaScript = html.match(/<script (?:defer )?src="js\/r2-media\.js\?v=([^"]+)"/);
+
+    assert.ok(buildStamp, `${file} should declare its service worker build stamp`);
+    assert.ok(mediaScript, `${file} should version its media helper`);
+    assert.equal(mediaScript[1], buildStamp[1], `${file} should use the current build stamp`);
+    assert.notEqual(buildStamp[1], '2026-11-30-ui-refresh-2', `${file} should invalidate the stale media helper`);
+  }
+});
+
+test('the hidden PDF iframe is marked for explicit loading', () => {
+  const iframe = verseHtml.match(/<iframe\b[^>]*\bid="pdfIframe"[^>]*>/);
+  assert.ok(iframe);
+  assert.match(iframe[0], /\bdata-media-on-demand\b/);
+  assert.doesNotMatch(iframe[0], /\ssrc=/);
+});
+
+function createMediaHarness({ onDemand = false, bounds = { top: 0, bottom: 0, width: 0, height: 0 } } = {}) {
+  const timers = [];
+  const iframe = {
+    dataset: {
+      mediaSrc: 'assets/pdf/archive.pdf',
+      mediaOnDemand: onDemand ? '' : undefined
+    },
+    loadCount: 0,
+    hasAttribute(name) {
+      return name === 'data-media-src' || (onDemand && name === 'data-media-on-demand');
+    },
+    querySelectorAll() {
+      return [];
+    },
+    getBoundingClientRect() {
+      return bounds;
+    },
+    load() {
+      this.loadCount += 1;
+    }
+  };
+  const window = {
+    RUQYAH_R2_PUBLIC_URL: 'https://media.example.test',
+    innerHeight: 800,
+    addEventListener() {},
+    removeEventListener() {},
+    setTimeout(callback, delay) {
+      timers.push({ callback, delay });
+      return timers.length;
+    }
+  };
+  const document = {
+    readyState: 'complete',
+    querySelectorAll(selector) {
+      if (selector === 'a[data-media-href]') return [];
+      if (selector === 'video, audio, iframe') return [iframe];
+      return [];
+    }
+  };
+  class IntersectionObserver {
+    constructor(callback) {
+      this.callback = callback;
+    }
+
+    observe() {}
+  }
+  window.IntersectionObserver = IntersectionObserver;
+
+  vm.runInNewContext(mediaScript, { window, document, IntersectionObserver });
+
+  return { timers, iframe, window };
+}
+
+test('hidden zero-size media stays unloaded when the observer fallback runs', () => {
+  const { timers, iframe } = createMediaHarness();
+
+  timers.find((timer) => timer.delay === 2500).callback();
+  timers.find((timer) => timer.delay === 16).callback();
+
+  assert.equal(iframe.loadCount, 0);
+  assert.equal(iframe.src, undefined);
+});
+
+test('on-demand media waits for an explicit load request', () => {
+  const { timers, iframe, window } = createMediaHarness({
+    onDemand: true,
+    bounds: { top: 0, bottom: 500, width: 800, height: 500 }
+  });
+
+  timers.filter((timer) => timer.delay === 2500).forEach((timer) => timer.callback());
+  timers.filter((timer) => timer.delay === 16).forEach((timer) => timer.callback());
+  assert.equal(iframe.loadCount, 0);
+
+  window.loadRuqyahMedia(iframe);
+  assert.equal(iframe.src, 'https://media.example.test/assets/pdf/archive.pdf');
+  assert.equal(iframe.loadCount, 1);
+});
+
+test('Tawakkul exposes stable playback, replay, and audio-failure states', () => {
+  const tawakkulHtml = fs.readFileSync(path.join(__dirname, '..', 'Tawakkul.html'), 'utf8');
+
+  assert.match(tawakkulHtml, /'Ⅱ Pause'/);
+  assert.match(tawakkulHtml, /'↻ Replay'/);
+  assert.match(tawakkulHtml, /'▶ Play'/);
+  assert.match(tawakkulHtml, /playBtn\.setAttribute\('aria-label', active \? 'Pause reflection' : 'Play reflection'\)/);
+  assert.match(tawakkulHtml, /Narration unavailable\. Use Add audio\.?'/);
+  assert.match(tawakkulHtml, /Tap Play to start narration/);
+});
+
+test('Tawakkul includes visible keyboard focus and compact mobile stage sizing', () => {
+  const tawakkulHtml = fs.readFileSync(path.join(__dirname, '..', 'Tawakkul.html'), 'utf8');
+
+  assert.match(tawakkulHtml, /:focus-visible/);
+  assert.match(tawakkulHtml, /@media \(max-width: 768px\)/);
+  assert.match(tawakkulHtml, /#stage-wrapper\.ratio-16-9/);
+  assert.match(tawakkulHtml, /#subtitle-bar/);
+  assert.match(tawakkulHtml, /captions-hidden/);
+});
+
+test('Tawakkul defaults to the bundled local MP3', () => {
+  const tawakkulHtml = fs.readFileSync(path.join(__dirname, '..', 'Tawakkul.html'), 'utf8');
+  const tawakkulMp3 = fs.readFileSync(path.join(__dirname, '..', 'assets', 'audio', 'Tawakkul.mp3'));
+
+  assert.match(tawakkulHtml, /<audio[^>]*\bsrc="assets\/audio\/Tawakkul\.mp3"/);
+  assert.doesNotMatch(tawakkulHtml, /<audio[^>]*\bdata-media-src=/);
+  assert.ok(tawakkulMp3.length > 100000, 'bundled MP3 should contain real audio data');
+  assert.ok(tawakkulMp3.subarray(0, 3).toString('ascii').startsWith('ID3') ||
+    tawakkulMp3.subarray(0, 3).equals(Buffer.from([0xff, 0xfb, 0x90])));
+});
+
+test('Tawakkul subtitle cues cover the full bundled 50-second audio timeline', () => {
+  const tawakkulHtml = fs.readFileSync(path.join(__dirname, '..', 'Tawakkul.html'), 'utf8');
+  const subtitleBlock = tawakkulHtml.match(/const subtitles = \[(?<body>[\s\S]*?)\];/);
+
+  assert.ok(subtitleBlock, 'subtitle timeline should exist');
+  const cueCount = [...subtitleBlock.groups.body.matchAll(/\{\s*(?:start:)/g)].length;
+
+  assert.equal(cueCount, 15);
+  assert.match(subtitleBlock.groups.body, /start:\s*0\.00/);
+  assert.match(subtitleBlock.groups.body, /end:\s*BASE_DURATION/);
+});
+
+test('Tawakkul exposes Hindi, Urdu, and English spoken-caption text', () => {
+  const tawakkulHtml = fs.readFileSync(path.join(__dirname, '..', 'Tawakkul.html'), 'utf8');
+
+  assert.match(tawakkulHtml, /id="sub-hindi"/);
+  assert.match(tawakkulHtml, /hindi:\s*"/);
+  assert.match(tawakkulHtml, /lang="hi-Latn"/);
+  const hindiCues = [...tawakkulHtml.matchAll(/hindi:\s*"([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(hindiCues.length, 15);
+  assert.ok(hindiCues.every((cue) => !/[\u0900-\u097F]/.test(cue)),
+    'Hindi captions should use Latin transliteration, not Devanagari');
+  assert.match(tawakkulHtml, /hindi:\s*"Sirf Allah hi par bharosa rakhein"/);
+});

@@ -4,6 +4,7 @@ Thumbs.db
 
 .workbuddy-ai/
 .workflow-kit/
+.playwright-mcp/
 
 node_modules/
 

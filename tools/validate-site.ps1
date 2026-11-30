@@ -21,13 +21,75 @@ function Get-LineNumber {
     return 1 + [System.Text.RegularExpressions.Regex]::Matches($Text.Substring(0, $Index), "`n").Count
 }
 
+function Test-R2MediaReference {
+    param(
+        [Parameter(Mandatory)][string]$Reference,
+        [Parameter(Mandatory)][string]$RelativeMediaPath,
+        [Parameter(Mandatory)][string]$R2PublicBaseUrl,
+        [Parameter(Mandatory)][hashtable]$RequestCache,
+        [Parameter(Mandatory)][AllowEmptyCollection()][System.Collections.Generic.List[string]]$Errors
+    )
+
+    $remoteUrl = "$($R2PublicBaseUrl.TrimEnd('/'))/$RelativeMediaPath"
+    if (-not $RequestCache.ContainsKey($remoteUrl)) {
+        try {
+            $request = [System.Net.HttpWebRequest]::Create($remoteUrl)
+            $request.Method = 'HEAD'
+            $request.Timeout = 10000
+            $response = $request.GetResponse()
+            $statusCode = [int]$response.StatusCode
+            $response.Dispose()
+            $RequestCache[$remoteUrl] = [PSCustomObject]@{
+                Available = $statusCode -ge 200 -and $statusCode -lt 300
+                StatusCode = $statusCode
+                Failure = $null
+            }
+        } catch {
+            $requestError = $_
+            $statusCode = $null
+            $failure = $requestError.Exception.Message
+            $webResponse = $null
+            $requestException = $requestError.Exception
+            while ($null -ne $requestException) {
+                if ($requestException -is [System.Net.WebException]) {
+                    $webResponse = $requestException.Response
+                    break
+                }
+                $requestException = $requestException.InnerException
+            }
+            if ($null -ne $webResponse) {
+                try { $statusCode = [int]$webResponse.StatusCode } catch { }
+                try { $webResponse.Dispose() } catch { }
+            }
+            $RequestCache[$remoteUrl] = [PSCustomObject]@{
+                Available = $false
+                StatusCode = $statusCode
+                Failure = $failure
+            }
+        }
+    }
+
+    $result = $RequestCache[$remoteUrl]
+    if ($result.Available) { return }
+
+    $sourceLabel = "R2 media check failed for '$Reference'"
+    if ($null -ne $result.StatusCode) {
+        $message = "$sourceLabel (HTTP $($result.StatusCode), $remoteUrl)."
+    } else {
+        $message = "$sourceLabel ($remoteUrl): $($result.Failure)"
+    }
+    if (-not $Errors.Contains($message)) { $Errors.Add($message) }
+}
+
 function Test-LocalReference {
     param(
         [Parameter(Mandatory)][string]$Reference,
         [Parameter(Mandatory)][string]$SourcePath,
         [Parameter(Mandatory)][string]$SiteRoot,
         [Parameter(Mandatory)][string]$Label,
-        [Parameter(Mandatory)][AllowEmptyCollection()][System.Collections.Generic.List[string]]$Errors
+        [Parameter(Mandatory)][AllowEmptyCollection()][System.Collections.Generic.List[string]]$Errors,
+        [Parameter(Mandatory)][AllowEmptyString()][string]$R2PublicBaseUrl,
+        [Parameter(Mandatory)][hashtable]$R2RequestCache
     )
 
     $referenceText = [System.Net.WebUtility]::HtmlDecode($Reference.Trim())
@@ -75,6 +137,13 @@ function Test-LocalReference {
 
         if ([System.IO.Directory]::Exists($targetPath)) { $targetPath = Join-Path $targetPath 'index.html' }
         if (-not [System.IO.File]::Exists($targetPath)) {
+            $relativeMediaPath = (Get-RelativePath -BasePath $SiteRoot -Path $targetPath).Replace('\', '/')
+            if ($R2PublicBaseUrl -and
+                $relativeMediaPath -match '^assets/(?:videos|allah-background-videos|audio|pdf)/') {
+                Test-R2MediaReference -Reference $Reference -RelativeMediaPath $relativeMediaPath `
+                    -R2PublicBaseUrl $R2PublicBaseUrl -RequestCache $R2RequestCache -Errors $Errors
+                return
+            }
             $Errors.Add("[$(Get-RelativePath -BasePath $SiteRoot -Path $SourcePath)] missing $Label '$Reference'.")
         }
     } catch {
@@ -92,6 +161,26 @@ try {
 
     $errors = [System.Collections.Generic.List[string]]::new()
     $warnings = [System.Collections.Generic.List[string]]::new()
+    $r2PublicBaseUrl = ''
+    $r2RequestCache = @{}
+    $r2ConfigPath = Join-Path $siteRoot 'js/r2-config.js'
+    if ([System.IO.File]::Exists($r2ConfigPath)) {
+        $r2Config = [System.IO.File]::ReadAllText($r2ConfigPath, [System.Text.Encoding]::UTF8)
+        $r2Match = [System.Text.RegularExpressions.Regex]::Match(
+            $r2Config,
+            '\bRUQYAH_R2_PUBLIC_URL\s*=\s*["''](?<url>https?://[^"'']+)["'']'
+        )
+        if ($r2Match.Success) {
+            $r2Uri = $null
+            if ([System.Uri]::TryCreate($r2Match.Groups['url'].Value, [System.UriKind]::Absolute, [ref]$r2Uri)) {
+                $isLocalHttp = $r2Uri.Scheme -eq 'http' -and
+                    ($r2Uri.Host -eq 'localhost' -or $r2Uri.Host -eq '127.0.0.1' -or $r2Uri.Host -eq '::1')
+                if ($r2Uri.Scheme -eq 'https' -or $isLocalHttp) {
+                    $r2PublicBaseUrl = $r2Uri.AbsoluteUri.TrimEnd('/')
+                }
+            }
+        }
+    }
     # Cached canonical footer template from js/shared-layout.js (read once).
     $sharedFooter = $null
     $htmlReferenceRegex = [System.Text.RegularExpressions.Regex]::new(
@@ -187,7 +276,8 @@ try {
             $reference = if ($match.Groups[1].Success) { $match.Groups[1].Value } else { $match.Groups[2].Value }
             if ([string]::IsNullOrWhiteSpace($reference)) { continue }
             $label = if ($match.Value -match '\bsrc\s*=') { 'asset reference' } elseif ($match.Value -match '\bposter\s*=') { 'poster reference' } else { 'link' }
-            Test-LocalReference -Reference $reference -SourcePath $file.FullName -SiteRoot $siteRoot -Label $label -Errors $errors
+            Test-LocalReference -Reference $reference -SourcePath $file.FullName -SiteRoot $siteRoot `
+                -Label $label -Errors $errors -R2PublicBaseUrl $r2PublicBaseUrl -R2RequestCache $r2RequestCache
         }
     }
 
@@ -200,7 +290,9 @@ try {
                     if ($match.Groups[$groupIndex].Success) { $reference = $match.Groups[$groupIndex].Value; break }
                 }
                 if ([string]::IsNullOrWhiteSpace($reference)) { continue }
-                Test-LocalReference -Reference $reference -SourcePath $file.FullName -SiteRoot $siteRoot -Label 'CSS asset reference' -Errors $errors
+                Test-LocalReference -Reference $reference -SourcePath $file.FullName -SiteRoot $siteRoot `
+                    -Label 'CSS asset reference' -Errors $errors -R2PublicBaseUrl $r2PublicBaseUrl `
+                    -R2RequestCache $r2RequestCache
             }
         }
     }

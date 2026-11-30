@@ -969,6 +969,70 @@
   // =========================================================================
   // 8. DIRECTORY SEARCH & FILTER ENGINE
   // =========================================================================
+  function escapeCardText(value) {
+    return String(value).replace(/[&<>"']/g, (character) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[character]);
+  }
+
+  function renderSurahDirectory() {
+    const grid = document.getElementById('surahs-grid');
+    if (!grid) return;
+
+    const cardsHtml = SURAHS.map((surah) => {
+      const id = Number(surah.id);
+      const active = id === activeSurahId;
+      const number = String(id).padStart(3, '0');
+      const name = escapeCardText(surah.name);
+      const meaning = escapeCardText(surah.meaning);
+      const arabic = escapeCardText(surah.arabic);
+      const type = escapeCardText(surah.type);
+      const typeClass = type === 'Makki'
+        ? 'bg-[#e6f7f3] text-[#0f766e] border-[#bbf0e4]'
+        : 'bg-[#f1ecff] text-[#6546a5] border-[#ddd0ff]';
+      const badgeClass = active
+        ? 'bg-[#005c55] text-white'
+        : 'bg-[#e6f4f1] text-[#0f766e]';
+      const playClass = active
+        ? 'bg-[#005c55] text-white'
+        : 'bg-[#e6f4f1] text-[#0f766e] hover:bg-[#005c55] hover:text-white';
+
+      return `<div class="surah-card group p-3.5 rounded-xl bg-surface border border-border-subtle shadow-sm hover:border-primary/50 hover:shadow-md transition-all flex flex-col justify-between cursor-pointer${active ? ' active-surah' : ''}" data-id="${id}" data-type="${type}" data-rev="${Number(surah.revOrder)}" data-juz="${Number(surah.juz)}" data-name="${escapeCardText(surah.name.toLowerCase())}" data-meaning="${escapeCardText(surah.meaning.toLowerCase())}" data-arabic="${arabic}" role="group">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-start gap-2.5">
+            <span class="w-[34px] h-[34px] rounded-lg ${badgeClass} font-mono text-[12px] font-bold tracking-wider flex items-center justify-center shrink-0 surah-num-badge">${number}</span>
+            <div class="flex flex-col">
+              <div class="flex items-center gap-1.5">
+                <h3 class="text-[14px] leading-tight font-bold text-on-surface group-hover:text-primary transition-colors">${name}</h3>
+              </div>
+              <span class="text-[11px] text-on-surface-variant mt-0.5">${meaning}</span>
+            </div>
+          </div>
+          <span class="font-arabic-sacred text-[1.45rem] text-[#134e4a] leading-tight select-none pt-0.5 text-right shrink-0" dir="rtl" lang="ar">${arabic}</span>
+        </div>
+        <div class="flex items-center justify-between pt-1 font-caption-meta text-[11px] text-on-surface-variant">
+          <div class="flex items-center gap-1.5">
+            <span class="px-1.5 py-0.5 rounded ${typeClass} border text-[10px] font-medium leading-none">${type}</span>
+            <span>${Number(surah.ayahs)} Ayahs</span>
+            <span class="text-outline/40" aria-hidden="true">&bull;</span>
+            <span class="font-code-mono text-[11px]">p. ${Number(surah.page)}</span>
+          </div>
+          <button class="surah-card-play w-8 h-8 rounded-lg ${playClass} flex items-center justify-center shadow-xs transition-colors cursor-pointer" title="Play Surah ${id}" type="button" data-surah="${id}" aria-label="Play Surah ${name}">
+            <span class="material-symbols-outlined text-[15px]">play_arrow</span>
+          </button>
+        </div>
+      </div>`;
+    }).join('');
+
+    grid.insertAdjacentHTML('beforeend', cardsHtml);
+    grid.setAttribute('aria-busy', 'false');
+    document.getElementById('surah-directory-loading')?.remove();
+  }
+
   function initDirectoryFilters() {
     const searchInput = document.getElementById('surah-search-input');
     const searchClear = document.getElementById('surah-search-clear');
@@ -2003,6 +2067,7 @@
   // 15. INITIALIZATION
   // =========================================================================
   document.addEventListener('DOMContentLoaded', () => {
+    renderSurahDirectory();
     initDirectoryFilters();
     updateBookmarkIcon();
     initErgonomicControls();

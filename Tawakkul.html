@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="heynuo-build" content="2026-11-29-light-only-1">
+  <meta name="heynuo-build" content="2026-11-30-ui-refresh-6">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Tawakkul — A Cinematic Reflection | Ruqyah</title>
   <meta name="description"
@@ -162,6 +162,13 @@
       border-color: rgba(255, 255, 255, 0.3);
     }
 
+    .btn:focus-visible,
+    a.back-to-archive:focus-visible,
+    #scrubber:focus-visible {
+      outline: 3px solid #fde047;
+      outline-offset: 3px;
+    }
+
     .btn.primary {
       background: #3b66f5;
       border-color: #6989f5;
@@ -287,6 +294,21 @@
         border-radius: 16px;
       }
 
+      #scrubber {
+        order: 20;
+        flex-basis: calc(100% - 82px);
+        width: auto;
+      }
+
+      #time-display {
+        order: 21;
+        flex: 0 0 auto;
+      }
+
+      .back-to-archive {
+        top: calc(118px + env(safe-area-inset-top, 0px));
+      }
+
       .btn {
         padding: 5px 9px;
         font-size: 11px;
@@ -315,18 +337,18 @@
       }
 
       #stage-wrapper {
-        width: min(calc(100vw - 16px), calc(var(--app-viewport-height) - 100px));
-        height: min(calc(100vw - 16px), calc(var(--app-viewport-height) - 100px));
+        width: min(calc(100vw - 16px), calc(var(--app-viewport-height) - 180px));
+        height: min(calc(100vw - 16px), calc(var(--app-viewport-height) - 180px));
       }
 
       #stage-wrapper.ratio-16-9 {
-        width: min(calc(100vw - 16px), calc((var(--app-viewport-height) - 100px) * 16 / 9));
-        height: calc(min(calc(100vw - 16px), calc((var(--app-viewport-height) - 100px) * 16 / 9)) * 9 / 16);
+        width: min(calc(100vw - 16px), calc((var(--app-viewport-height) - 180px) * 16 / 9));
+        height: calc(min(calc(100vw - 16px), calc((var(--app-viewport-height) - 180px) * 16 / 9)) * 9 / 16);
       }
 
       #stage-wrapper.ratio-9-16 {
-        height: min(calc(var(--app-viewport-height) - 100px), calc((100vw - 16px) * 16 / 9));
-        width: calc(min(calc(var(--app-viewport-height) - 100px), calc((100vw - 16px) * 16 / 9)) * 9 / 16);
+        height: min(calc(var(--app-viewport-height) - 180px), calc((100vw - 16px) * 16 / 9));
+        width: calc(min(calc(var(--app-viewport-height) - 180px), calc((100vw - 16px) * 16 / 9)) * 9 / 16);
       }
 
       .gcal-modal {
@@ -2208,6 +2230,13 @@
       line-height: 1.65;
     }
 
+    #sub-hindi {
+      color: #fff7c2;
+      font-size: clamp(15px, 1.9vw, 20px);
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
     #sub-eng {
       color: #f1f5f9;
       font-size: clamp(12px, 1.4vw, 15px);
@@ -2325,18 +2354,18 @@
     /* Reassert mobile stage sizing after the desktop ratio rules above. */
     @media (max-width: 768px) {
       #stage-wrapper {
-        width: min(calc(100vw - 16px), calc(var(--app-viewport-height) - 200px));
-        height: min(calc(100vw - 16px), calc(var(--app-viewport-height) - 200px));
+        width: min(calc(100vw - 16px), calc(var(--app-viewport-height) - 220px));
+        height: min(calc(100vw - 16px), calc(var(--app-viewport-height) - 220px));
       }
 
       #stage-wrapper.ratio-9-16 {
-        height: min(calc(var(--app-viewport-height) - 200px), calc((100vw - 16px) * 16 / 9));
-        width: calc(min(calc(var(--app-viewport-height) - 200px), calc((100vw - 16px) * 16 / 9)) * 9 / 16);
+        height: min(calc(var(--app-viewport-height) - 220px), calc((100vw - 16px) * 16 / 9));
+        width: calc(min(calc(var(--app-viewport-height) - 220px), calc((100vw - 16px) * 16 / 9)) * 9 / 16);
       }
 
       #stage-wrapper.ratio-16-9 {
-        width: min(calc(100vw - 16px), calc((var(--app-viewport-height) - 200px) * 16 / 9));
-        height: calc(min(calc(100vw - 16px), calc((var(--app-viewport-height) - 200px) * 16 / 9)) * 9 / 16);
+        width: min(calc(100vw - 16px), calc((var(--app-viewport-height) - 220px) * 16 / 9));
+        height: calc(min(calc(100vw - 16px), calc((var(--app-viewport-height) - 220px) * 16 / 9)) * 9 / 16);
       }
 
       #scene-progress {
@@ -2360,8 +2389,8 @@
       #stage-wrapper,
       #stage-wrapper.ratio-9-16,
       #stage-wrapper.ratio-16-9 {
-        width: min(calc(100vw - 20px), calc((var(--app-viewport-height) - 210px) * 16 / 9));
-        height: calc(min(calc(100vw - 20px), calc((var(--app-viewport-height) - 210px) * 16 / 9)) * 9 / 16);
+        width: min(calc(100vw - 20px), calc((var(--app-viewport-height) - 190px) * 16 / 9));
+        height: calc(min(calc(100vw - 20px), calc((var(--app-viewport-height) - 190px) * 16 / 9)) * 9 / 16);
       }
 
       #opening-title {
@@ -2482,7 +2511,8 @@
     }
   </style>
   <script defer src="js/r2-config.js"></script>
-  <script defer src="js/r2-media.js?v=2026-11-29-light-only-1"></script>
+  <script defer src="js/r2-media.js?v=2026-11-30-ui-refresh-6"></script>
+  <link rel="stylesheet" href="css/rgb-header-strip.css">
 </head>
 
 <body>
@@ -2531,12 +2561,12 @@
       Fullscreen</button>
     <button type="button" class="btn" id="upload-label" aria-label="Add narration audio" aria-controls="audio-upload" title="Add or replace the narration track">🎵 Add audio</button>
     <input id="audio-upload" type="file" accept="audio/*" style="display:none">
-    <span id="audio-status" role="status" aria-live="polite" aria-atomic="true">Loading Tawakkul.mp3</span>
+    <span id="audio-status" role="status" aria-live="polite" aria-atomic="true">Loading narration</span>
     <span class="hide-hint" style="font-size:11px;color:#9ca3af;">Press <b>H</b> to hide</span>
   </div>
 
   <!-- Audio Element (auto-checks local file + IndexedDB) -->
-  <audio id="audio-player" data-media-src="assets/audio/Tawakkul.mp3" preload="metadata" data-media-eager></audio>
+  <audio id="audio-player" src="assets/audio/Tawakkul.mp3" preload="metadata"></audio>
 
   <!-- Main Viewport -->
   <main id="stage-wrapper" class="ratio-16-9" aria-label="Tawakkul animated reflection">
@@ -3039,8 +3069,9 @@
     </div>
 
     <!-- Bottom Subtitle Bar -->
-    <section id="subtitle-bar" aria-label="Urdu narration and English translation" aria-live="polite" aria-atomic="true">
-      <span class="caption-kicker">Urdu narration • English translation</span>
+    <section id="subtitle-bar" aria-label="Hindi transliteration, Urdu narration, and English translation" aria-live="polite" aria-atomic="true">
+      <span class="caption-kicker">Hindi (Roman) • Urdu • English</span>
+      <div id="sub-hindi" lang="hi-Latn">Sirf Allah hi par bharosa rakhein</div>
       <div id="sub-urdu" class="urdu" lang="ur">صرف اللہ ہی پر توکل رکھیں</div>
       <div id="sub-eng">A reflection: trust Allah alone.</div>
     </section>
@@ -3069,6 +3100,8 @@
     const openingTitle = document.getElementById('opening-title');
     const stageAmbient = document.getElementById('stage-ambient');
     const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    audio.volume = 1;
+    audio.muted = false;
 
     const BASE_DURATION = 50.4533;
     let TOTAL_DURATION = 50.4533;
@@ -3088,6 +3121,7 @@
     const DB_NAME = 'TawakkulVideoAudioDB';
     const STORE_NAME = 'audioFiles';
     let audioSourceName = 'Tawakkul.mp3';
+    let localAudioFallbackAttempted = false;
 
     function setAudioActionState(hasAudio) {
       uploadLabel.classList.toggle('success', hasAudio);
@@ -3132,15 +3166,6 @@
       }
     }
 
-    loadAudioFromDB().then((blob) => {
-      if (blob) {
-        audioSourceName = 'Saved audio';
-        audio.src = URL.createObjectURL(blob);
-        setAudioActionState(true);
-        audioStatus.textContent = 'Saved narration loaded';
-      }
-    });
-
     function attachAudioFile(file) {
       if (!file) return;
       if (!file.type.startsWith('audio/') && !/\.(?:mp3|wav|ogg|m4a|aac|flac|webm)$/i.test(file.name)) {
@@ -3165,7 +3190,7 @@
         useSynthClock = true;
         synthStart = performance.now();
         setPlaybackState(true);
-        audioStatus.textContent = 'Audio ready • tap Play if playback is blocked';
+        audioStatus.textContent = 'Tap Play to start narration';
         controls.classList.add('playing');
         startAnimationLoop();
       });
@@ -3187,8 +3212,17 @@
       window.setTimeout(() => {
         // r2-media.js may be switching from a missing remote copy to the local track.
         if (audio.currentSrc !== failedSource || audio.readyState >= HTMLMediaElement.HAVE_METADATA) return;
+        if (!localAudioFallbackAttempted) {
+          localAudioFallbackAttempted = true;
+          audio.pause();
+          audio.removeAttribute('src');
+          audio.src = 'assets/audio/Tawakkul.mp3';
+          audio.load();
+          audioStatus.textContent = 'Loading local Tawakkul.mp3';
+          return;
+        }
         setAudioActionState(false);
-        audioStatus.textContent = 'Narration unavailable. Use Add audio to choose a track.';
+        audioStatus.textContent = 'Narration unavailable. Use Add audio.';
       }, 0);
     });
 
@@ -3291,21 +3325,21 @@
        ========================================================== */
     const CUTS = [3.35, 8.45, 16.60, 23.45, 34.85, 37.35, 41.65, 46.25];
     const subtitles = [
-      { start: 0.00, end: 3.50, urdu: "صرف اللہ ہی پر توکل رکھیں", eng: "A reflection: trust Allah alone." },
-      { start: 3.50, end: 7.78, urdu: "آج ہمارا توکل جو ہے وہ مادی اسباب و وسائل پر ہے", eng: "Today, we place our reliance on material means and resources—" },
-      { start: 7.78, end: 9.20, urdu: "اللّٰہ کو بھول گئے!", eng: "—and have forgotten Allah." },
-      { start: 9.20, end: 11.80, urdu: "اللّٰہ تعالیٰ مسبب الاسباب ہے", eng: "Allah is the Causer of all causes." },
-      { start: 11.80, end: 16.46, urdu: "ہمارا جو ایمان ہے وہ تو یہ ہے کہ لا حول ولا قوۃ الا باللّٰہ", eng: "Our faith is: there is no power or strength except through Allah." },
-      { start: 16.46, end: 20.95, urdu: "کوئی طاقت نہیں ہے نہ خیر کی نہ شر کی جب تک کہ اذنِ رب نہ ہو", eng: "No power for good or harm acts except by the Lord's permission." },
-      { start: 20.95, end: 22.10, urdu: "اللّٰہ نہ چاہے تو کچھ نہیں ہو سکتا", eng: "Nothing can happen unless Allah wills it." },
-      { start: 22.10, end: 28.45, urdu: "حضور ﷺ نے فرمایا: اگر تمام دنیا کے انسان مل کر تمہیں کوئی فائدہ پہنچانا چاہیں", eng: "The Prophet ﷺ said: if everyone in the world joined together to benefit you—" },
-      { start: 28.45, end: 31.35, urdu: "نہیں پہنچا سکتے! اگر اللّٰہ کا اذن نہیں ہے", eng: "—they could not benefit you beyond what Allah had decreed for you." },
-      { start: 31.35, end: CUTS[4], urdu: "نہ نقصان نہ فائدہ — جب تک کہ اللّٰہ کا اذن نہ ہو", eng: "No harm or benefit can reach you except by Allah's decree." },
-      { start: CUTS[4], end: CUTS[5], urdu: "گویا کہ مسبب الاسباب ہے اصل میں", eng: "In reality, Allah is the Causer of all causes." },
-      { start: CUTS[5], end: 39.60, urdu: "جس کے ہاتھ میں اختیارِ مطلق ہے", eng: "He alone holds absolute authority." },
-      { start: 39.60, end: CUTS[6], urdu: "یہ اسباب تو ظاہری ہیں", eng: "These are only outward means." },
-      { start: CUTS[6], end: CUTS[7], urdu: "ان کے نتائج نکلتے ہیں اگر اللّٰہ چاہے تو نکلیں گے ورنہ نہیں", eng: "Outcomes unfold only when Allah wills; otherwise, they do not." },
-      { start: CUTS[7], end: BASE_DURATION, urdu: "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ", eng: "Sufficient for me is Allah; there is no deity except Him. On Him I have relied, and He is the Lord of the Great Throne." }
+      { start: 0.00, end: 3.50, hindi: "Sirf Allah hi par bharosa rakhein", urdu: "صرف اللہ ہی پر توکل رکھیں", eng: "A reflection: trust Allah alone." },
+      { start: 3.50, end: 7.78, hindi: "Aaj hamara bharosa bhautik sadhanon aur zariye par hai", urdu: "آج ہمارا توکل جو ہے وہ مادی اسباب و وسائل پر ہے", eng: "Today, we place our reliance on material means and resources—" },
+      { start: 7.78, end: 9.20, hindi: "—aur Allah ko bhool gaye!", urdu: "اللّٰہ کو بھول گئے!", eng: "—and have forgotten Allah." },
+      { start: 9.20, end: 11.80, hindi: "Allah hi sab kaaranon ka kaaran hai", urdu: "اللّٰہ تعالیٰ مسبب الاسباب ہے", eng: "Allah is the Causer of all causes." },
+      { start: 11.80, end: 16.46, hindi: "Hamara imaan hai: Allah ke bina na shakti hai, na saamarthya", urdu: "ہمارا جو ایمان ہے وہ تو یہ ہے کہ لا حول ولا قوۃ الا باللّٰہ", eng: "Our faith is: there is no power or strength except through Allah." },
+      { start: 16.46, end: 20.95, hindi: "Rab ki raza ke bina na neki ka asar hai, na burai ka", urdu: "کوئی طاقت نہیں ہے نہ خیر کی نہ شر کی جب تک کہ اذنِ رب نہ ہو", eng: "No power for good or harm acts except by the Lord's permission." },
+      { start: 20.95, end: 22.10, hindi: "Allah na chahein to kuchh nahin ho sakta", urdu: "اللّٰہ نہ چاہے تو کچھ نہیں ہو سکتا", eng: "Nothing can happen unless Allah wills it." },
+      { start: 22.10, end: 28.45, hindi: "Nabi ﷺ ne farmaya: duniya ke log milkar tumhein faayda pahunchana chahein to", urdu: "حضور ﷺ نے فرمایا: اگر تمام دنیا کے انسان مل کر تمہیں کوئی فائدہ پہنچانا چاہیں", eng: "The Prophet ﷺ said: if everyone in the world joined together to benefit you—" },
+      { start: 28.45, end: 31.35, hindi: "Woh Allah ke faisle ke bina faayda nahin pahuncha sakte", urdu: "نہیں پہنچا سکتے! اگر اللّٰہ کا اذن نہیں ہے", eng: "—they could not benefit you beyond what Allah had decreed for you." },
+      { start: 31.35, end: CUTS[4], hindi: "Na nuksaan, na faayda—Allah ki marzi ke bina nahin", urdu: "نہ نقصان نہ فائدہ — جب تک کہ اللّٰہ کا اذن نہ ہو", eng: "No harm or benefit can reach you except by Allah's decree." },
+      { start: CUTS[4], end: CUTS[5], hindi: "Asal mein, sab asbaab ka sabab Allah hi hai", urdu: "گویا کہ مسبب الاسباب ہے اصل میں", eng: "In reality, Allah is the Causer of all causes." },
+      { start: CUTS[5], end: 39.60, hindi: "Jiske haath mein poora ikhtiyaar hai", urdu: "جس کے ہاتھ میں اختیارِ مطلق ہے", eng: "He alone holds absolute authority." },
+      { start: 39.60, end: CUTS[6], hindi: "Ye asbaab to sirf zaahiri zariye hain", urdu: "یہ اسباب تو ظاہری ہیں", eng: "These are only outward means." },
+      { start: CUTS[6], end: CUTS[7], hindi: "Nateeje Allah chahein to nikalte hain, warna nahin", urdu: "ان کے نتائج نکلتے ہیں اگر اللّٰہ چاہے تو نکلیں گے ورنہ نہیں", eng: "Outcomes unfold only when Allah wills; otherwise, they do not." },
+      { start: CUTS[7], end: BASE_DURATION, hindi: "Allah mere liye kaafi hain; maine unhi par bharosa kiya", urdu: "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ", eng: "Sufficient for me is Allah; there is no deity except Him. On Him I have relied, and He is the Lord of the Great Throne." }
     ];
 
     function clamp(v, min = 0, max = 1) {
@@ -3486,6 +3520,7 @@
 
       const subtitleTime = t + 0.000001;
       const sub = subtitles.find((s, i) => subtitleTime >= s.start && (subtitleTime < s.end || i === subtitles.length - 1)) || subtitles[subtitles.length - 1];
+      document.getElementById('sub-hindi').textContent = sub.hindi;
       document.getElementById('sub-urdu').textContent = sub.urdu;
       document.getElementById('sub-eng').textContent = sub.eng;
 
@@ -3753,6 +3788,7 @@
 
         if (currentTime >= TOTAL_DURATION - 0.05 || (!useSynthClock && audio.ended)) {
           currentTime = Math.max(0, TOTAL_DURATION - 0.05);
+          completionEventFired = true;
           setPlaybackState(false);
           audio.pause();
           controls.classList.remove('playing');
@@ -3774,7 +3810,13 @@
       window.dispatchEvent(new Event('ruqyah:tawakkul:finished'));
     }
 
-    audio.addEventListener('ended', announceFinished);
+    audio.addEventListener('ended', () => {
+      completionEventFired = true;
+      setPlaybackState(false);
+      controls.classList.remove('playing');
+      audioStatus.textContent = 'Reflection complete • replay or choose another track';
+      announceFinished();
+    });
 
     function startAnimationLoop() {
       if (animationFrameId === null) animationFrameId = requestAnimationFrame(animate);
@@ -3790,7 +3832,7 @@
       document.body.classList.toggle('is-playing', active);
       playBtn.setAttribute('aria-pressed', String(active));
       playBtn.setAttribute('aria-label', active ? 'Pause reflection' : 'Play reflection');
-      playBtn.textContent = active ? 'Pause' : 'Play';
+      playBtn.textContent = active ? 'Ⅱ Pause' : (completionEventFired ? '↻ Replay' : '▶ Play');
     }
 
     playBtn.addEventListener('click', () => {
