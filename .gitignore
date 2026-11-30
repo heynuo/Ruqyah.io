@@ -21,4 +21,5 @@ assets/pdf/
 .env.e2
 .env.imagekit
 .env.dbbyte
+.env.sia
 .env*.local

@@ -168,7 +168,30 @@ High-performance S3-compatible multi-region backup and storage across 4 regions:
    npm run e2:sync:london -- --list
    ```
 
-### 6. Media CDN Delivery & Optimization with ImageKit.io
+### 6. Back up the website to Sia Storage
+
+This keeps GitHub Pages as the live website and copies the repository's source, site files, and media into Sia through the local `s3d` S3-compatible gateway. It is a backup, not a public CDN. The sync skips `.git`, `node_modules`, `.vscode`, `.mcp.json`, and `.env*` files; it overwrites matching keys and does not delete remote objects when local files are removed.
+
+1. Install [s3d](https://sia.storage/s3d), run `s3d login`, approve the app in your browser, then start the gateway. Its S3 API defaults to `http://127.0.0.1:8000`.
+2. With the gateway running, create a dedicated user and access key:
+   ```text
+   s3d users create ruqyah-backup
+   s3d keys create ruqyah-backup
+   ```
+   Save the secret key when it is displayed; it is only shown once.
+3. Copy `.env.sia.example` to `.env.sia` and fill in the access key ID and secret key. The file is ignored by Git.
+4. Create the backup bucket, preview the selected files, then sync:
+   ```powershell
+   npm run sia:sync -- --create-bucket
+   npm run sia:sync -- --dry-run
+   npm run sia:sync
+   npm run sia:sync -- --list
+   ```
+5. Run `s3d flush` to send buffered uploads to the Sia network immediately. Keep the `s3d` data directory backed up too; it contains the local metadata needed by that gateway instance.
+
+Do not put the Sia recovery phrase or S3 secret key in website JavaScript, GitHub Pages, or a committed file. See the [Sia Storage S3 gateway guide](https://sia.storage/s3d) and [Sia Storage docs](https://docs.sia.tech/store-your-data/using-sia-storage.md).
+
+### 7. Media CDN Delivery & Optimization with ImageKit.io
 
 Global real-time image, video, and audio optimization with global CDN caching:
 
@@ -195,7 +218,7 @@ Global real-time image, video, and audio optimization with global CDN caching:
    npm run imagekit:switch:8             # Switch site CDN to Account 8
    ```
 
-### 7. Global Multi-Region Edge Storage with DBByte
+### 8. Global Multi-Region Edge Storage with DBByte
 
 Developer object storage with integrated global edge CDN caching across 4 multi-region accounts:
 

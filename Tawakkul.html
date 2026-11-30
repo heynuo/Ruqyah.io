@@ -2565,8 +2565,8 @@
     <span class="hide-hint" style="font-size:11px;color:#9ca3af;">Press <b>H</b> to hide</span>
   </div>
 
-  <!-- Audio Element (auto-checks local file + IndexedDB) -->
-  <audio id="audio-player" src="assets/audio/Tawakkul.mp3" preload="metadata"></audio>
+  <!-- Load narration from R2, with the bundled file as a fallback. -->
+  <audio id="audio-player" data-media-src="assets/audio/Tawakkul.mp3" data-media-eager preload="metadata"></audio>
 
   <!-- Main Viewport -->
   <main id="stage-wrapper" class="ratio-16-9" aria-label="Tawakkul animated reflection">
@@ -3210,7 +3210,7 @@
     audio.addEventListener('error', () => {
       const failedSource = audio.currentSrc;
       window.setTimeout(() => {
-        // r2-media.js may be switching from a missing remote copy to the local track.
+        // If the R2 copy fails, fall back to the bundled local track.
         if (audio.currentSrc !== failedSource || audio.readyState >= HTMLMediaElement.HAVE_METADATA) return;
         if (!localAudioFallbackAttempted) {
           localAudioFallbackAttempted = true;

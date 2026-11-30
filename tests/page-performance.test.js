@@ -155,12 +155,13 @@ test('Tawakkul includes visible keyboard focus and compact mobile stage sizing',
   assert.match(tawakkulHtml, /captions-hidden/);
 });
 
-test('Tawakkul defaults to the bundled local MP3', () => {
+test('Tawakkul loads the public R2 MP3 and keeps a bundled local fallback', () => {
   const tawakkulHtml = fs.readFileSync(path.join(__dirname, '..', 'Tawakkul.html'), 'utf8');
   const tawakkulMp3 = fs.readFileSync(path.join(__dirname, '..', 'assets', 'audio', 'Tawakkul.mp3'));
 
-  assert.match(tawakkulHtml, /<audio[^>]*\bsrc="assets\/audio\/Tawakkul\.mp3"/);
-  assert.doesNotMatch(tawakkulHtml, /<audio[^>]*\bdata-media-src=/);
+  assert.match(tawakkulHtml, /<audio[^>]*\bdata-media-src="assets\/audio\/Tawakkul\.mp3"/);
+  assert.match(tawakkulHtml, /<audio[^>]*\bdata-media-eager\b/);
+  assert.match(tawakkulHtml, /audio\.src = 'assets\/audio\/Tawakkul\.mp3'/);
   assert.ok(tawakkulMp3.length > 100000, 'bundled MP3 should contain real audio data');
   assert.ok(tawakkulMp3.subarray(0, 3).toString('ascii').startsWith('ID3') ||
     tawakkulMp3.subarray(0, 3).equals(Buffer.from([0xff, 0xfb, 0x90])));
