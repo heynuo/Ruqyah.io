@@ -702,13 +702,13 @@
       const autoAdvLabel = document.getElementById('auto-adv-label');
       autoAdvBtn?.setAttribute('aria-pressed', String(autoAdvance));
       if (autoAdvLabel) autoAdvLabel.textContent = autoAdvance ? 'Auto-Next: On' : 'Auto-Next: Off';
-      autoAdvBtn?.classList.toggle('opacity-70', !autoAdvance);
+      autoAdvBtn?.classList.toggle('opacity-90', !autoAdvance);
       autoAdvBtn?.addEventListener('click', () => {
         autoAdvance = !autoAdvance;
         saveAudioPreference('auto-next', autoAdvance);
         if (autoAdvLabel) autoAdvLabel.textContent = autoAdvance ? 'Auto-Next: On' : 'Auto-Next: Off';
         autoAdvBtn.setAttribute('aria-pressed', String(autoAdvance));
-        autoAdvBtn.classList.toggle('opacity-70', !autoAdvance);
+        autoAdvBtn.classList.toggle('opacity-90', !autoAdvance);
       });
 
       // 2. Copy Verse Action

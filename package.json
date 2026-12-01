@@ -4,7 +4,9 @@
   "scripts": {
     "build:css": "tailwindcss --config tailwind.config.cjs --input css/tailwind.input.css --output css/tailwind.generated.css --minify",
     "r2:upload": "node tools/r2-upload.mjs",
+    "r2:upload:2": "node tools/r2-upload.mjs --account=2",
     "r2:untrack": "node tools/r2-untrack.mjs",
+    "r2:untrack:2": "node tools/r2-untrack.mjs --account=2",
     "b2:sync": "node tools/b2-sync.mjs",
     "sia:sync": "node tools/sia-sync.mjs",
     "e2:sync": "node tools/e2-sync.mjs",
@@ -43,13 +45,15 @@
     "dbbyte:switch": "node tools/dbbyte-sync.mjs --switch-site",
     "dbbyte:switch:2": "node tools/dbbyte-sync.mjs --account=2 --switch-site",
     "dbbyte:switch:3": "node tools/dbbyte-sync.mjs --account=3 --switch-site",
-    "dbbyte:switch:4": "node tools/dbbyte-sync.mjs --account=4 --switch-site"
+    "dbbyte:switch:4": "node tools/dbbyte-sync.mjs --account=4 --switch-site",
+    "build:assets": "node tools/build-assets.mjs"
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "^3.1170.0",
     "@aws-sdk/lib-storage": "^3.1170.0",
     "@tailwindcss/container-queries": "0.1.1",
     "@tailwindcss/forms": "0.5.11",
+    "esbuild": "^0.28.2",
     "tailwindcss": "3.4.17"
   }
 }

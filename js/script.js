@@ -346,7 +346,7 @@ function initSmoothScroll() {
         if (targetEl) {
           e.preventDefault();
           targetEl.scrollIntoView({ behavior: CONFIG.smoothScrollBehavior, block: 'start' });
-          history.pushState(null, null, targetId);
+          history.pushState(null, null, `${window.location.pathname}${window.location.search}${targetId}`);
         }
       } catch (_) { }
     });
@@ -3291,6 +3291,29 @@ function initGlobalSearchShortcut() {
   });
 }
 
+// ---------- Deferred Preview Frames ----------
+// Live page previews are much heavier than images: each iframe boots a full
+// document, its CSS, scripts, and often audio/video. Keep the frame empty until
+// the visitor asks for it so the listing page stays light on first load.
+function initDeferredPreviewFrames() {
+  document.querySelectorAll('iframe[data-preview-frame]').forEach((frame) => {
+    const launcher = frame.parentElement && frame.parentElement.querySelector('[data-preview-launcher]');
+    if (!launcher) return;
+
+    const loadPreview = () => {
+      const src = frame.getAttribute('data-preview-frame');
+      if (!src) return;
+      frame.setAttribute('src', src);
+      frame.removeAttribute('data-preview-frame');
+      frame.removeAttribute('tabindex');
+      frame.setAttribute('loading', 'eager');
+      launcher.remove();
+    };
+
+    $.on(launcher, 'click', loadPreview);
+  });
+}
+
 // ---------- Initialization ----------
 function init() {
   safeRun('FooterYear', initFooterYear);
@@ -3322,6 +3345,7 @@ function init() {
   safeRun('ArticleNav', initArticleNav);
   safeRun('CommandPalette', () => CommandPalette.init());
   safeRun('GlobalSearchShortcut', initGlobalSearchShortcut);
+  safeRun('DeferredPreviewFrames', initDeferredPreviewFrames);
   safeRun('ScrollReveal', initScrollReveal);
   safeRun('CopyEmail', initCopyEmail);
   safeRun('DispatchForm', initDispatchForm);

@@ -176,7 +176,7 @@
     }
 
     .btn.success {
-      background: #0d9488;
+      background: #0f766e;
       border-color: #2dd4bf;
     }
 
@@ -2559,7 +2559,7 @@
     <button type="button" id="ratio-btn" class="btn" title="Switch aspect ratio">16:9 Wide</button>
     <button type="button" id="fullscreen-btn" class="btn" title="Toggle fullscreen" aria-label="Toggle fullscreen"><span aria-hidden="true">⛶</span>
       Fullscreen</button>
-    <button type="button" class="btn" id="upload-label" aria-label="Add narration audio" aria-controls="audio-upload" title="Add or replace the narration track">🎵 Add audio</button>
+    <button type="button" class="btn" id="upload-label" aria-label="Add audio narration" aria-controls="audio-upload" title="Add or replace the narration track">🎵 Add audio</button>
     <input id="audio-upload" type="file" accept="audio/*" style="display:none">
     <span id="audio-status" role="status" aria-live="polite" aria-atomic="true">Loading narration</span>
     <span class="hide-hint" style="font-size:11px;color:#9ca3af;">Press <b>H</b> to hide</span>
@@ -3126,7 +3126,7 @@
     function setAudioActionState(hasAudio) {
       uploadLabel.classList.toggle('success', hasAudio);
       uploadLabel.textContent = hasAudio ? '✓ Replace audio' : '🎵 Add audio';
-      uploadLabel.setAttribute('aria-label', hasAudio ? 'Replace narration audio' : 'Add narration audio');
+      uploadLabel.setAttribute('aria-label', hasAudio ? 'Replace audio narration' : 'Add audio narration');
       uploadLabel.title = hasAudio ? 'Replace the narration track' : 'Add a narration track';
     }
 

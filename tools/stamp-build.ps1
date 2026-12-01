@@ -71,7 +71,7 @@ $metaMarker = [System.Text.RegularExpressions.Regex]::new(
 )
 $metaReplacement = '${1}' + $Stamp + '${2}'
 $stylesheetMarker = [System.Text.RegularExpressions.Regex]::new(
-    '(<link rel="stylesheet" href="css/shared-layout\.css)(?:\?v=[^"]*)?(">)'
+    '(<link rel="stylesheet" href="css/shared-layout(?:\.min)?\.css)(?:\?v=[^"]*)?(">)'
 )
 $stylesheetReplacement = '${1}?v=' + $Stamp + '${2}'
 $tailwindStylesheetMarker = [System.Text.RegularExpressions.Regex]::new(

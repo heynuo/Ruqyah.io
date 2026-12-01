@@ -11,7 +11,20 @@ const MEDIA_DIRS = [
   'assets/audio',
   'assets/pdf'
 ];
-const MEDIA_EXTENSIONS = new Set(['.m4a', '.m4v', '.mov', '.mp3', '.mp4', '.pdf', '.wav', '.webm']);
+const MEDIA_EXTENSIONS = new Set([
+  '.gif', '.ico', '.jpeg', '.jpg', '.m4a', '.m4v', '.mov', '.mp3', '.mp4',
+  '.pdf', '.png', '.svg', '.wav', '.webm', '.webp'
+]);
+
+function parseAccountNumber(args) {
+  const accountArgs = args.filter((arg) => arg.startsWith('--account='));
+  if (accountArgs.length > 1) throw new Error('Use --account only once.');
+  if (!accountArgs.length) return 1;
+
+  const value = accountArgs[0].slice('--account='.length);
+  if (!/^[1-9]\d*$/.test(value)) throw new Error('--account must be a positive integer.');
+  return Number(value);
+}
 
 function parseEnv(text) {
   const values = {};
@@ -23,12 +36,14 @@ function parseEnv(text) {
   return values;
 }
 
-async function readConfig() {
+async function readConfig(accountNumber) {
+  const envFileName = accountNumber === 1 ? '.env.r2' : `.env.r2-${accountNumber}`;
   let env;
   try {
-    env = parseEnv(await readFile(path.join(ROOT, '.env.r2'), 'utf8'));
+    env = parseEnv(await readFile(path.join(ROOT, envFileName), 'utf8'));
   } catch {
-    throw new Error('Missing .env.r2. Copy .env.r2.example to .env.r2 and add your R2 settings.');
+    const exampleFileName = accountNumber === 1 ? '.env.r2.example' : `${envFileName}.example`;
+    throw new Error(`Missing ${envFileName}. Copy ${exampleFileName} to ${envFileName} and add your R2 settings.`);
   }
 
   const required = ['R2_ACCOUNT_ID', 'R2_BUCKET', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY', 'R2_PUBLIC_BASE_URL'];
@@ -64,7 +79,8 @@ async function listMediaFiles() {
 }
 
 async function main() {
-  const config = await readConfig();
+  const accountNumber = parseAccountNumber(process.argv.slice(2));
+  const config = await readConfig(accountNumber);
   const client = new S3Client({
     region: 'auto',
     endpoint: `https://${config.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,

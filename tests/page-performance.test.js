@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { spawnSync } = require('node:child_process');
 const test = require('node:test');
 const vm = require('node:vm');
 
@@ -17,8 +18,8 @@ test('the initial Qur’an document does not duplicate all directory cards', () 
 });
 
 test('the verse archive loads its data and page controller without blocking HTML parsing', () => {
-  const dataScript = '<script defer src="js/data/master-verses-data.js"></script>';
-  const controllerScript = '<script defer src="js/quran-verses-page.js"></script>';
+  const dataScript = '<script defer src="js/data/master-verses-data.min.js"></script>';
+  const controllerScript = '<script defer src="js/quran-verses-page.min.js"></script>';
   const dataIndex = verseHtml.indexOf(dataScript);
   const controllerIndex = verseHtml.indexOf(controllerScript);
 
@@ -167,6 +168,21 @@ test('Tawakkul loads the public R2 MP3 and keeps a bundled local fallback', () =
     tawakkulMp3.subarray(0, 3).equals(Buffer.from([0xff, 0xfb, 0x90])));
 });
 
+test('the second R2 account can preview local media without credentials or switching the site', () => {
+  const root = path.join(__dirname, '..');
+  const configBefore = fs.readFileSync(path.join(root, 'js', 'r2-config.js'), 'utf8');
+  const result = spawnSync(process.execPath, [
+    path.join(root, 'tools', 'r2-upload.mjs'),
+    '--account=2',
+    '--dry-run'
+  ], { cwd: root, encoding: 'utf8' });
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /R2 upload preview:/);
+  assert.doesNotMatch(result.stdout, /Updated js\/r2-config\.js/);
+  assert.equal(fs.readFileSync(path.join(root, 'js', 'r2-config.js'), 'utf8'), configBefore);
+});
+
 test('Tawakkul subtitle cues cover the full bundled 50-second audio timeline', () => {
   const tawakkulHtml = fs.readFileSync(path.join(__dirname, '..', 'Tawakkul.html'), 'utf8');
   const subtitleBlock = tawakkulHtml.match(/const subtitles = \[(?<body>[\s\S]*?)\];/);
@@ -190,4 +206,25 @@ test('Tawakkul exposes Hindi, Urdu, and English spoken-caption text', () => {
   assert.ok(hindiCues.every((cue) => !/[\u0900-\u097F]/.test(cue)),
     'Hindi captions should use Latin transliteration, not Devanagari');
   assert.match(tawakkulHtml, /hindi:\s*"Sirf Allah hi par bharosa rakhein"/);
+});
+
+test('heavy media elements do not request a missing local file before the R2 helper runs', () => {
+  const root = path.join(__dirname, '..');
+  const heavyMediaTags = /<(?:source|video|audio|iframe)\b[^>]*\bdata-media-src="assets\/(?:videos|allah-background-videos|audio|pdf)\/[^"]+"[^>]*>/g;
+
+  for (const file of fs.readdirSync(root).filter((name) => name.endsWith('.html'))) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    for (const [tag] of html.matchAll(heavyMediaTags)) {
+      assert.doesNotMatch(tag, /(?<![\w-])src=/, `${file} should let js/r2-media.js resolve its heavy media`);
+    }
+  }
+});
+
+test('the service worker precaches every HTML page', () => {
+  const root = path.join(__dirname, '..');
+  const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+
+  for (const page of fs.readdirSync(root).filter((name) => name.endsWith('.html'))) {
+    assert.match(serviceWorker, new RegExp(`'${page.replace('.', '\\.')}'`), `${page} should be available offline`);
+  }
 });

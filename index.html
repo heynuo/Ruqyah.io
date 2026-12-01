@@ -217,14 +217,14 @@
   <!-- Typography Preconnect & Font Inclusions (Unified) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="assets/fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/material-symbols-outlined-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev" crossorigin>
   <link rel="dns-prefetch" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev">
   <link
     href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
   <!-- Shared Design System Tokens (Light) -->
-  <link rel="stylesheet" href="css/shared-layout.css?v=2026-11-30-ui-refresh-3">
+  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-11-30-ui-refresh-3">
   <link rel="stylesheet" href="css/allah-tribute.css?v=2026-11-14-1">
   <style>
     #heynuo-footer {
@@ -498,12 +498,16 @@
                 <a href="HadithQudsi.html"
                   class="shrink-0 text-xs font-semibold text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Open full page</a>
               </div>
-              <div class="overflow-hidden rounded-lg border border-border-subtle bg-black" style="aspect-ratio:16 / 9;">
-                <iframe class="block h-full w-full border-0 bg-black"
-                  src="HadithQudsi.html"
+              <div class="relative overflow-hidden rounded-lg border border-border-subtle bg-black" style="aspect-ratio:16 / 9;">
+                <iframe class="block h-full w-full border-0 bg-black" data-preview-frame="HadithQudsi.html"
                   title="Hadith Qudsi: Al-Fatiha — a cinematic reflection on Sahih Muslim 395"
-                  width="1280" height="720" loading="lazy" allow="fullscreen"
+                  width="1280" height="720" loading="lazy" allow="fullscreen" tabindex="-1"
                   style="display:block;width:100%;height:100%;aspect-ratio:16 / 9;"></iframe>
+                <button type="button" data-preview-launcher aria-label="Load preview: Hadith Qudsi Al-Fatiha"
+                  class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-gradient-to-t from-black/85 via-slate-950/50 to-black/25 text-white transition-colors hover:from-black/90 hover:via-slate-900/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white">
+                  <span class="material-symbols-outlined text-4xl sm:text-5xl" aria-hidden="true">play_circle</span>
+                  <span class="font-code-mono text-[11px] tracking-[0.18em] uppercase">Load preview</span>
+                </button>
               </div>
               <a href="HadithQudsi.html"
                 class="mt-2 inline-block text-xs font-semibold text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Open the standalone Hadith Qudsi experience</a>
@@ -1961,9 +1965,9 @@
   </div>
 
   <script src="js/allah-tribute.js" defer></script>
-  <script src="buttons.js" defer></script>
+  <script src="buttons.min.js" defer></script>
   <script src="js/script.js" defer></script>
-  <script src="js/home-page.js" defer></script>
+  <script src="js/home-page.min.js" defer></script>
   <!-- Shared Layout: Header, Footer, Theme Switcher -->
   <script src="js/shared-layout.js?v=2026-11-30-ui-refresh-3"></script>
 </body>

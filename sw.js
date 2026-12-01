@@ -28,30 +28,35 @@ const PRECACHE_URLS = [
   'privacy.html',
   'rainbow.html',
   'rgb-strip.html',
+  'disco-lights.html',
   '404.html',
   'manifest.json',
   'rss.xml',
   /* Canonical design tokens + chrome isolation. Every page links this file,
      and the header/footer are injected by js/shared-layout.js - both must be
      available offline or the whole shell disappears. */
-  `css/shared-layout.css?v=${BUILD_STAMP}`,
+  `css/shared-layout.min.css?v=${BUILD_STAMP}`,
   `css/tailwind.generated.css?v=${BUILD_STAMP}`,
-  'assets/fonts/material-symbols-outlined.woff2',
+  'assets/fonts/material-symbols-outlined-subset.woff2',
   'css/quran-light.css',
   'css/animated-heart.css',
   'css/thank-you.css',
   'css/allah-tribute.css',
-  'buttons.js',
+  'css/rgb-header-strip.css',
+  'buttons.min.js',
   'js/shared-layout.js',
   'js/ruqyah-ai.js',
   'js/r2-config.js',
   'js/r2-media.js',
   'js/audio-reciter-data.js',
-  'js/home-page.js',
+  'js/home-page.min.js',
   'js/script.js',
   'js/about-audio-player.js',
-  'js/quran-page.js',
-  'js/data/master-verses-data.js',
+  'js/quran-page.min.js',
+  'js/quran-verses-page.min.js',
+  'js/allah-tribute.js',
+  'tawakkul-upgrade.js',
+  'js/data/master-verses-data.min.js',
   'assets/banners/og-banner.jpg',
   'assets/banners/hero-banner.jpg',
   'assets/banners/hero-banner-800.jpg',
@@ -159,7 +164,7 @@ self.addEventListener('fetch', (event) => {
       try {
         return await fetchAndCache(request, cache);
       } catch (error) {
-        return await cache.match(request) ||
+        return await cache.match(request, { ignoreSearch: true }) ||
           await cache.match(new URL('index.html', self.registration.scope)) ||
           await cache.match(new URL('404.html', self.registration.scope));
       }
@@ -172,6 +177,14 @@ self.addEventListener('fetch', (event) => {
       return cachedResponse;
     }
 
-    return fetchAndCache(request, cache);
+    try {
+      return await fetchAndCache(request, cache);
+    } catch (error) {
+      // A build-stamped request (?v=...) may not equal the unversioned URL in
+      // the precache. Fall back to the shell copy only when the network fails.
+      const fallback = await cache.match(request, { ignoreSearch: true });
+      if (fallback) return fallback;
+      throw error;
+    }
   })());
 });

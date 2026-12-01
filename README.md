@@ -108,7 +108,12 @@ Install dependencies and build the Tailwind CSS utilities:
 ```bash
 npm ci
 npm run build:css
+npm run build:assets
 ```
+
+`npm run build:assets` regenerates the minified runtime files (`*.min.js` and
+`css/shared-layout.min.css`) from their readable source files. Edit the source
+file, then rerun the script; do not edit the generated `.min.*` copies by hand.
 
 ### 2. Start a Local Server
 Run with PowerShell:
@@ -141,8 +146,9 @@ Large video, audio, and PDF files can be stored in R2 and served through a Cloud
 2. Revoke any Cloudflare API bearer token you pasted into a chat. Then create an R2 API token with **Object Read & Write** access scoped to this bucket. Copy its **Access Key ID** and **Secret Access Key**. The Cloudflare API bearer token is a different credential and must not be used here.
 3. Copy `.env.r2.example` to `.env.r2` and fill in the account ID, bucket name, S3 credentials, and public custom-domain URL. `.env.r2` is ignored by Git.
 4. Preview the upload with `npm run r2:upload -- --dry-run`, then run `npm run r2:upload`. This uploads `assets/videos`, `assets/allah-background-videos`, `assets/audio`, and `assets/pdf` with multipart uploads. On success, it writes the public URL to `js/r2-config.js`.
-5. Commit and deploy the site, then open the video and PDF pages to confirm playback and downloads work from the custom domain.
-6. After checking the deployed URLs, run `npm run r2:untrack` and commit the staged deletions. This removes uploaded media from Git tracking while keeping the local originals. Existing files are still tracked until this step; new files in the heavy-media folders are ignored by Git.
+5. To use a second Cloudflare account, copy `.env.r2-2.example` to `.env.r2-2`, fill in that account's ID, bucket, S3 credentials, and public URL, and set `R2_SOURCE_PUBLIC_URL` to the current bucket's public URL. Preview the migration with `npm run r2:upload:2 -- --dry-run --mirror-current`, then run `npm run r2:upload:2 -- --mirror-current --switch-site`. This copies referenced media from the current public bucket, uploads it to account 2, checks that every referenced media URL is publicly reachable there, and only then updates `js/r2-config.js`. Do not use the S3 API endpoint as a public URL. Run `npm run r2:untrack:2` only after confirming the deployed site works from account 2.
+6. Commit and deploy the site, then open the video and PDF pages to confirm playback and downloads work from the custom domain.
+7. After checking the deployed URLs, run `npm run r2:untrack` and commit the staged deletions. This removes uploaded media from Git tracking while keeping the local originals. Existing files are still tracked until this step; new files in the heavy-media folders are ignored by Git.
 
 This keeps future commits and GitHub Pages deployments from including the media. Earlier Git commits still contain their historical copies; removing those requires a separate Git history rewrite.
 

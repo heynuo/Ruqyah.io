@@ -33,13 +33,13 @@
   <link rel="sitemap" type="application/xml" href="sitemap.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="assets/fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/material-symbols-outlined-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev" crossorigin>
   <link rel="dns-prefetch" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev">
   <link
     href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="css/shared-layout.css?v=2026-11-30-ui-refresh-3">
+  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-11-30-ui-refresh-3">
   <style>
     #shortcutsModal[aria-hidden="true"] {
       display: none;
@@ -122,9 +122,14 @@
           class="flex flex-col rounded-2xl border border-border-subtle bg-surface shadow-xs overflow-hidden transition-all hover:border-primary/40 hover:shadow-md"
           data-media-card data-category="interactive">
           <div class="relative w-full aspect-video bg-black overflow-hidden group">
-            <iframe class="block w-full h-full border-0 pointer-events-none" src="Tawakkul.html"
+            <iframe class="block w-full h-full border-0 pointer-events-none" data-preview-frame="Tawakkul.html"
               title="Tawakkul motion story preview" loading="lazy" tabindex="-1"></iframe>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-4">
+            <button type="button" data-preview-launcher aria-label="Load preview: Tawakkul reflection"
+              class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-gradient-to-t from-black/85 via-slate-950/45 to-black/20 text-white transition-colors hover:from-black/90 hover:via-slate-900/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white">
+              <span class="material-symbols-outlined text-4xl sm:text-5xl" aria-hidden="true">play_circle</span>
+              <span class="font-code-mono text-[11px] tracking-[0.18em] uppercase">Load preview</span>
+            </button>
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-4">
               <span
                 class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-primary/90 text-on-primary text-[11px] font-code-mono font-semibold backdrop-blur-xs">
                 <span class="material-symbols-outlined text-sm">animation</span>
@@ -163,9 +168,14 @@
           class="flex flex-col rounded-2xl border border-border-subtle bg-surface shadow-xs overflow-hidden transition-all hover:border-primary/40 hover:shadow-md"
           data-media-card data-category="interactive">
           <div class="relative w-full aspect-video bg-black overflow-hidden group">
-            <iframe class="block w-full h-full border-0 pointer-events-none" src="HadithQudsi.html"
+            <iframe class="block w-full h-full border-0 pointer-events-none" data-preview-frame="HadithQudsi.html"
               title="Hadith Qudsi kinetic typography preview" loading="lazy" tabindex="-1"></iframe>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-4">
+            <button type="button" data-preview-launcher aria-label="Load preview: Hadith Qudsi Al-Fatiha"
+              class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-gradient-to-t from-black/85 via-slate-950/45 to-black/20 text-white transition-colors hover:from-black/90 hover:via-slate-900/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white">
+              <span class="material-symbols-outlined text-4xl sm:text-5xl" aria-hidden="true">play_circle</span>
+              <span class="font-code-mono text-[11px] tracking-[0.18em] uppercase">Load preview</span>
+            </button>
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-4">
               <span
                 class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary/90 text-white text-[11px] font-code-mono font-semibold backdrop-blur-xs">
                 <span class="material-symbols-outlined text-sm">auto_stories</span>
@@ -204,9 +214,14 @@
           class="flex flex-col rounded-2xl border border-border-subtle bg-surface shadow-xs overflow-hidden transition-all hover:border-primary/40 hover:shadow-md"
           data-media-card data-category="interactive">
           <div class="relative w-full aspect-video bg-black overflow-hidden group">
-            <iframe class="block w-full h-full border-0 pointer-events-none" src="Allah.html"
+            <iframe class="block w-full h-full border-0 pointer-events-none" data-preview-frame="Allah.html"
               title="Allah tribute experience preview" loading="lazy" tabindex="-1"></iframe>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-4">
+            <button type="button" data-preview-launcher aria-label="Load preview: Allah tribute"
+              class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-gradient-to-t from-black/85 via-slate-950/45 to-black/20 text-white transition-colors hover:from-black/90 hover:via-slate-900/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white">
+              <span class="material-symbols-outlined text-4xl sm:text-5xl" aria-hidden="true">play_circle</span>
+              <span class="font-code-mono text-[11px] tracking-[0.18em] uppercase">Load preview</span>
+            </button>
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-4">
               <span
                 class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-600/90 text-white text-[11px] font-code-mono font-semibold backdrop-blur-xs">
                 <span class="material-symbols-outlined text-sm">stars</span>
@@ -491,7 +506,7 @@
       });
     })();
   </script>
-  <script src="buttons.js" defer></script>
+  <script src="buttons.min.js" defer></script>
   <script src="js/script.js" defer></script>
   <script src="js/shared-layout.js?v=2026-11-30-ui-refresh-3"></script>
 </body>

@@ -17,6 +17,7 @@ assets/pdf/
 
 # Local storage credentials. Never commit these files.
 .env.r2
+.env.r2-2
 .env.b2
 .env.e2
 .env.imagekit

@@ -18,3 +18,19 @@ https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FIL
 Download the `.woff2` URL from that response over this file. The font is
 pre-cached by `sw.js`, so the interface keeps its icons offline and never
 falls back to rendering ligature names such as `history_edu` as text.
+
+## `material-symbols-outlined-subset.woff2`
+
+The page loads this subset instead of the full font. It keeps only the icons
+referenced by the HTML, JS, and CSS sources, which cuts the download from
+~516 KiB to ~15 KiB. Regenerate it after adding a new icon:
+
+```bash
+python -m pip install fonttools brotli
+python tools/subset-icons.py
+```
+
+The subset keeps the font's required `rlig`/`rclt` ligature lookups, so the
+existing `<span class="material-symbols-outlined">name</span>` markup keeps
+working unchanged. `css/shared-layout.css` and the page preload hints point at
+the subset file.

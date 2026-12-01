@@ -347,9 +347,27 @@
     document.body.appendChild(aiScript);
   }
 
+  // The companion is optional chrome. Load it after the page is genuinely
+  // idle, or as soon as the visitor interacts, instead of competing with the
+  // first paint and the page's own controllers.
+  var aiLoadQueued = false;
+  function scheduleRuqyahAI() {
+    if (aiLoadQueued) return;
+    aiLoadQueued = true;
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadRuqyahAI, { timeout: 6000 });
+    } else {
+      window.setTimeout(loadRuqyahAI, 4000);
+    }
+  }
+
+  ['pointerdown', 'keydown', 'scroll'].forEach(function (eventName) {
+    window.addEventListener(eventName, scheduleRuqyahAI, { once: true, passive: true });
+  });
+
   if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(loadRuqyahAI, { timeout: 1800 });
+    window.requestIdleCallback(scheduleRuqyahAI, { timeout: 9000 });
   } else {
-    window.setTimeout(loadRuqyahAI, 900);
+    window.setTimeout(scheduleRuqyahAI, 7000);
   }
 })();
