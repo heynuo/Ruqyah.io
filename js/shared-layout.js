@@ -336,38 +336,4 @@
   if (!layoutInjected) {
     document.addEventListener('DOMContentLoaded', safeInjectLayout);
   }
-
-  // ── Load Ruqyah AI Companion (Claude Fable 5.2) ──────────────────────────
-  function loadRuqyahAI() {
-    if (document.getElementById('ruqyah-ai-script')) return;
-    var aiScript = document.createElement('script');
-    aiScript.id = 'ruqyah-ai-script';
-    aiScript.src = 'js/ruqyah-ai.js';
-    aiScript.defer = true;
-    document.body.appendChild(aiScript);
-  }
-
-  // The companion is optional chrome. Load it after the page is genuinely
-  // idle, or as soon as the visitor interacts, instead of competing with the
-  // first paint and the page's own controllers.
-  var aiLoadQueued = false;
-  function scheduleRuqyahAI() {
-    if (aiLoadQueued) return;
-    aiLoadQueued = true;
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(loadRuqyahAI, { timeout: 6000 });
-    } else {
-      window.setTimeout(loadRuqyahAI, 4000);
-    }
-  }
-
-  ['pointerdown', 'keydown', 'scroll'].forEach(function (eventName) {
-    window.addEventListener(eventName, scheduleRuqyahAI, { once: true, passive: true });
-  });
-
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(scheduleRuqyahAI, { timeout: 9000 });
-  } else {
-    window.setTimeout(scheduleRuqyahAI, 7000);
-  }
 })();

@@ -9,6 +9,7 @@ import {
   S3Client
 } from '@aws-sdk/client-s3';
 import { Upload } from '@aws-sdk/lib-storage';
+import { validateSiaEndpoint } from './sia-endpoint.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_BUCKET = 'ruqyah-site-backup';
@@ -71,13 +72,7 @@ async function loadConfig() {
     throw new Error(`Missing settings in .env.sia: ${missing.join(', ')}`);
   }
 
-  const endpoint = (env.SIA_ENDPOINT || 'http://127.0.0.1:8000').trim();
-  try {
-    const parsedEndpoint = new URL(endpoint);
-    if (!['http:', 'https:'].includes(parsedEndpoint.protocol)) throw new Error();
-  } catch {
-    throw new Error('SIA_ENDPOINT must be an HTTP(S) URL, such as http://127.0.0.1:8000.');
-  }
+  const endpoint = validateSiaEndpoint(env.SIA_ENDPOINT || 'http://127.0.0.1:8000');
 
   return {
     endpoint,

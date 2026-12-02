@@ -11,10 +11,25 @@ const mediaScript = fs.readFileSync(
 );
 const quranHtml = fs.readFileSync(path.join(__dirname, '..', 'quran.html'), 'utf8');
 const verseHtml = fs.readFileSync(path.join(__dirname, '..', 'quran-verses.html'), 'utf8');
+const tailwindCss = fs.readFileSync(path.join(__dirname, '..', 'css', 'tailwind.generated.css'), 'utf8');
 
 test('the initial Qur’an document does not duplicate all directory cards', () => {
   const staticCardCount = (quranHtml.match(/class="surah-card(?:\s|")/g) || []).length;
   assert.equal(staticCardCount, 0);
+});
+
+test('compiled Tailwind output includes the active media-preview overlay gradient utilities', () => {
+  const overlayClasses = ['from-black/85', 'via-slate-950/50', 'to-black/25'];
+  const mediaPages = [
+    fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8'),
+    fs.readFileSync(path.join(__dirname, '..', 'videos.html'), 'utf8')
+  ].join('\n');
+
+  for (const className of overlayClasses) {
+    const escapedClass = className.replace('/', '\\/');
+    assert.ok(mediaPages.includes(className), `${className} should be used by a media preview`);
+    assert.ok(tailwindCss.includes(`.${escapedClass}{`), `${className} should exist in the compiled stylesheet`);
+  }
 });
 
 test('the verse archive loads its data and page controller without blocking HTML parsing', () => {
@@ -220,11 +235,13 @@ test('heavy media elements do not request a missing local file before the R2 hel
   }
 });
 
-test('the service worker precaches every HTML page', () => {
+test('the service worker precaches every production HTML page', () => {
   const root = path.join(__dirname, '..');
   const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 
-  for (const page of fs.readdirSync(root).filter((name) => name.endsWith('.html'))) {
+  for (const page of fs.readdirSync(root).filter((name) =>
+    name.endsWith('.html') && !name.startsWith('_')
+  )) {
     assert.match(serviceWorker, new RegExp(`'${page.replace('.', '\\.')}'`), `${page} should be available offline`);
   }
 });

@@ -108,6 +108,7 @@
       const playerTimeCurr = document.getElementById('player-time-curr');
       const playerTimeTotal = document.getElementById('player-time-total');
       const playerProgress = document.getElementById('player-progress');
+      const playerBuffered = document.getElementById('player-buffered');
       const playerThumb = document.getElementById('player-thumb');
       const playerScrubBar = document.getElementById('player-scrub-bar');
       const speedToggleBtn = document.getElementById('speed-toggle-btn');
@@ -287,6 +288,21 @@
         }
       }
 
+      // Show the portion of the recitation already downloaded so a stall is
+      // legible before the playhead reaches it.
+      function updateBufferedProgress() {
+        if (!playerBuffered || !audio) return;
+        const duration = audio.duration;
+        if (!Number.isFinite(duration) || duration <= 0) {
+          playerBuffered.style.width = '0%';
+          return;
+        }
+        const ranges = audio.buffered;
+        const bufferedEnd = ranges && ranges.length ? ranges.end(ranges.length - 1) : 0;
+        const pct = Math.max(0, Math.min(100, (bufferedEnd / duration) * 100));
+        playerBuffered.style.width = pct + '%';
+      }
+
       function initAudio() {
         if (!audio) {
           audio = new Audio();
@@ -296,6 +312,7 @@
           audio.muted = audioMuted;
 
           audio.addEventListener('timeupdate', () => {
+            updateBufferedProgress();
             if (isScrubbing) return;
             if (Number.isFinite(audio.duration) && audio.duration > 0) {
               const pct = Math.max(0, Math.min(100, (audio.currentTime / audio.duration) * 100));
@@ -318,7 +335,10 @@
               playerScrubBar.setAttribute('aria-valuetext', `00:00 of ${formatTime(audio.duration)}`);
             }
             updateMediaSessionPosition();
+            updateBufferedProgress();
           });
+
+          audio.addEventListener('progress', updateBufferedProgress);
 
           audio.addEventListener('ended', () => {
             if (isRepeat) {
@@ -359,6 +379,7 @@
 
       function setPlayState(playing) {
         isPlaying = playing;
+        document.body.classList.toggle('is-audio-playing', playing);
         const playSvg = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
         const pauseSvg = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
 
@@ -388,6 +409,7 @@
         if (playerTimeCurr) playerTimeCurr.textContent = '00:00';
         if (playerTimeTotal) playerTimeTotal.textContent = '00:00';
         if (playerProgress) playerProgress.style.width = '0%';
+        if (playerBuffered) playerBuffered.style.width = '0%';
         if (playerThumb) playerThumb.style.left = '0%';
         if (playerScrubBar) {
           playerScrubBar.setAttribute('aria-valuenow', '0');

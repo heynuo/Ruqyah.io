@@ -57,7 +57,6 @@ const PRECACHE_URLS = [
   'css/rgb-header-strip.css',
   'buttons.min.js',
   'js/shared-layout.js',
-  'js/ruqyah-ai.js',
   'js/r2-config.js',
   'js/r2-media.js',
   'js/audio-reciter-data.js',
