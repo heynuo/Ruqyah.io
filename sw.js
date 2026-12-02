@@ -42,6 +42,14 @@ const PRECACHE_URLS = [
      Arabic subsets stay out of the install payload and load on demand, so a
      first visit does not download every face just to populate the cache. */
   'assets/fonts/inter-normal-400-800-latin.woff2',
+  /* Posters are tiny bundled SVGs under a tracked folder (the heavy video
+     sources stay on R2), so the offline gallery keeps its artwork. */
+  'assets/posters/featured.jpg.svg',
+  'assets/posters/reflection-01.jpg.svg',
+  'assets/posters/reflection-02.jpg.svg',
+  'assets/posters/reflection-03.jpg.svg',
+  'assets/posters/reflection-04.jpg.svg',
+  'assets/posters/reflection-05.jpg.svg',
   'css/quran-light.css',
   'css/animated-heart.css',
   'css/thank-you.css',

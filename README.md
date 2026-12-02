@@ -257,6 +257,7 @@ The home page is the heaviest document in the repository, so a few conventions k
 - **Self-hosted webfonts.** Inter, JetBrains Mono, and Amiri live in `assets/fonts/` and are declared at the end of `css/shared-layout.css`. When you add a family or weight, download the `woff2` subset, add the `@font-face` rule, rerun `npm run build:assets`, and add the file to `PRECACHE_URLS` in `sw.js`. Do not add a Google Fonts link to a page that already loads `shared-layout.min.css`; the standalone demo pages keep their own Google-hosted display faces.
 - **Click-to-play hero media.** The featured video uses `data-media-on-demand` plus a `[data-media-play]` facade, so the 14 MB MP4 is not requested until the visitor presses play. Reserve `data-media-eager` for small media that must be ready immediately.
 - **Deferred offscreen layout.** The home page marks `main > section:nth-of-type(n+4)` with `content-visibility: auto` and a `960px` intrinsic-size estimate. If a section's real height drifts far from that estimate, update the value so the scrollbar does not jump while scrolling.
+- **Bundled video posters.** The `poster` SVGs live in `assets/posters/` because `assets/videos/` is ignored for R2 uploads. A `node --test` case fails if a page points its `<video poster>` at a file that is not committed, so the first paint always has artwork.
 - **Late service worker start.** `sw.js` is registered from `requestIdleCallback` (with a timer fallback) after `load`, so precaching never competes with the first paint.
 
 ---

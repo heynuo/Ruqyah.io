@@ -228,3 +228,21 @@ test('the service worker precaches every HTML page', () => {
     assert.match(serviceWorker, new RegExp(`'${page.replace('.', '\\.')}'`), `${page} should be available offline`);
   }
 });
+
+test('every local video poster exists in the repository', () => {
+  const root = path.join(__dirname, '..');
+  const missing = [];
+  let checked = 0;
+
+  for (const file of fs.readdirSync(root).filter((name) => name.endsWith('.html'))) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    for (const [, poster] of html.matchAll(/<video\b[^>]*\bposter="([^"]+)"/g)) {
+      if (/^(?:https?:|data:)/i.test(poster)) continue;
+      checked += 1;
+      if (!fs.existsSync(path.join(root, poster))) missing.push(`${file} -> ${poster}`);
+    }
+  }
+
+  assert.ok(checked > 0, 'expected at least one local video poster');
+  assert.deepEqual(missing, [], `video posters must be committed (assets/videos is ignored):\n${missing.join('\n')}`);
+});
