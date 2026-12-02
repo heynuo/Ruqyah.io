@@ -34,3 +34,30 @@ The subset keeps the font's required `rlig`/`rclt` ligature lookups, so the
 existing `<span class="material-symbols-outlined">name</span>` markup keeps
 working unchanged. `css/shared-layout.css` and the page preload hints point at
 the subset file.
+
+## Text families (Inter, JetBrains Mono, Amiri)
+
+These files back the `@font-face` rules at the end of `css/shared-layout.css`.
+They were requested from the Google Fonts CSS API with a modern browser
+User-Agent and reduced to the subsets the site actually uses, so the pages no
+longer make a third-party font request.
+
+| Files | Family | Style / weights | Subsets | License |
+| --- | --- | --- | --- | --- |
+| `inter-normal-400-800-*.woff2` | Inter | normal, variable 400–800 | `latin`, `latin-ext` | SIL OFL 1.1 — `LICENSE-Inter.txt` |
+| `jetbrains-mono-normal-400-800-*.woff2` | JetBrains Mono | normal, variable 400–800 | `latin`, `latin-ext` | SIL OFL 1.1 — `LICENSE-JetBrainsMono.txt` |
+| `amiri-normal-400-*.woff2` | Amiri | normal, 400 | `arabic`, `latin`, `latin-ext` | SIL OFL 1.1 — `LICENSE-Amiri.txt` |
+| `amiri-normal-700-*.woff2` | Amiri | normal, 700 | `arabic`, `latin`, `latin-ext` | SIL OFL 1.1 — `LICENSE-Amiri.txt` |
+| `amiri-italic-400-*.woff2` | Amiri | italic, 400 | `arabic`, `latin`, `latin-ext` | SIL OFL 1.1 — `LICENSE-Amiri.txt` |
+
+To add a weight or subset, request the family from
+`https://fonts.googleapis.com/css2?family=...&display=swap`, download the
+`woff2` URL for the matching `unicode-range`, name it with the same
+`family-style-weight-subset.woff2` pattern, and add both the `@font-face` block
+and the `unicode-range` value. Then rerun `npm run build:assets` and
+`tools/stamp-build.ps1`.
+
+Only `inter-normal-400-800-latin.woff2` is pre-cached by `sw.js`; the other
+faces load on demand so a first visit does not download every weight just to
+fill the cache.
+

@@ -38,6 +38,10 @@ const PRECACHE_URLS = [
   `css/shared-layout.min.css?v=${BUILD_STAMP}`,
   `css/tailwind.generated.css?v=${BUILD_STAMP}`,
   'assets/fonts/material-symbols-outlined-subset.woff2',
+  /* The body face is worth pinning for the offline shell. Other weights and
+     Arabic subsets stay out of the install payload and load on demand, so a
+     first visit does not download every face just to populate the cache. */
+  'assets/fonts/inter-normal-400-800-latin.woff2',
   'css/quran-light.css',
   'css/animated-heart.css',
   'css/thank-you.css',

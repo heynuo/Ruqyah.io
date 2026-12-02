@@ -7,7 +7,7 @@
   <meta name="shell-type" content="web_standard">
   <meta name="theme-color" content="#0F766E">
   <meta name="color-scheme" content="light">
-  <meta name="heynuo-build" content="2026-11-30-ui-refresh-3">
+  <meta name="heynuo-build" content="2026-12-02-perf-2">
 
   <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
   <script>
@@ -215,16 +215,12 @@
   </script>
 
   <!-- Typography Preconnect & Font Inclusions (Unified) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="assets/fonts/material-symbols-outlined-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev" crossorigin>
   <link rel="dns-prefetch" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet" media="print" onload="this.media='all'">
   <!-- Shared Design System Tokens (Light) -->
-  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-11-30-ui-refresh-3">
+  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-02-perf-2">
   <link rel="stylesheet" href="css/allah-tribute.css?v=2026-11-14-1">
   <style>
     #heynuo-footer {
@@ -238,13 +234,71 @@
       }
     }
 
+    /* Click-to-play facade: the hero poster paints immediately, while the
+       14 MB MP4 only starts downloading after an explicit play request. */
+    .hero-video-shell {
+      position: relative;
+    }
+
+    .hero-video-facade {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: rgba(0, 0, 0, 0.28);
+      color: #fff;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+
+    .hero-video-facade:hover,
+    .hero-video-facade:focus-visible {
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-video-facade:focus-visible {
+      outline: 3px solid rgba(255, 255, 255, 0.9);
+      outline-offset: -3px;
+    }
+
+    .hero-video-facade__button {
+      display: grid;
+      place-items: center;
+      width: 4rem;
+      height: 4rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f766e;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-video-facade__button svg {
+      width: 1.75rem;
+      height: 1.75rem;
+      margin-left: 2px;
+    }
+
+    /* The first three sections cover the first screen(s). Everything below is
+       long-form content, so let the browser skip its layout and paint until it
+       approaches the viewport. The intrinsic size keeps the scrollbar stable
+       and avoids layout shift; browsers without support simply render it all. */
+    @supports (content-visibility: auto) {
+      main > section:nth-of-type(n+4) {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 960px;
+      }
+    }
+
   </style>
 
-  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-11-30-ui-refresh-3">
+  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-02-perf-2">
   <!-- Deferred before the home-page controller so this data stays off the parser-critical path. -->
   <script src="js/audio-reciter-data.js" defer></script>
   <script src="js/r2-config.js" defer></script>
-  <script defer src="js/r2-media.js?v=2026-11-30-ui-refresh-3"></script>
+  <script defer src="js/r2-media.js?v=2026-12-02-perf-2"></script>
   <link rel="stylesheet" href="css/rgb-header-strip.css">
 </head>
 
@@ -340,14 +394,21 @@
 
           <!-- Video in the hero -->
           <section class="w-full mb-4" aria-label="Featured video">
-            <div class="overflow-hidden rounded-lg border border-border-subtle bg-black shadow-xs">
-              <video class="block w-full aspect-video object-contain bg-black" controls playsinline preload="metadata" data-media-eager
+            <div class="hero-video-shell overflow-hidden rounded-lg border border-border-subtle bg-black shadow-xs">
+              <video class="block w-full aspect-video object-contain bg-black" playsinline preload="none" data-media-on-demand
                 aria-label="Featured video" width="1280" height="720" poster="assets/videos/posters/featured.jpg.svg"
                 style="display:block;width:100%;height:auto;aspect-ratio:16 / 9;">
                 <source data-media-src="assets/videos/recreated_video_v3.mp4" type="video/mp4">
                 Your browser does not support HTML5 video playback. <a
                   href="assets/videos/recreated_video_v3.mp4" data-media-href="assets/videos/recreated_video_v3.mp4">Download the MP4</a> instead.
               </video>
+              <button type="button" class="hero-video-facade" data-media-play aria-label="Play featured video">
+                <span class="hero-video-facade__button" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"></path>
+                  </svg>
+                </span>
+              </button>
             </div>
           </section>
 
@@ -1969,7 +2030,7 @@
   <script src="js/script.js" defer></script>
   <script src="js/home-page.min.js" defer></script>
   <!-- Shared Layout: Header, Footer, Theme Switcher -->
-  <script src="js/shared-layout.js?v=2026-11-30-ui-refresh-3"></script>
+  <script src="js/shared-layout.js?v=2026-12-02-perf-2"></script>
 </body>
 
 </html>

@@ -4,7 +4,7 @@ Ruqyah – Global Scripts (Production Final v3)
 
 // Build stamp injected by tools/stamp-build.ps1 before each release. Declared
 // here so the service-worker registration can reference it without a guard.
-var __HEYNUO_BUILD__ = '2026-11-30-ui-refresh-3';
+var __HEYNUO_BUILD__ = '2026-12-02-perf-2';
 
 const CONFIG = Object.freeze({
   siteUrl: 'https://heynuo.github.io/Ruqyah.io',
@@ -3214,21 +3214,33 @@ function initServiceWorker() {
       const buildMeta = document.querySelector('meta[name="heynuo-build"]');
       const BUILD_STAMP = (buildMeta && buildMeta.content) ||
         (typeof __HEYNUO_BUILD__ !== 'undefined' ? __HEYNUO_BUILD__ : 'dev');
-      navigator.serviceWorker.register(`sw.js?v=${BUILD_STAMP}`).then((reg) => {
-        log('log', '[ServiceWorker] Registered with scope:', reg.scope);
-        // If a new worker is waiting, activate it immediately so users get the
-        // refreshed shell on this very visit instead of the next one.
-        reg.addEventListener('updatefound', () => {
-          const newWorker = reg.installing;
-          newWorker?.addEventListener('statechange', () => {
-            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-              newWorker.postMessage({ type: 'SKIP_WAITING' });
-            }
+      const registerWorker = () => {
+        navigator.serviceWorker.register(`sw.js?v=${BUILD_STAMP}`).then((reg) => {
+          log('log', '[ServiceWorker] Registered with scope:', reg.scope);
+          // If a new worker is waiting, activate it immediately so users get the
+          // refreshed shell on this very visit instead of the next one.
+          reg.addEventListener('updatefound', () => {
+            const newWorker = reg.installing;
+            newWorker?.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                newWorker.postMessage({ type: 'SKIP_WAITING' });
+              }
+            });
           });
+        }).catch((err) => {
+          log('warn', '[ServiceWorker] Registration failed:', err);
         });
-      }).catch((err) => {
-        log('warn', '[ServiceWorker] Registration failed:', err);
-      });
+      };
+
+      // The worker precaches the shell in the background. Starting it during
+      // the first paint window competes with CSS, fonts and the LCP image, so
+      // let the page settle first and fall back to a timer where idle
+      // callbacks are unavailable.
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(registerWorker, { timeout: 5000 });
+      } else {
+        window.setTimeout(registerWorker, 2500);
+      }
     });
   }
 

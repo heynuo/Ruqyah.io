@@ -79,8 +79,41 @@
     checkVisibleMedia();
   }
 
+  // Explicit play buttons (for example the home-page hero facade) keep large
+  // media off the initial load: nothing is fetched until the visitor asks.
+  function playOnDemandMedia(trigger) {
+    const shell = trigger.closest('.hero-video-shell') || trigger.parentElement;
+    const media = shell && shell.querySelector('video, audio, iframe');
+    if (!media) return;
+
+    loadMedia(media);
+    trigger.remove();
+
+    // The facade is the only control until the media is requested; exposing
+    // native controls while there is no source renders a disabled transport.
+    if (media.tagName === 'VIDEO' || media.tagName === 'AUDIO') {
+      media.setAttribute('controls', '');
+    }
+
+    if (typeof media.play === 'function') {
+      const started = media.play();
+      if (started && typeof started.catch === 'function') started.catch(() => undefined);
+    }
+    if (typeof media.focus === 'function') media.focus({ preventScroll: true });
+  }
+
+  function wireOnDemandMedia() {
+    document.querySelectorAll('[data-media-play]').forEach((trigger) => {
+      trigger.addEventListener('click', (event) => {
+        event.preventDefault();
+        playOnDemandMedia(trigger);
+      }, { once: true });
+    });
+  }
+
   function initializeMedia() {
     populateDownloadLinks();
+    wireOnDemandMedia();
 
     const mediaElements = Array.from(document.querySelectorAll('video, audio, iframe')).filter((media) =>
       media.hasAttribute('data-media-src') || media.hasAttribute('data-lazy-src') ||
