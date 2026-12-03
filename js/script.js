@@ -4,7 +4,7 @@ Ruqyah – Global Scripts (Production Final v3)
 
 // Build stamp injected by tools/stamp-build.ps1 before each release. Declared
 // here so the service-worker registration can reference it without a guard.
-var __HEYNUO_BUILD__ = '2026-12-03-perf-3';
+var __HEYNUO_BUILD__ = '2026-12-03-perf-4';
 
 const CONFIG = Object.freeze({
   siteUrl: 'https://heynuo.github.io/Ruqyah.io',

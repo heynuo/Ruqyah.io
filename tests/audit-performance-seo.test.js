@@ -14,12 +14,23 @@ const serviceWorker = read('sw.js');
 const sharedLayoutSource = read('js/shared-layout.js');
 const buildAssets = read('tools/build-assets.mjs');
 
-test('the homepage links to the media archive instead of embedding its heavy media', () => {
-  assert.doesNotMatch(indexHtml, /data-media-src="assets\/videos\/video-[1-5]/);
-  assert.doesNotMatch(indexHtml, /data-lazy-src="(?:Tawakkul|Allah)\.html"/);
-  assert.match(indexHtml, /href="videos\.html#tawakkul-motion-story"/);
-  assert.match(indexHtml, /href="videos\.html#allah-tribute"/);
-  assert.match(indexHtml, /href="videos\.html#media-library"/);
+test('the homepage keeps its featured story and on-page video library with deferred media', () => {
+  assert.match(indexHtml, /id="tawakkul-motion-story"/);
+  assert.match(indexHtml, /id="video-library"/);
+  assert.match(indexHtml, /id="allah-tribute-section"/);
+  assert.match(indexHtml, /data-lazy-src="Tawakkul\.html"/);
+  assert.match(indexHtml, /data-lazy-src="Allah\.html"/);
+  assert.match(indexHtml, /href="css\/allah-tribute\.css/);
+  assert.match(indexHtml, /src="js\/allah-tribute\.js"/);
+
+  const videoLibrary = indexHtml.match(/id="video-library"[\s\S]*?<!-- 7\. ARCHIVE RESOURCES -->/)?.[0] || '';
+  const videos = [...videoLibrary.matchAll(/<video\b[^>]*>/g)].map(([tag]) => tag);
+  assert.equal(videos.length, 5);
+  assert.ok(videos.every((tag) => /preload="none"/.test(tag)));
+  assert.equal((videoLibrary.match(/data-media-src="assets\/videos\/video-/g) || []).length, 5);
+  assert.doesNotMatch(videoLibrary, /<source\b[^>]*\ssrc=/);
+
+  assert.doesNotMatch(indexHtml, /id="media-archive-promo"/);
   assert.match(videosHtml, /id="tawakkul-motion-story"/);
   assert.match(videosHtml, /id="allah-tribute"/);
   assert.match(videosHtml, /id="media-library"/);
