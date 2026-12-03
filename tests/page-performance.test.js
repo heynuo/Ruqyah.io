@@ -9,10 +9,11 @@ const mediaScript = fs.readFileSync(
   path.join(__dirname, '..', 'js', 'r2-media.js'),
   'utf8'
 );
+const sharedLayoutScript = fs.readFileSync(path.join(__dirname, '..', 'js', 'shared-layout.js'), 'utf8');
 const quranHtml = fs.readFileSync(path.join(__dirname, '..', 'quran.html'), 'utf8');
 const verseHtml = fs.readFileSync(path.join(__dirname, '..', 'quran-verses.html'), 'utf8');
+const remixHtml = fs.readFileSync(path.join(__dirname, '..', 'Byealtareremix.html'), 'utf8');
 const tailwindCss = fs.readFileSync(path.join(__dirname, '..', 'css', 'tailwind.generated.css'), 'utf8');
-const sharedLayoutScript = fs.readFileSync(path.join(__dirname, '..', 'js', 'shared-layout.js'), 'utf8');
 const sharedLayoutCss = fs.readFileSync(path.join(__dirname, '..', 'css', 'shared-layout.css'), 'utf8');
 const sharedLayoutMinCss = fs.readFileSync(path.join(__dirname, '..', 'css', 'shared-layout.min.css'), 'utf8');
 
@@ -65,10 +66,12 @@ class FakeAnimationElement {
   }
 }
 
-test('shared layout pauses offscreen section animations and resumes them near the viewport', () => {
+test('shared layout pauses offscreen sections without enumerating every document animation', () => {
   const section = new FakeAnimationElement({ isSection: true });
   const animatedChild = new FakeAnimationElement({ parent: section });
   const observed = [];
+  let getAnimationsCalls = 0;
+  let getAnimationsAccesses = 0;
   let observerCallback;
   const observerSource = sharedLayoutScript.match(/function pauseOffscreenAnimations\(\) \{[\s\S]*?\n  \}/)?.[0];
   assert.ok(observerSource, 'shared layout should define the offscreen animation observer');
@@ -83,31 +86,78 @@ test('shared layout pauses offscreen section animations and resumes them near th
     }
   }
 
+  const fakeDocument = { querySelectorAll: () => [section] };
+  Object.defineProperty(fakeDocument, 'getAnimations', {
+    get() {
+      getAnimationsAccesses += 1;
+      return () => {
+        getAnimationsCalls += 1;
+        return [{ animationName: 'spin', effect: { target: animatedChild } }];
+      };
+    }
+  });
+
   const pauseOffscreenAnimations = vm.runInNewContext(`(${observerSource})`, {
     Element: FakeAnimationElement,
     window: { IntersectionObserver },
-    document: {
-      querySelectorAll: () => [section],
-      getAnimations: () => [{ animationName: 'spin', effect: { target: animatedChild } }]
-    }
+    document: fakeDocument
   });
 
   pauseOffscreenAnimations();
   assert.ok(section.hasAttribute('data-animations-paused'));
-  assert.ok(animatedChild.hasAttribute('data-animation-paused'));
-  assert.deepEqual(observed, [section, animatedChild]);
+  assert.equal(animatedChild.hasAttribute('data-animation-paused'), false);
+  assert.deepEqual(observed, [section]);
+  assert.equal(getAnimationsAccesses, 0, 'pausing should not depend on the Web Animations API');
+  assert.equal(getAnimationsCalls, 0, 'section-level CSS already covers descendant animations');
 
   observerCallback([
-    { target: section, isIntersecting: true },
-    { target: animatedChild, isIntersecting: true }
+    { target: section, isIntersecting: true }
   ]);
   assert.equal(section.hasAttribute('data-animations-paused'), false);
-  assert.equal(animatedChild.hasAttribute('data-animation-paused'), false);
 
   assert.match(sharedLayoutCss, /main > section\[data-animations-paused\][\s\S]*?animation-play-state:\s*paused\s*!important/);
   assert.match(sharedLayoutCss, /\[data-animation-paused\][\s\S]*?animation-play-state:\s*paused\s*!important/);
   assert.match(sharedLayoutMinCss, /main>section\[data-animations-paused\]/);
   assert.match(sharedLayoutMinCss, /\[data-animation-paused\]/);
+});
+
+test('the remix player only loops progress rendering during playback', () => {
+  const renderFrameSource = remixHtml.match(/function renderFrame\(\) \{[\s\S]*?\n  \}/)?.[0];
+  assert.ok(renderFrameSource, 'the remix player should define its progress renderer');
+
+  const pendingFrames = [];
+  const seek = { value: '0', style: { setProperty() {} } };
+  const elements = { textContent: '' };
+  const context = {
+    dragging: false,
+    lastSec: -1,
+    renderFrameId: null,
+    renderLoopActive: false,
+    video: { currentTime: 0, duration: 100, paused: true, ended: false },
+    seek,
+    curTimeEl: elements,
+    durTimeEl: elements,
+    clamp: value => value,
+    fmt: () => '0:00',
+    getCurrentChapterIdx: () => 0,
+    document: { querySelectorAll: () => [] },
+    updateLyrics() {},
+    requestAnimationFrame(callback) {
+      pendingFrames.push(callback);
+      return pendingFrames.length;
+    }
+  };
+  const renderFrame = vm.runInNewContext(`(${renderFrameSource})`, context);
+
+  renderFrame();
+  assert.equal(pendingFrames.length, 0, 'a paused video should render once and then stay idle');
+
+  context.renderLoopActive = true;
+  context.video.paused = false;
+  renderFrame();
+  assert.equal(pendingFrames.length, 1, 'active playback should keep the controls in sync per frame');
+  assert.match(remixHtml, /video\.addEventListener\('play', startRenderLoop\)/);
+  assert.match(remixHtml, /video\.addEventListener\('pause', stopRenderLoop\)/);
 });
 
 test('ambient light drift animates transforms instead of repainting gradient positions', () => {

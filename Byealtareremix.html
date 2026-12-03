@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="heynuo-build" content="2026-12-03-perf-1">
+<meta name="heynuo-build" content="2026-12-03-perf-2">
 <meta name="theme-color" content="#070417">
 <meta name="description" content="Ariana Grande — bye (Altare remix) with a full-screen music video, glowing synced lyrics, and immersive playback controls.">
 <title>Ariana Grande — bye (Altare remix) | Video &amp; Lyrics</title>
@@ -343,7 +343,7 @@
   }
 </style>
   <script defer src="js/r2-config.js"></script>
-  <script defer src="js/r2-media.js?v=2026-12-03-perf-1"></script>
+  <script defer src="js/r2-media.js?v=2026-12-03-perf-2"></script>
   <link rel="stylesheet" href="css/rgb-header-strip.css">
 </head>
 <body>
@@ -794,7 +794,11 @@
 
   /* Main animation loop */
   let lastSec = -1;
+  let renderFrameId = null;
+  let renderLoopActive = false;
+
   function renderFrame() {
+    renderFrameId = null;
     const cur = video.currentTime || 0;
     const dur = video.duration || 183.47;
     const p = dur ? clamp(cur / dur) : 0;
@@ -817,19 +821,43 @@
     }
 
     updateLyrics(cur);
-    requestAnimationFrame(renderFrame);
+    if (renderLoopActive && !video.paused && !video.ended) {
+      renderFrameId = requestAnimationFrame(renderFrame);
+    }
+  }
+
+  function startRenderLoop() {
+    renderLoopActive = true;
+    if (renderFrameId === null) renderFrameId = requestAnimationFrame(renderFrame);
+  }
+
+  function stopRenderLoop() {
+    renderLoopActive = false;
+    if (renderFrameId !== null) {
+      cancelAnimationFrame(renderFrameId);
+      renderFrameId = null;
+    }
+    renderFrame();
   }
 
   video.addEventListener('loadedmetadata', () => {
     durTimeEl.textContent = fmt(video.duration || 183.47);
     renderChapterMarkers();
     lastSec = -1;
+    if (video.paused || video.ended) renderFrame();
   });
-  video.addEventListener('timeupdate', () => updateLyrics(video.currentTime));
-  video.addEventListener('seeked', () => updateLyrics(video.currentTime));
+  video.addEventListener('timeupdate', () => {
+    if (video.paused || video.ended) renderFrame();
+  });
+  video.addEventListener('seeked', () => {
+    if (video.paused || video.ended) renderFrame();
+  });
+  video.addEventListener('play', startRenderLoop);
+  video.addEventListener('pause', stopRenderLoop);
+  video.addEventListener('ended', stopRenderLoop);
 
   renderChapterMarkers();
-  requestAnimationFrame(renderFrame);
+  renderFrame();
 })();
 </script>
 </body>

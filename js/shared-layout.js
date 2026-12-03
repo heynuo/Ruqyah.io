@@ -325,41 +325,20 @@
   // frames. Resume them shortly before a section enters view so reveals and
   // decorative motion are ready when visitors reach them.
   function pauseOffscreenAnimations() {
-    if (!('IntersectionObserver' in window) || typeof document.getAnimations !== 'function') return;
+    if (!('IntersectionObserver' in window)) return;
 
     var sections = document.querySelectorAll('main > section');
     if (!sections.length) return;
 
     var observer = new window.IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        var isSection = entry.target.matches('main > section');
-        entry.target.toggleAttribute(
-          isSection ? 'data-animations-paused' : 'data-animation-paused',
-          !entry.isIntersecting
-        );
+        entry.target.toggleAttribute('data-animations-paused', !entry.isIntersecting);
       });
     }, { rootMargin: '160px 0px' });
 
     sections.forEach(function (section) {
       section.setAttribute('data-animations-paused', '');
       observer.observe(section);
-    });
-
-    var animatedElements = new Set();
-    document.getAnimations().forEach(function (animation) {
-      if (typeof animation.animationName !== 'string') return;
-
-      var target = animation.effect && animation.effect.target;
-      var element = target instanceof Element ? target : target && target.element;
-      if (!element || !element.closest || !element.closest('main > section')) return;
-      if (element.matches('main > section')) return;
-
-      animatedElements.add(element);
-    });
-
-    animatedElements.forEach(function (element) {
-      element.setAttribute('data-animation-paused', '');
-      observer.observe(element);
     });
   }
 
