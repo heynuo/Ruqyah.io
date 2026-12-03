@@ -1,10 +1,16 @@
 html::before {
   content: "";
   position: fixed;
-  inset: env(safe-area-inset-top, 0px) 0 auto;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
   z-index: 2147483647;
+  width: 300vw;
   height: 3px;
   pointer-events: none;
+  /* The gradient spans two viewport widths and the element is three, so a
+     -66.67% translate lands exactly one repeat later: seamless loop. Moving
+     the element on the compositor avoids repainting the strip every frame,
+     which is what animating background-position used to do. */
   background: linear-gradient(
     90deg,
     #ff3b64 0%,
@@ -15,13 +21,15 @@ html::before {
     #3975e8 82%,
     #ec4b9b 100%
   );
-  background-size: 200% 100%;
+  background-size: 200vw 100%;
+  background-repeat: repeat-x;
   animation: rgb-header-strip-flow 24s linear infinite;
+  will-change: transform;
 }
 
 @keyframes rgb-header-strip-flow {
   to {
-    background-position: 200% 50%;
+    transform: translate3d(-66.6667%, 0, 0);
   }
 }
 

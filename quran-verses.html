@@ -7,7 +7,7 @@
   <meta name="shell-type" content="web_standard">
   <meta name="theme-color" content="#005c55">
   <meta name="color-scheme" content="light">
-  <meta name="heynuo-build" content="2026-12-02-player-5">
+  <meta name="heynuo-build" content="2026-12-03-perf-1">
 
   <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
   <script>
@@ -68,9 +68,9 @@
   <link rel="preconnect" href="https://everyayah.com" crossorigin>
   <link rel="dns-prefetch" href="https://everyayah.com">
   <!-- Shared Design System Tokens (Light) -->
-  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-02-player-5">
+  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-03-perf-1">
 
-  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-02-player-5">
+  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-03-perf-1">
 
   <style>
     .is-playing-card {
@@ -107,7 +107,7 @@
     }
   </style>
   <script defer src="js/r2-config.js"></script>
-  <script defer src="js/r2-media.js?v=2026-12-02-player-5"></script>
+  <script defer src="js/r2-media.js?v=2026-12-03-perf-1"></script>
   <link rel="stylesheet" href="css/rgb-header-strip.css">
 </head>
 
@@ -709,7 +709,7 @@
   </div>
 
   <!-- DOCKED RECITATION AUDIO PLAYER (Fixed at bottom) -->
-  <aside id="audioPlayerBar" aria-label="Docked Recitation Player" aria-busy="false" class="fixed bottom-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-md border-t border-outline-variant/50 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] transition-all">
+  <aside id="audioPlayerBar" aria-label="Docked Recitation Player" aria-busy="false" class="fixed bottom-0 left-0 right-0 z-50 bg-surface/95 border-t border-outline-variant/50 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] transition-all">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 md:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
 
       <!-- Track Meta Info (Left) -->
@@ -849,13 +849,13 @@
   </div>
 
   <!-- Shared Layout: Inject the navigation before the heavier verse data and rendering scripts. -->
-  <script src="js/shared-layout.js?v=2026-12-02-player-5"></script>
+  <script src="js/shared-layout.js?v=2026-12-03-perf-1"></script>
 
   <!-- LOAD DATA & CLIENT INTERACTIVITY SCRIPT -->
   <script defer src="js/data/master-verses-data.min.js"></script>
   <script defer src="js/quran-verses-page.min.js"></script>
   <script src="buttons.min.js" defer></script>
-  <script src="js/script.js" defer></script>
+  <script src="js/script.min.js" defer></script>
 </body>
 
 </html>

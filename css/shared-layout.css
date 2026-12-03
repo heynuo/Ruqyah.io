@@ -217,7 +217,10 @@ html {
   color: rgb(var(--color-on-surface-variant));
   border-radius: 0.5rem;
   text-decoration: none;
-  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 #heynuo-header nav[aria-label="Primary Navigation"] a:hover {
@@ -888,14 +891,11 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   to { transform: rotate(360deg); }
 }
 
-#dynamicVersesFeed .verse-article {
-  animation: verse-card-enter 180ms ease-out both;
-}
-
-@keyframes verse-card-enter {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+/* The verse feed deliberately does not use `content-visibility: auto`.
+   Its cards range from roughly 500px to 900px tall, so a fixed
+   contain-intrinsic-size placeholder made the feed jump by 250px+ as cards
+   rendered while scrolling. It now lays out once instead of shifting under
+   the reader. The Surah directory below is treated the same way. */
 
 [role="dialog"]:not(.hidden):not([hidden]) > .animate-in {
   animation: dialog-enter 180ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
@@ -1070,7 +1070,7 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   color: rgb(var(--color-on-surface));
   text-align: left;
   cursor: pointer;
-  transition: all 0.12s ease;
+  transition: background-color 0.12s ease, color 0.12s ease;
   font-family: inherit;
   text-decoration: none;
 }
@@ -1197,7 +1197,7 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   color: rgb(var(--color-on-surface));
   font-size: 11px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .cmd-palette-history-chip:hover,
@@ -1480,7 +1480,13 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.15s ease,
+    transform 0.15s ease;
   border: 1px solid transparent;
 }
 
@@ -1510,10 +1516,15 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   top: 0;
   left: 0;
   height: 2.5px;
-  width: 0%;
+  width: 100%;
   z-index: 9999;
   background: rgb(var(--color-primary));
-  transition: width 0.1s linear;
+  /* Scale a full-width bar on the compositor. Animating `width` would force
+     a layout on every scroll frame. */
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+  pointer-events: none;
 }
 
 /* ==========================================================================
@@ -1573,8 +1584,9 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   box-shadow:
     0 -1px 0 rgb(255 255 255 / 0.85) inset,
     0 -12px 32px -20px rgb(15 23 42 / 0.35);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
+  /* The shelf is already 96-99% opaque, so the old 18px backdrop blur was
+     invisible while forcing a full-width blur pass on every scroll frame.
+     Keep it opaque and skip the filter entirely. */
 }
 
 /* Cover art tile ---------------------------------------------------------- */
@@ -1973,6 +1985,9 @@ body.is-modal-open {
    ========================================================================== */
 .surah-card {
   transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease, border-color 160ms ease;
+  /* No `content-visibility` here. These are 114 short tiles in one grid; letting
+     them lay out once keeps scrolling smooth. Skipping them made each newly
+     revealed row trigger a grid relayout, which produced 100-1000ms frames. */
 }
 
 .surah-card:hover {
@@ -2143,13 +2158,16 @@ pre {
       #ff2d78 100%);
   background-size: 200% 100%;
   filter: blur(88px) saturate(1.3);
-  will-change: background-position;
-  animation: rgb-ambient-shift 18s linear infinite;
+  will-change: transform;
+  animation: rgb-ambient-shift 18s ease-in-out infinite alternate;
+  --ambient-shift-from: -16%;
+  --ambient-shift-to: 16%;
+  --ambient-rotation: 0deg;
 }
 
 .rgb-ambient__band--one {
   top: -9%;
-  transform: rotate(-5deg);
+  --ambient-rotation: -5deg;
 }
 
 .rgb-ambient__band--two {
@@ -2158,8 +2176,8 @@ pre {
   opacity: 0.5;
   filter: blur(110px) saturate(1.15);
   animation-duration: 26s;
-  animation-direction: reverse;
-  transform: rotate(4deg);
+  animation-direction: alternate-reverse;
+  --ambient-rotation: 4deg;
 }
 
 /* Thin bright core so the glow still reads as a physical LED strip. */
@@ -2178,41 +2196,64 @@ pre {
   background-size: 200% 100%;
   filter: blur(1.5px);
   opacity: 0.3;
-  animation: rgb-ambient-shift 18s linear infinite;
+  will-change: transform;
+  animation: rgb-ambient-shift 18s ease-in-out infinite alternate;
+  --ambient-shift-from: -8%;
+  --ambient-shift-to: 8%;
+  --ambient-rotation: 0deg;
 }
 
 .rgb-ambient__core--one {
   top: 6%;
-  transform: rotate(-5deg);
+  --ambient-rotation: -5deg;
 }
 
 .rgb-ambient__core--two {
   top: 47%;
   opacity: 0.2;
   animation-duration: 26s;
-  animation-direction: reverse;
-  transform: rotate(4deg);
+  animation-direction: alternate-reverse;
+  --ambient-rotation: 4deg;
 }
 
 @keyframes rgb-ambient-shift {
-  from { background-position: 0% 50%; }
-  to { background-position: 200% 50%; }
+  from {
+    transform: translate3d(var(--ambient-shift-from, -16%), 0, 0) rotate(var(--ambient-rotation, 0deg));
+  }
+  to {
+    transform: translate3d(var(--ambient-shift-to, 16%), 0, 0) rotate(var(--ambient-rotation, 0deg));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .rgb-ambient__band,
   .rgb-ambient__core {
     animation: none;
+    will-change: auto;
   }
 }
 
-/* Phones cannot composite the blurred gradient cheaply, and the endless
-   background-position animation forces a software repaint every frame. Keep
-   the colour wash but let it stand still on small screens. */
+/* Pause decorative/reveal animations in distant sections. Their state is
+   restored by the shared layout's IntersectionObserver shortly before entry. */
+main > section[data-animations-paused],
+main > section[data-animations-paused]::before,
+main > section[data-animations-paused]::after,
+main > section[data-animations-paused] *,
+main > section[data-animations-paused] *::before,
+main > section[data-animations-paused] *::after,
+[data-animation-paused],
+[data-animation-paused]::before,
+[data-animation-paused]::after {
+  animation-play-state: paused !important;
+}
+
+/* Keep the broad, blurred colour wash static on small screens, where its
+   large filtered layers can be expensive even when their motion is composited. */
 @media (max-width: 767px) {
   .rgb-ambient__band,
   .rgb-ambient__core {
     animation: none;
+    will-change: auto;
   }
 }
 

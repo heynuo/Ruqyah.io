@@ -25,6 +25,7 @@ try {
 }
 
 $scriptPath = Join-Path $rootPath 'js/script.js'
+$minScriptPath = Join-Path $rootPath 'js/script.min.js'
 if (-not [System.IO.File]::Exists($scriptPath)) {
     Write-Error "Unable to find '$scriptPath'."
     exit 2
@@ -59,6 +60,26 @@ if (-not $jsMarker.IsMatch($scriptText)) {
 
 $updatedScript = $jsMarker.Replace($scriptText, "var __HEYNUO_BUILD__ = '$Stamp';", 1)
 $scriptChanged = $updatedScript -cne $scriptText
+
+# The pages now load the minified controller. Keep its fallback stamp in sync
+# too, otherwise a release would deploy a bundle whose constant is one build
+# behind (the meta tag still wins, but the fallback should not lie).
+$minScriptText = $null
+$updatedMinScript = $null
+$minScriptChanged = $false
+if ([System.IO.File]::Exists($minScriptPath)) {
+    $minScriptText = [System.IO.File]::ReadAllText($minScriptPath, [System.Text.Encoding]::UTF8)
+    $minMarker = [System.Text.RegularExpressions.Regex]::new(
+        'var __HEYNUO_BUILD__\s*=\s*[''"][^''"]*[''"];'
+    )
+
+    if ($minMarker.IsMatch($minScriptText)) {
+        $updatedMinScript = $minMarker.Replace($minScriptText, "var __HEYNUO_BUILD__='$Stamp';", 1)
+        $minScriptChanged = $updatedMinScript -cne $minScriptText
+    } else {
+        Write-Warning "No '__HEYNUO_BUILD__' declaration found in js/script.min.js. Run node tools/build-assets.mjs to rebuild it."
+    }
+}
 
 # ---------------------------------------------------------------------------
 # 2. Every *.html page — the <meta name="heynuo-build"> tag and local
@@ -143,8 +164,9 @@ foreach ($file in (Get-ChildItem -LiteralPath $rootPath -Filter '*.html' -File))
 if ($WhatIf) {
     Write-Host "[WhatIf] Would set build stamp '$Stamp' in:" -ForegroundColor Cyan
     if ($scriptChanged) { Write-Host "  js/script.js" -ForegroundColor Cyan }
+    if ($minScriptChanged) { Write-Host "  js/script.min.js" -ForegroundColor Cyan }
     foreach ($name in $htmlChanged) { Write-Host "  $name" -ForegroundColor Cyan }
-    if (-not $scriptChanged -and $htmlChanged.Count -eq 0) {
+    if (-not $scriptChanged -and -not $minScriptChanged -and $htmlChanged.Count -eq 0) {
         Write-Host "  (nothing to change)" -ForegroundColor Cyan
     }
     exit 0
@@ -155,6 +177,17 @@ if ($scriptChanged) {
     Write-Host "Stamped build '$Stamp' into js/script.js." -ForegroundColor Green
 } else {
     Write-Host "js/script.js already stamped '$Stamp'." -ForegroundColor Yellow
+}
+
+if ($minScriptText -ne $null) {
+    if ($minScriptChanged) {
+        [System.IO.File]::WriteAllText($minScriptPath, $updatedMinScript, $utf8NoBom)
+        Write-Host "Stamped build '$Stamp' into js/script.min.js." -ForegroundColor Green
+    } else {
+        Write-Host "js/script.min.js already stamped '$Stamp'." -ForegroundColor Yellow
+    }
+} else {
+    Write-Warning 'js/script.min.js is missing. Run node tools/build-assets.mjs before releasing.'
 }
 
 if ($htmlChanged.Count -gt 0) {

@@ -12,6 +12,9 @@ const mediaScript = fs.readFileSync(
 const quranHtml = fs.readFileSync(path.join(__dirname, '..', 'quran.html'), 'utf8');
 const verseHtml = fs.readFileSync(path.join(__dirname, '..', 'quran-verses.html'), 'utf8');
 const tailwindCss = fs.readFileSync(path.join(__dirname, '..', 'css', 'tailwind.generated.css'), 'utf8');
+const sharedLayoutScript = fs.readFileSync(path.join(__dirname, '..', 'js', 'shared-layout.js'), 'utf8');
+const sharedLayoutCss = fs.readFileSync(path.join(__dirname, '..', 'css', 'shared-layout.css'), 'utf8');
+const sharedLayoutMinCss = fs.readFileSync(path.join(__dirname, '..', 'css', 'shared-layout.min.css'), 'utf8');
 
 test('the initial Qur’an document does not duplicate all directory cards', () => {
   const staticCardCount = (quranHtml.match(/class="surah-card(?:\s|")/g) || []).length;
@@ -30,6 +33,113 @@ test('compiled Tailwind output includes the active media-preview overlay gradien
     assert.ok(mediaPages.includes(className), `${className} should be used by a media preview`);
     assert.ok(tailwindCss.includes(`.${escapedClass}{`), `${className} should exist in the compiled stylesheet`);
   }
+});
+
+class FakeAnimationElement {
+  constructor({ isSection = false, parent = null } = {}) {
+    this.isSection = isSection;
+    this.parent = parent;
+    this.attributes = new Set();
+  }
+
+  matches(selector) {
+    return selector === 'main > section' && this.isSection;
+  }
+
+  closest(selector) {
+    if (this.matches(selector)) return this;
+    return this.parent ? this.parent.closest(selector) : null;
+  }
+
+  setAttribute(name) {
+    this.attributes.add(name);
+  }
+
+  toggleAttribute(name, force) {
+    if (force) this.attributes.add(name);
+    else this.attributes.delete(name);
+  }
+
+  hasAttribute(name) {
+    return this.attributes.has(name);
+  }
+}
+
+test('shared layout pauses offscreen section animations and resumes them near the viewport', () => {
+  const section = new FakeAnimationElement({ isSection: true });
+  const animatedChild = new FakeAnimationElement({ parent: section });
+  const observed = [];
+  let observerCallback;
+  const observerSource = sharedLayoutScript.match(/function pauseOffscreenAnimations\(\) \{[\s\S]*?\n  \}/)?.[0];
+  assert.ok(observerSource, 'shared layout should define the offscreen animation observer');
+
+  class IntersectionObserver {
+    constructor(callback) {
+      observerCallback = callback;
+    }
+
+    observe(element) {
+      observed.push(element);
+    }
+  }
+
+  const pauseOffscreenAnimations = vm.runInNewContext(`(${observerSource})`, {
+    Element: FakeAnimationElement,
+    window: { IntersectionObserver },
+    document: {
+      querySelectorAll: () => [section],
+      getAnimations: () => [{ animationName: 'spin', effect: { target: animatedChild } }]
+    }
+  });
+
+  pauseOffscreenAnimations();
+  assert.ok(section.hasAttribute('data-animations-paused'));
+  assert.ok(animatedChild.hasAttribute('data-animation-paused'));
+  assert.deepEqual(observed, [section, animatedChild]);
+
+  observerCallback([
+    { target: section, isIntersecting: true },
+    { target: animatedChild, isIntersecting: true }
+  ]);
+  assert.equal(section.hasAttribute('data-animations-paused'), false);
+  assert.equal(animatedChild.hasAttribute('data-animation-paused'), false);
+
+  assert.match(sharedLayoutCss, /main > section\[data-animations-paused\][\s\S]*?animation-play-state:\s*paused\s*!important/);
+  assert.match(sharedLayoutCss, /\[data-animation-paused\][\s\S]*?animation-play-state:\s*paused\s*!important/);
+  assert.match(sharedLayoutMinCss, /main>section\[data-animations-paused\]/);
+  assert.match(sharedLayoutMinCss, /\[data-animation-paused\]/);
+});
+
+test('ambient light drift animates transforms instead of repainting gradient positions', () => {
+  const keyframes = sharedLayoutCss.match(/@keyframes rgb-ambient-shift\s*\{([\s\S]*?)\n\}/)?.[1] || '';
+
+  assert.match(sharedLayoutCss, /\.rgb-ambient__band\s*\{[\s\S]*?will-change:\s*transform/);
+  assert.match(keyframes, /transform:\s*translate3d/);
+  assert.doesNotMatch(keyframes, /background-position/);
+  assert.match(sharedLayoutMinCss, /@keyframes rgb-ambient-shift/);
+});
+
+test('pages load the minified global controller and the worker precaches it', () => {
+  const root = path.join(__dirname, '..');
+  const pages = fs.readdirSync(root)
+    .filter((file) => file.endsWith('.html') && !file.startsWith('_'));
+  const controllerPages = [];
+
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(root, page), 'utf8');
+    if (!/<script\b[^>]*\bsrc="js\/script(?:\.min)?\.js"/.test(html)) continue;
+
+    controllerPages.push(page);
+    assert.match(html, /<script\b[^>]*\bsrc="js\/script\.min\.js"/, `${page} should load the minified controller`);
+    assert.doesNotMatch(html, /<script\b[^>]*\bsrc="js\/script\.js"/, `${page} should not load the source controller`);
+  }
+
+  assert.ok(controllerPages.length >= 9, `expected at least 9 controller pages, found ${controllerPages.length}`);
+  assert.ok(fs.existsSync(path.join(root, 'js', 'script.min.js')), 'js/script.min.js should be checked in');
+
+  const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  assert.match(serviceWorker, /'js\/script\.min\.js'/);
+  assert.doesNotMatch(serviceWorker, /'js\/script\.js'/);
 });
 
 test('the verse archive loads its data and page controller without blocking HTML parsing', () => {

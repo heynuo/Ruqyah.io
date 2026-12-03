@@ -34,7 +34,7 @@
   <meta name="theme-color" content="#0F766E">
   <meta name="color-scheme" content="light">
   <!-- Build stamp for service-worker cache busting. Maintained by tools/stamp-build.ps1. -->
-  <meta name="heynuo-build" content="2026-12-02-player-5">
+  <meta name="heynuo-build" content="2026-12-03-perf-1">
 
   <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
   <script>
@@ -74,9 +74,9 @@
   <link rel="preload" href="assets/fonts/material-symbols-outlined-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Shared Design System Tokens (Light) -->
-  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-02-player-5">
+  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-03-perf-1">
 
-  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-02-player-5">
+  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-03-perf-1">
 
   <!-- Page-specific: 404 error hero styles -->
   <style>
@@ -125,8 +125,11 @@
     .btn-icon { width: 16px; height: 16px; }
     /* Reading progress bar */
     .reading-progress {
-      position: fixed; top: 0; left: 0; height: 2px; width: 0; z-index: 9999;
-      background: rgb(var(--color-primary)); transition: width 0.1s linear;
+      position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 9999;
+      background: rgb(var(--color-primary));
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      pointer-events: none;
     }
   </style>
   <link rel="stylesheet" href="css/rgb-header-strip.css">
@@ -274,9 +277,9 @@
   </div>
 
   <script src="buttons.min.js" defer></script>
-  <script src="js/script.js" defer></script>
+  <script src="js/script.min.js" defer></script>
   <!-- Shared Layout: Header, Footer, Theme Switcher -->
-  <script src="js/shared-layout.js?v=2026-12-02-player-5"></script>
+  <script src="js/shared-layout.js?v=2026-12-03-perf-1"></script>
   <script>
     (function () {
       var searchBtn = document.getElementById('notFoundSearchBtn');

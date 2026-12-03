@@ -3,7 +3,7 @@
    Caches app shell, scripture pages, CSS, JS, and Quranic text.
    ========================================================= */
 
-// Cache version. The registration code in js/script.js appends a build stamp
+// Cache version. The registration code in js/script.min.js appends a build stamp
 // (e.g. `sw.js?v=2026-10-14`) as a query string; we derive the cache name from
 // it so a fresh deploy retires the old cache without anyone hand-editing this
 // file. Falls back to the literal version when no stamp is present.
@@ -61,7 +61,7 @@ const PRECACHE_URLS = [
   'js/r2-media.js',
   'js/audio-reciter-data.js',
   'js/home-page.min.js',
-  'js/script.js',
+  'js/script.min.js',
   'js/about-audio-player.js',
   'js/quran-page.min.js',
   'js/quran-verses-page.min.js',

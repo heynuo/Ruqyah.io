@@ -7,7 +7,7 @@
   <meta name="shell-type" content="web_standard">
   <meta name="theme-color" content="#0F766E">
   <meta name="color-scheme" content="light">
-  <meta name="heynuo-build" content="2026-12-02-player-5">
+  <meta name="heynuo-build" content="2026-12-03-perf-1">
 
   <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
   <script>
@@ -220,7 +220,7 @@
   <link rel="preconnect" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev" crossorigin>
   <link rel="dns-prefetch" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev">
   <!-- Shared Design System Tokens (Light) -->
-  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-02-player-5">
+  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-03-perf-1">
   <link rel="stylesheet" href="css/allah-tribute.css?v=2026-11-14-1">
   <style>
     #heynuo-footer {
@@ -281,24 +281,18 @@
       margin-left: 2px;
     }
 
-    /* The first three sections cover the first screen(s). Everything below is
-       long-form content, so let the browser skip its layout and paint until it
-       approaches the viewport. The intrinsic size keeps the scrollbar stable
-       and avoids layout shift; browsers without support simply render it all. */
-    @supports (content-visibility: auto) {
-      main > section:nth-of-type(n+4) {
-        content-visibility: auto;
-        contain-intrinsic-size: auto 960px;
-      }
-    }
+    /* Sections intentionally do not use `content-visibility: auto`. Their
+       heights range from about 200px to 2800px, so a single intrinsic-size
+       placeholder made the page grow by over 1,200px while scrolling. Laying
+       the home page out once keeps the scrollbar and section positions stable. */
 
   </style>
 
-  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-02-player-5">
+  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-03-perf-1">
   <!-- Deferred before the home-page controller so this data stays off the parser-critical path. -->
   <script src="js/audio-reciter-data.js" defer></script>
   <script src="js/r2-config.js" defer></script>
-  <script defer src="js/r2-media.js?v=2026-12-02-player-5"></script>
+  <script defer src="js/r2-media.js?v=2026-12-03-perf-1"></script>
   <link rel="stylesheet" href="css/rgb-header-strip.css">
 </head>
 
@@ -1714,7 +1708,7 @@
 
   <!-- 11. PERSISTENT BOTTOM AUDIO RECITER BAR (Valid Inline SVGs, Non-intrusive) -->
   <aside aria-label="Qur'an Recitation Audio Player" aria-busy="false"
-    class="fixed bottom-0 left-0 right-0 z-50 bg-surface/96 backdrop-blur-md border-t border-border-subtle shadow-[0_-2px_12px_rgba(15,23,42,0.06)] px-4 sm:px-6 py-2.5 transition-all"
+    class="fixed bottom-0 left-0 right-0 z-50 bg-surface/96 border-t border-border-subtle shadow-[0_-2px_12px_rgba(15,23,42,0.06)] px-4 sm:px-6 py-2.5 transition-all"
     id="audio-player-bar" style="padding-bottom: calc(0.625rem + env(safe-area-inset-bottom, 0px)) !important;">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
 
@@ -2030,10 +2024,10 @@
 
   <script src="js/allah-tribute.js" defer></script>
   <script src="buttons.min.js" defer></script>
-  <script src="js/script.js" defer></script>
+  <script src="js/script.min.js" defer></script>
   <script src="js/home-page.min.js" defer></script>
   <!-- Shared Layout: Header, Footer, Theme Switcher -->
-  <script src="js/shared-layout.js?v=2026-12-02-player-5"></script>
+  <script src="js/shared-layout.js?v=2026-12-03-perf-1"></script>
 </body>
 
 </html>

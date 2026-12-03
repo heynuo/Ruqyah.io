@@ -13,6 +13,7 @@ const targets = [
   { input: 'js/home-page.js', output: 'js/home-page.min.js', loader: 'js' },
   { input: 'js/quran-page.js', output: 'js/quran-page.min.js', loader: 'js' },
   { input: 'js/quran-verses-page.js', output: 'js/quran-verses-page.min.js', loader: 'js' },
+  { input: 'js/script.js', output: 'js/script.min.js', loader: 'js' },
   { input: 'js/data/master-verses-data.js', output: 'js/data/master-verses-data.min.js', loader: 'js' },
   { input: 'buttons.js', output: 'buttons.min.js', loader: 'js' },
   { input: 'css/shared-layout.css', output: 'css/shared-layout.min.css', loader: 'css' }

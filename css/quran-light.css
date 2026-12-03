@@ -49,8 +49,9 @@
   color: #004d47;
   letter-spacing: -0.02em;
   text-shadow:
-    0 0 10px rgba(245, 158, 11, 0.3),
-    0 0 24px rgba(0, 92, 85, 0.2);
+    0 0 12px rgba(245, 158, 11, 0.36),
+    0 0 26px rgba(0, 92, 85, 0.26),
+    0 0 44px rgba(245, 158, 11, 0.16);
   transform: translateZ(0);
   animation: quran-title-glow 4.5s ease-in-out infinite alternate;
   transition: text-shadow 0.3s ease, color 0.3s ease;
@@ -315,18 +316,12 @@
 /* ==========================================================================
    Compositor-Friendly Keyframe Animations
    ========================================================================== */
+/* Keep the halo static and pulse opacity instead. Animating text-shadow
+   repaints the glyphs (and their blur) on every frame; opacity stays on the
+   compositor and looks the same at this scale. */
 @keyframes quran-title-glow {
-  0% {
-    text-shadow:
-      0 0 8px rgba(245, 158, 11, 0.22),
-      0 0 18px rgba(0, 92, 85, 0.16);
-  }
-  100% {
-    text-shadow:
-      0 0 14px rgba(245, 158, 11, 0.44),
-      0 0 32px rgba(0, 92, 85, 0.32),
-      0 0 50px rgba(245, 158, 11, 0.2);
-  }
+  0% { opacity: 0.94; }
+  100% { opacity: 1; }
 }
 
 @keyframes quran-dark-title-glow {
@@ -346,14 +341,8 @@
 }
 
 @keyframes quran-word-shimmer {
-  0% {
-    opacity: 0.92;
-    filter: brightness(1);
-  }
-  100% {
-    opacity: 1;
-    filter: brightness(1.22);
-  }
+  0% { opacity: 0.92; }
+  100% { opacity: 1; }
 }
 
 @keyframes quran-ambient-breathe {

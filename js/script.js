@@ -4,7 +4,7 @@ Ruqyah – Global Scripts (Production Final v3)
 
 // Build stamp injected by tools/stamp-build.ps1 before each release. Declared
 // here so the service-worker registration can reference it without a guard.
-var __HEYNUO_BUILD__ = '2026-12-02-player-5';
+var __HEYNUO_BUILD__ = '2026-12-03-perf-1';
 
 const CONFIG = Object.freeze({
   siteUrl: 'https://heynuo.github.io/Ruqyah.io',
@@ -336,20 +336,33 @@ function initActiveNav() {
 }
 
 function initSmoothScroll() {
-  if (prefersReducedMotion()) return;
-  $.getAll('a[href^="#"]').forEach(anchor => {
-    $.on(anchor, 'click', (e) => {
-      const targetId = anchor.getAttribute('href');
-      if (!targetId || targetId === '#') return;
-      try {
-        const targetEl = document.querySelector(targetId);
-        if (targetEl) {
-          e.preventDefault();
-          targetEl.scrollIntoView({ behavior: CONFIG.smoothScrollBehavior, block: 'start' });
-          history.pushState(null, null, `${window.location.pathname}${window.location.search}${targetId}`);
-        }
-      } catch (_) { }
+  // One delegated listener handles every in-page anchor, including links in
+  // the injected header/footer and cards rendered after boot. This avoids
+  // attaching a separate closure to every `href="#"` element on the page.
+  $.on(document, 'click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (!(e.target instanceof Element)) return;
+
+    const anchor = e.target.closest('a[href^="#"]');
+    if (!anchor) return;
+
+    const targetId = anchor.getAttribute('href');
+    if (!targetId || targetId === '#') return;
+
+    let targetEl;
+    try {
+      targetEl = document.querySelector(targetId);
+    } catch (_) {
+      return;
+    }
+    if (!targetEl) return;
+
+    e.preventDefault();
+    targetEl.scrollIntoView({
+      behavior: prefersReducedMotion() ? 'auto' : CONFIG.smoothScrollBehavior,
+      block: 'start'
     });
+    history.pushState(null, null, `${window.location.pathname}${window.location.search}${targetId}`);
   });
 }
 
@@ -1595,21 +1608,52 @@ function initArticleSuite() {
   const readingTimeEl = $.get('#readingTimeLeft');
   if (readingTimeEl) {
     readingTimeEl.textContent = `⏱ ~${totalMinutes}m left`;
-    const updateTimeRemaining = () => {
+
+    // Measure the article once per resize instead of forcing a layout read on
+    // every scroll event, and only touch the DOM when the displayed minute
+    // actually changes.
+    let proseTop = 0;
+    let proseHeight = 1;
+    let lastLabel = '';
+    let timeTicking = false;
+
+    const measureArticle = () => {
       const rect = prose.getBoundingClientRect();
-      const proseTop = rect.top + window.scrollY;
-      const proseHeight = rect.height;
+      proseTop = rect.top + window.scrollY;
+      proseHeight = Math.max(rect.height, 1);
+    };
+
+    const updateTimeRemaining = () => {
+      timeTicking = false;
       const scrollPos = window.scrollY - proseTop + window.innerHeight * 0.4;
       const progress = Math.min(Math.max(scrollPos / proseHeight, 0), 1);
       const remainingMinutes = Math.max(0, Math.ceil(totalMinutes * (1 - progress)));
-      if (progress >= 0.95) {
-        readingTimeEl.textContent = '🎉 Done!';
-      } else {
-        readingTimeEl.textContent = `⏱ ~${remainingMinutes || 1}m left`;
+      const label = progress >= 0.95 ? '🎉 Done!' : `⏱ ~${remainingMinutes || 1}m left`;
+      if (label !== lastLabel) {
+        readingTimeEl.textContent = label;
+        lastLabel = label;
       }
     };
-    window.addEventListener('scroll', updateTimeRemaining, { passive: true });
+
+    const onArticleScroll = () => {
+      if (!timeTicking) {
+        timeTicking = true;
+        requestAnimationFrame(updateTimeRemaining);
+      }
+    };
+
+    measureArticle();
     updateTimeRemaining();
+
+    $.on(window, 'scroll', onArticleScroll, { passive: true });
+    $.on(window, 'resize', () => {
+      measureArticle();
+      onArticleScroll();
+    }, { passive: true });
+    $.on(window, 'load', () => {
+      measureArticle();
+      onArticleScroll();
+    }, { passive: true });
   }
 
   // 3. Generate Table of Contents from h2 and h3 headings in .prose
@@ -1713,23 +1757,37 @@ function initArticleSuite() {
 // ---------- Scroll Reveal ----------
 function initScrollReveal() {
   if (prefersReducedMotion()) return;
+  if (!('IntersectionObserver' in window)) return;
+
   const elements = document.querySelectorAll('.card, .about-box, .featured-project, .featured-banner, .hero-stat, .hero-showcase, .article-hero-banner');
-  elements.forEach(el => el.classList.add('reveal'));
+  if (!elements.length) return;
 
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  const viewportHeight = window.innerHeight;
+  const pending = [];
 
-    elements.forEach(el => observer.observe(el));
-  } else {
-    elements.forEach(el => el.classList.add('revealed'));
-  }
+  // Only arm cards that are still below the fold. Touching content that is
+  // already on screen (or above it after a scroll restoration) would hide it
+  // until the observer fires, which reads as a flash of missing content.
+  elements.forEach(el => {
+    if (el.classList.contains('revealed')) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < viewportHeight) return;
+    el.classList.add('reveal');
+    pending.push(el);
+  });
+
+  if (!pending.length) return;
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  pending.forEach(el => observer.observe(el));
 }
 
 // ---------- Obfuscated Email & Copy Feature ----------
@@ -2739,8 +2797,13 @@ function initHeroRotator() {
   let charIdx = phrases[0].length;
   let isDeleting = true;
   let typingDelay = 2400;
+  let timerId = null;
+  let isInView = true;
 
   function typeStep() {
+    timerId = null;
+    if (document.hidden || !isInView) return;
+
     const currentPhrase = phrases[phraseIdx];
 
     if (isDeleting) {
@@ -2764,10 +2827,34 @@ function initHeroRotator() {
       }
     }
 
-    setTimeout(typeStep, typingDelay);
+    timerId = setTimeout(typeStep, typingDelay);
   }
 
-  setTimeout(typeStep, typingDelay);
+  const stopTyping = () => {
+    clearTimeout(timerId);
+    timerId = null;
+  };
+
+  const resumeTyping = () => {
+    if (isInView && !document.hidden && timerId === null) {
+      timerId = setTimeout(typeStep, typingDelay);
+    }
+  };
+
+  $.on(document, 'visibilitychange', () => {
+    if (document.hidden) stopTyping();
+    else resumeTyping();
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      isInView = entry.isIntersecting;
+      if (isInView) resumeTyping();
+      else stopTyping();
+    }, { threshold: 0 }).observe(el);
+  }
+
+  resumeTyping();
 }
 
 // ---------- Quick Topic Navigation ----------
@@ -3024,39 +3111,6 @@ function initTiltEffect() {
   });
 }
 
-// ---------- Interactive Card Spotlight Tracker (Linear / Vercel effect) ----------
-function initSpotlightEffect() {
-  if (prefersReducedMotion() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const spotlightSelector = '.card, .featured-banner, .value-card, .about-box, .dispatch-card, .hero-stat, .contact-card, .channel-card, .presence-card, .sidebar-featured-box, .expect-card, .faq-item';
-  if (!document.querySelector(spotlightSelector)) return;
-  let ticking = false;
-  let lastEvent = null;
-
-  document.addEventListener('pointermove', (e) => {
-    lastEvent = e;
-    if (!ticking) {
-      requestAnimationFrame(() => {
-        if (lastEvent) {
-          const card = lastEvent.target.closest(spotlightSelector);
-          if (card) {
-            const rect = card.getBoundingClientRect();
-            const x = `${lastEvent.clientX - rect.left}px`;
-            const y = `${lastEvent.clientY - rect.top}px`;
-            card.style.setProperty('--mouse-x', x);
-            card.style.setProperty('--mouse-y', y);
-            if (card.classList.contains('featured-banner')) {
-              card.style.setProperty('--feat-x', x);
-              card.style.setProperty('--feat-y', y);
-            }
-          }
-        }
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }, { passive: true });
-}
-
 // ---------- Animated Numbers Counter ----------
 function initAnimatedCounters() {
   const counters = $.getAll('.counter-num');
@@ -3101,6 +3155,10 @@ function initAnimatedCounters() {
 
 // ---------- Article Quick Preview Modal ----------
 function initArticlePreviewModal() {
+  // The preview trigger only exists on rendered article cards. Skip building
+  // (and styling) the modal on every other page.
+  if (!document.querySelector('.card-preview-btn')) return;
+
   let backdrop = $.get('#previewModalBackdrop');
   if (!backdrop) {
     backdrop = document.createElement('div');
@@ -3363,7 +3421,6 @@ function init() {
   safeRun('DispatchForm', initDispatchForm);
   safeRun('ShortcutsModal', initShortcutsModal);
   safeRun('TiltEffect', initTiltEffect);
-  safeRun('SpotlightEffect', initSpotlightEffect);
   safeRun('ArticlePreviewModal', initArticlePreviewModal);
   safeRun('FeaturedResource', initFeaturedResource);
 
