@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/heynuo/Ruqyah.io/blob/main/SECURITY.md
+    about: Please do not post vulnerability details publicly. Follow the private reporting instructions.
+  - name: General contact and accessibility feedback
+    url: https://heynuo.github.io/Ruqyah.io/contact.html
+    about: Contact the maintainer if an issue form does not fit your question.

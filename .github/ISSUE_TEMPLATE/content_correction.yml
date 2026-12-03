@@ -1,0 +1,36 @@
+name: Source or content correction
+description: Suggest a verifiable correction to text, translation, transliteration, or a citation.
+title: "[Correction]: "
+body:
+  - type: markdown
+    attributes:
+      value: Please provide a source another reader can check. Do not include private or sensitive personal information.
+  - type: input
+    id: page
+    attributes:
+      label: Page or URL
+      description: Where is the current content shown?
+      placeholder: https://heynuo.github.io/Ruqyah.io/quran-verses.html
+    validations:
+      required: true
+  - type: textarea
+    id: passage
+    attributes:
+      label: Passage or citation
+      description: Identify the verse, narration, translation, or reference as precisely as possible.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction
+      description: State what should change and why.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source details
+      description: Include the work, edition, volume/page, or stable URL so the correction can be verified.
+    validations:
+      required: true
