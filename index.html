@@ -7,7 +7,7 @@
   <meta name="shell-type" content="web_standard">
   <meta name="theme-color" content="#0F766E">
   <meta name="color-scheme" content="light">
-  <meta name="heynuo-build" content="2026-12-03-perf-2">
+  <meta name="heynuo-build" content="2026-12-03-perf-3">
 
   <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
   <script>
@@ -220,8 +220,7 @@
   <link rel="preconnect" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev" crossorigin>
   <link rel="dns-prefetch" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev">
   <!-- Shared Design System Tokens (Light) -->
-  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-03-perf-2">
-  <link rel="stylesheet" href="css/allah-tribute.css?v=2026-11-14-1">
+  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-03-perf-3">
   <style>
     #heynuo-footer {
       margin-top: 0;
@@ -288,11 +287,12 @@
 
   </style>
 
-  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-03-perf-2">
+  <link rel="stylesheet" href="css/tailwind.home.generated.css?v=2026-12-03-perf-3">
   <!-- Deferred before the home-page controller so this data stays off the parser-critical path. -->
   <script src="js/audio-reciter-data.js" defer></script>
   <script src="js/r2-config.js" defer></script>
-  <script defer src="js/r2-media.js?v=2026-12-03-perf-2"></script>
+  <script defer src="js/shared-layout.min.js?v=2026-12-03-perf-3"></script>
+  <script defer src="js/r2-media.js?v=2026-12-03-perf-3"></script>
   <link rel="stylesheet" href="css/rgb-header-strip.css">
 </head>
 
@@ -502,10 +502,10 @@
                     <div
                       class="relative z-10 text-center select-all sacred-calligraphy-glow flex flex-col items-center justify-center">
                       <span
-                        class="font-arabic-sacred text-4xl font-bold text-primary block leading-none pt-1.5 drop-shadow-sm"
+                        class="font-arabic-sacred text-4xl text-primary block leading-none pt-1.5 drop-shadow-sm"
                         dir="rtl" lang="ar">اللَّه</span>
                       <span
-                        class="font-arabic-sacred text-xs font-semibold text-tertiary block leading-tight mt-0.5 tracking-wide"
+                        class="font-arabic-sacred text-xs text-tertiary block leading-tight mt-0.5 tracking-wide"
                         dir="rtl" lang="ar">جَلَّ جَلَالُهُ</span>
                     </div>
                   </div>
@@ -517,7 +517,7 @@
                 class="flex-1 w-full p-5 sm:p-6 rounded-xl border border-tertiary/20 bg-theme-sepia-surface/50 shadow-xs flex flex-col items-center text-center relative">
                 <div class="text-tertiary text-xs mb-2">❖</div>
                 <!-- Arabic Ayah -->
-                <p class="font-arabic-sacred text-xl sm:text-2xl text-on-surface font-semibold arabic-text leading-[2.15] mb-2"
+                <p class="font-arabic-sacred text-xl sm:text-2xl text-on-surface arabic-text leading-[2.15] mb-2"
                   dir="rtl" lang="ar">
                   وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو ٱلْجَلَٰلِ وَٱلْإِكْرَامِ
                 </p>
@@ -955,7 +955,7 @@
           <!-- Ornamental Aya End Mark -->
           <div class="mt-4 flex items-center justify-center gap-3">
             <span class="h-px w-12 bg-border-strong/30"></span>
-            <span class="font-arabic-sacred text-primary text-sm font-bold"> ٢٥٥</span>
+            <span class="font-arabic-sacred text-primary text-sm"> ٢٥٥</span>
             <span class="h-px w-12 bg-border-strong/30"></span>
           </div>
         </div>
@@ -1020,76 +1020,6 @@
             </svg>
           </a>
         </div>
-      </div>
-    </section>
-
-    <!-- 4. TAWAKKUL MOTION STORY (DEDICATED CINEMATIC SECTION) -->
-    <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 md:px-8 py-8 md:py-12 scroll-mt-20" id="tawakkul-motion-story"
-      aria-labelledby="tawakkul-section-title">
-      <div class="rounded-2xl border border-border-strong/30 bg-surface shadow-xs p-6 sm:p-8 relative overflow-hidden">
-
-        <!-- Section Header Bar -->
-        <div
-          class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6 border-b border-border-subtle">
-          <div>
-            <div class="flex items-center gap-2 mb-2">
-              <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-              <span class="font-code-mono text-xs font-bold uppercase tracking-wider text-primary">FEATURED MOTION STORY
-                • 9 SCENES</span>
-            </div>
-            <h2 id="tawakkul-section-title"
-              class="font-heading-section text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
-              Tawakkul (توکل) — Reliance Upon the Source
-            </h2>
-            <p class="font-body-article text-xs sm:text-sm text-on-surface-variant leading-relaxed mt-1 max-w-2xl">
-              An interactive 3D kinetic video essay exploring material means versus divine sovereignty, synchronized to
-              Urdu voiceover and English reflection.
-            </p>
-          </div>
-
-          <!-- Quick Action Buttons -->
-          <div class="flex items-center gap-2 shrink-0">
-            <span
-              class="font-code-mono text-[10px] text-on-surface-variant bg-surface-container-low px-2.5 py-1 rounded border border-border-subtle uppercase">
-              50s · AUDIO SYNCED
-            </span>
-            <a href="Tawakkul.html" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface hover:bg-surface-container border border-border-subtle text-on-surface font-code-mono text-xs font-medium transition-colors"
-              title="Open Standalone Video in New Tab">
-              <span>Fullscreen</span>
-              <svg class="w-3.5 h-3.5 stroke-current text-on-surface-variant" fill="none" stroke-width="2"
-                viewBox="0 0 24 24">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Video Player Frame -->
-        <div
-          class="w-full rounded-xl overflow-hidden border border-border-strong/40 bg-black shadow-xl relative aspect-video"
-          style="max-height: 720px;">
-          <iframe data-lazy-src="Tawakkul.html" class="block w-full h-full bg-black border-0"
-            title="Tawakkul: Ultra-Textured 3D Kinetic Video" loading="lazy" allow="autoplay; fullscreen"></iframe>
-        </div>
-
-        <!-- Section Footer Info -->
-        <div
-          class="pt-4 mt-4 border-t border-border-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs font-code-mono text-on-surface-variant gap-2">
-          <div class="flex items-center gap-2">
-            <span class="text-primary font-bold">⌨ SHORTCUTS:</span>
-            <span>Space (Play/Pause) • ← / → (Seek 2s) • H (Hide Controls)</span>
-          </div>
-          <div class="flex items-center gap-3">
-            <a href="Tawakkul.html" class="text-primary hover:underline font-semibold inline-flex items-center gap-1">
-              <span>View Standalone Page</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-
       </div>
     </section>
 
@@ -1189,117 +1119,28 @@
       </div>
     </section>
 
-    <!-- 6. VIDEO LIBRARY -->
-    <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 md:px-8 py-10 scroll-mt-20" id="video-library"
-      aria-labelledby="video-library-title">
-      <div class="flex items-end justify-between mb-8 pb-3 border-b border-border-subtle">
-        <div>
-          <span
-            class="font-code-mono text-[11px] uppercase tracking-wider text-primary font-semibold block mb-1">Media</span>
-          <h2 class="font-heading-section text-2xl sm:text-3xl font-bold text-on-surface tracking-tight"
-            id="video-library-title">Video Library</h2>
-          <p class="font-body-article text-sm text-on-surface-variant mt-2">Play or download any video directly from
-            this page.</p>
+    <!-- Media is kept on its dedicated page to keep the homepage light. -->
+    <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 md:px-8 py-6 scroll-mt-20" id="media-archive-promo"
+      aria-labelledby="media-archive-title">
+      <div
+        class="rounded-xl border border-border-strong/30 bg-surface p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="max-w-2xl">
+          <span class="font-code-mono text-[11px] uppercase tracking-wider text-primary font-semibold block mb-1">Videos &amp; Media</span>
+          <h2 id="media-archive-title" class="font-heading-section text-2xl font-bold text-on-surface tracking-tight">
+            Explore the media archive
+          </h2>
+          <p class="font-body-article text-sm text-on-surface-variant mt-2">
+            Interactive stories and all seven recitation videos live on the dedicated archive page.
+          </p>
         </div>
-        <span class="font-code-mono text-xs text-on-surface-variant shrink-0">5 videos</span>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <article class="rounded-xl border border-border-strong/30 bg-surface shadow-xs overflow-hidden">
-          <div class="aspect-video bg-black">
-            <video class="w-full h-full" controls playsinline preload="none" width="1280" height="720"
-              poster="assets/posters/reflection-01.jpg.svg" aria-labelledby="video-one-title">
-              <source data-media-src="assets/videos/video-1.mp4" type="video/mp4">
-              Your browser does not support in-page video playback. <a href="assets/videos/video-1.mp4" data-media-href="assets/videos/video-1.mp4">Download the
-                MP4</a> instead.
-            </video>
-          </div>
-          <div class="p-4 sm:p-5 flex items-center justify-between gap-4">
-            <div>
-              <h3 class="font-subheading-card text-base font-bold text-on-surface" id="video-one-title">Video 1</h3>
-              <p class="font-code-mono text-[11px] text-on-surface-variant mt-1">MP4 video</p>
-            </div>
-            <a class="inline-flex items-center justify-center min-h-10 px-3 rounded border border-border-subtle text-primary text-sm font-semibold hover:bg-surface-container-low transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              href="assets/videos/video-1.mp4" data-media-href="assets/videos/video-1.mp4" download>Download</a>
-          </div>
-        </article>
-
-        <article class="rounded-xl border border-border-strong/30 bg-surface shadow-xs overflow-hidden">
-          <div class="aspect-video bg-black">
-            <video class="w-full h-full" controls playsinline preload="none" width="1280" height="720"
-              poster="assets/posters/reflection-02.jpg.svg" aria-labelledby="video-two-title">
-              <source data-media-src="assets/videos/video-2.mp4?v=2026-11-15-video2" type="video/mp4">
-              Your browser does not support in-page video playback. <a href="assets/videos/video-2.mp4?v=2026-11-15-video2" data-media-href="assets/videos/video-2.mp4?v=2026-11-15-video2">Download the
-                MP4</a> instead.
-            </video>
-          </div>
-          <div class="p-4 sm:p-5 flex items-center justify-between gap-4">
-            <div>
-              <h3 class="font-subheading-card text-base font-bold text-on-surface" id="video-two-title">Video 2</h3>
-              <p class="font-code-mono text-[11px] text-on-surface-variant mt-1">MP4 video</p>
-            </div>
-            <a class="inline-flex items-center justify-center min-h-10 px-3 rounded border border-border-subtle text-primary text-sm font-semibold hover:bg-surface-container-low transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              href="assets/videos/video-2.mp4?v=2026-11-15-video2" data-media-href="assets/videos/video-2.mp4?v=2026-11-15-video2" download>Download</a>
-          </div>
-        </article>
-
-        <article class="rounded-xl border border-border-strong/30 bg-surface shadow-xs overflow-hidden">
-          <div class="aspect-video bg-black">
-            <video class="w-full h-full" controls playsinline preload="none" width="1280" height="720"
-              poster="assets/posters/reflection-03.jpg.svg" aria-labelledby="video-three-title">
-              <source data-media-src="assets/videos/video-3.mp4?v=2026-11-14-video3" type="video/mp4">
-              Your browser does not support in-page video playback. <a href="assets/videos/video-3.mp4?v=2026-11-14-video3"
-                data-media-href="assets/videos/video-3.mp4?v=2026-11-14-video3">Download the MP4</a> instead.
-            </video>
-          </div>
-          <div class="p-4 sm:p-5 flex items-center justify-between gap-4">
-            <div>
-              <h3 class="font-subheading-card text-base font-bold text-on-surface" id="video-three-title">Video 3</h3>
-              <p class="font-code-mono text-[11px] text-on-surface-variant mt-1">MP4 video</p>
-            </div>
-            <a class="inline-flex items-center justify-center min-h-10 px-3 rounded border border-border-subtle text-primary text-sm font-semibold hover:bg-surface-container-low transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              href="assets/videos/video-3.mp4?v=2026-11-14-video3" data-media-href="assets/videos/video-3.mp4?v=2026-11-14-video3" download>Download</a>
-          </div>
-        </article>
-
-        <article class="rounded-xl border border-border-strong/30 bg-surface shadow-xs overflow-hidden">
-          <div class="aspect-video bg-black">
-            <video class="w-full h-full" controls playsinline preload="none" width="1280" height="720"
-              poster="assets/posters/reflection-04.jpg.svg" aria-labelledby="video-four-title">
-              <source data-media-src="assets/videos/video-4.mp4?v=2026-11-04-video4" type="video/mp4">
-              Your browser does not support in-page video playback. <a href="assets/videos/video-4.mp4?v=2026-11-04-video4"
-                data-media-href="assets/videos/video-4.mp4?v=2026-11-04-video4">Download the MP4</a> instead.
-            </video>
-          </div>
-          <div class="p-4 sm:p-5 flex items-center justify-between gap-4">
-            <div>
-              <h3 class="font-subheading-card text-base font-bold text-on-surface" id="video-four-title">Video 4</h3>
-              <p class="font-code-mono text-[11px] text-on-surface-variant mt-1">MP4 video</p>
-            </div>
-            <a class="inline-flex items-center justify-center min-h-10 px-3 rounded border border-border-subtle text-primary text-sm font-semibold hover:bg-surface-container-low transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              href="assets/videos/video-4.mp4?v=2026-11-04-video4" data-media-href="assets/videos/video-4.mp4?v=2026-11-04-video4" download>Download</a>
-          </div>
-        </article>
-
-        <article
-          class="rounded-xl border border-border-strong/30 bg-surface shadow-xs overflow-hidden lg:col-span-2 lg:w-1/2 lg:justify-self-center">
-          <div class="aspect-video bg-black">
-            <video class="w-full h-full" controls playsinline preload="none" width="1280" height="720"
-              poster="assets/posters/reflection-05.jpg.svg" aria-labelledby="video-five-title">
-              <source data-media-src="assets/videos/video-5-final.mp4" type="video/mp4">
-              Your browser does not support in-page video playback. <a href="assets/videos/video-5-final.mp4" data-media-href="assets/videos/video-5-final.mp4">Download
-                the MP4</a> instead.
-            </video>
-          </div>
-          <div class="p-4 sm:p-5 flex items-center justify-between gap-4">
-            <div>
-              <h3 class="font-subheading-card text-base font-bold text-on-surface" id="video-five-title">Video 5</h3>
-              <p class="font-code-mono text-[11px] text-on-surface-variant mt-1">MP4 video</p>
-            </div>
-            <a class="inline-flex items-center justify-center min-h-10 px-3 rounded border border-border-subtle text-primary text-sm font-semibold hover:bg-surface-container-low transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              href="assets/videos/video-5-final.mp4" data-media-href="assets/videos/video-5-final.mp4" download>Download</a>
-          </div>
-        </article>
+        <nav aria-label="Featured media" class="flex flex-wrap gap-2">
+          <a class="inline-flex items-center justify-center min-h-10 px-3 rounded border border-border-subtle text-primary text-sm font-semibold hover:bg-surface-container-low transition-colors"
+            href="videos.html#tawakkul-motion-story">Tawakkul story</a>
+          <a class="inline-flex items-center justify-center min-h-10 px-3 rounded border border-border-subtle text-primary text-sm font-semibold hover:bg-surface-container-low transition-colors"
+            href="videos.html#allah-tribute">Allah tribute</a>
+          <a class="inline-flex items-center justify-center min-h-10 px-3 rounded bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container transition-colors"
+            href="videos.html#media-library">Browse all media <span aria-hidden="true" class="ml-1">&rarr;</span></a>
+        </nav>
       </div>
     </section>
 
@@ -1666,23 +1507,6 @@
       </div>
     </section>
 
-    <section id="allah-tribute-section" class="w-full border-t border-border-subtle bg-[#020609] px-4 py-12 sm:px-6 md:px-8"
-      aria-labelledby="allah-tribute-heading">
-      <div class="max-w-7xl mx-auto w-full">
-        <header class="mb-6">
-          <p class="mb-2 text-xs font-semibold uppercase tracking-[0.28em] text-amber-300/80">Devotional experience</p>
-          <h2 id="allah-tribute-heading" class="allah-tribute-heading text-3xl font-semibold sm:text-4xl">Allah — A Tribute</h2>
-          <p class="mt-2 max-w-2xl text-sm leading-6 text-on-surface-variant">
-            Start the music to play the accompanying background videos.
-          </p>
-        </header>
-        <div class="overflow-hidden rounded-2xl border border-border-subtle bg-black shadow-xl">
-          <iframe data-lazy-src="Allah.html" title="Allah tribute music and background video experience"
-            class="block w-full border-0 bg-black" style="height:min(92vh, 900px); min-height:min(560px, 92vh);"
-            loading="lazy" allow="autoplay; fullscreen"></iframe>
-        </div>
-      </div>
-    </section>
     <section id="gratitude-sanctuary-section" class="w-full border-t border-border-subtle scroll-mt-20"
       aria-label="A moment of gratitude: Thank You, Allah">
       <div class="w-full">
@@ -1919,7 +1743,7 @@
           class="search-result-item flex items-center justify-between p-2 rounded hover:bg-surface-container transition-colors">
           <div class="flex items-center gap-2.5">
             <span
-              class="w-6 h-6 rounded bg-surface-container flex items-center justify-center text-primary text-xs font-code-mono">03</span>
+              class="w-6 h-6 rounded bg-surface-container flex items-center justify-center text-primary text-xs font-code-mono">02</span>
             <span class="text-xs font-medium text-on-surface">Qur’an Recitation Engine (114 Surahs)</span>
           </div>
           <span class="text-[10px] font-code-mono text-on-surface-variant">Audio Engine</span>
@@ -2022,12 +1846,10 @@
     </div>
   </div>
 
-  <script src="js/allah-tribute.js" defer></script>
   <script src="buttons.min.js" defer></script>
   <script src="js/script.min.js" defer></script>
   <script src="js/home-page.min.js" defer></script>
-  <!-- Shared Layout: Header, Footer, Theme Switcher -->
-  <script src="js/shared-layout.js?v=2026-12-03-perf-2"></script>
+
 </body>
 
 </html>

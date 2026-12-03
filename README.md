@@ -112,8 +112,9 @@ npm run build:assets
 ```
 
 `npm run build:assets` regenerates the minified runtime files (`*.min.js` and
-`css/shared-layout.min.css`) from their readable source files. Edit the source
-file, then rerun the script; do not edit the generated `.min.*` copies by hand.
+`css/shared-layout.min.css`) from their readable source files. `npm run build:css`
+builds the full-site Tailwind bundle and a smaller homepage-only bundle. Edit
+source files, then rerun the relevant build; do not edit generated copies by hand.
 
 ### 2. Start a Local Server
 Run with PowerShell:

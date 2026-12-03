@@ -4,7 +4,7 @@ Ruqyah – Global Scripts (Production Final v3)
 
 // Build stamp injected by tools/stamp-build.ps1 before each release. Declared
 // here so the service-worker registration can reference it without a guard.
-var __HEYNUO_BUILD__ = '2026-12-03-perf-2';
+var __HEYNUO_BUILD__ = '2026-12-03-perf-3';
 
 const CONFIG = Object.freeze({
   siteUrl: 'https://heynuo.github.io/Ruqyah.io',
@@ -2255,17 +2255,6 @@ const CommandPalette = {
         tag: 'Reflection',
         tags: ['end', 'the end', 'akhirah', 'al-akhirah', 'death', 'return', 'fajr', 'khatimah', 'video'],
         link: 'end.html'
-      },
-      {
-        id: 'pg-heart-motion',
-        section: 'Pages & Media',
-        type: 'page',
-        title: 'A Heart in Motion',
-        subtitle: 'Standalone animated movie heart reflection',
-        icon: '🎬',
-        tag: 'Animation',
-        tags: ['heart', 'movie heart', 'love', 'animation', 'emoji', 'sparkle'],
-        link: 'animated-heart-emoji.html'
       },
       {
         id: 'pg-privacy',

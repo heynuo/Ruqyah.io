@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="heynuo-build" content="2026-12-03-perf-2">
+  <meta name="heynuo-build" content="2026-12-03-perf-3">
   <meta name="theme-color" content="#005c55">
   <meta name="color-scheme" content="light">
   <title>Videos &amp; Media Archive | Ruqyah</title>
@@ -35,7 +35,7 @@
   <link rel="preload" href="assets/fonts/inter-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev" crossorigin>
   <link rel="dns-prefetch" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev">
-  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-03-perf-2">
+  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-03-perf-3">
   <style>
     #shortcutsModal[aria-hidden="true"] {
       display: none;
@@ -54,9 +54,10 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-03-perf-2">
+  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-03-perf-3">
+  <script defer src="js/shared-layout.min.js?v=2026-12-03-perf-3"></script>
   <script defer src="js/r2-config.js"></script>
-  <script defer src="js/r2-media.js?v=2026-12-03-perf-2"></script>
+  <script defer src="js/r2-media.js?v=2026-12-03-perf-3"></script>
   <link rel="stylesheet" href="css/rgb-header-strip.css">
 </head>
 
@@ -95,7 +96,7 @@
           <button
             class="media-filter-btn px-4 py-2 rounded-full text-xs font-semibold font-code-mono transition-colors bg-primary text-on-primary shadow-xs cursor-pointer"
             data-filter="all" role="tab" aria-selected="true" type="button">
-            All Media (9)
+            All Media (10)
           </button>
           <button
             class="media-filter-btn px-4 py-2 rounded-full text-xs font-semibold font-code-mono transition-colors bg-surface-container-low text-on-surface hover:bg-surface-container cursor-pointer"
@@ -105,16 +106,16 @@
           <button
             class="media-filter-btn px-4 py-2 rounded-full text-xs font-semibold font-code-mono transition-colors bg-surface-container-low text-on-surface hover:bg-surface-container cursor-pointer"
             data-filter="video" role="tab" aria-selected="false" type="button">
-            Recitation Videos (6)
+            Recitation Videos (7)
           </button>
         </div>
       </header>
 
       <!-- Media Grid -->
-      <section aria-label="Media collection grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <section id="media-library" aria-label="Media collection grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
 
         <!-- 1. Tawakkul Motion Story -->
-        <article
+        <article id="tawakkul-motion-story"
           class="flex flex-col rounded-2xl border border-border-subtle bg-surface shadow-xs overflow-hidden transition-all hover:border-primary/40 hover:shadow-md"
           data-media-card data-category="interactive">
           <div class="relative w-full aspect-video bg-black overflow-hidden group">
@@ -206,7 +207,7 @@
         </article>
 
         <!-- 3. Allāh (Jalla Jalāluh) Tribute -->
-        <article
+        <article id="allah-tribute"
           class="flex flex-col rounded-2xl border border-border-subtle bg-surface shadow-xs overflow-hidden transition-all hover:border-primary/40 hover:shadow-md"
           data-media-card data-category="interactive">
           <div class="relative w-full aspect-video bg-black overflow-hidden group">
@@ -383,7 +384,39 @@
           </div>
         </article>
 
-        <!-- 8. Video 4 - Tafsir & Scholastic Context -->
+        <!-- 8. Video 3 - Reflection & Contemplation -->
+        <article
+          class="flex flex-col rounded-2xl border border-border-subtle bg-surface shadow-xs overflow-hidden transition-all hover:border-primary/40 hover:shadow-md"
+          data-media-card data-category="video">
+          <div class="relative w-full aspect-video bg-black overflow-hidden">
+            <video class="w-full h-full bg-black object-cover" controls playsinline preload="none" width="1280" height="720"
+              poster="assets/posters/reflection-03.jpg.svg" aria-label="Reflection and Contemplation Part 3">
+              <source data-media-src="assets/videos/video-3.mp4?v=2026-11-14-video3" type="video/mp4">
+              Your browser does not support HTML5 video playback.
+            </video>
+          </div>
+          <div class="flex flex-col flex-1 p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 text-xs font-code-mono text-on-surface-variant mb-2">
+              <span class="text-primary font-semibold">Archive Part 3</span>
+              <span>MP4 Video</span>
+            </div>
+            <h2 class="font-heading-section text-lg sm:text-xl font-bold text-on-surface tracking-tight mb-2">
+              Reflection &amp; Contemplation (Part 3)
+            </h2>
+            <p class="font-body-article text-xs sm:text-sm text-on-surface-variant leading-relaxed flex-1 mb-5">
+              A contemplative Qur’anic video study presented for reflection and thoughtful listening.
+            </p>
+            <div class="flex items-center gap-2 pt-4 border-t border-border-subtle">
+              <a class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-border-subtle bg-surface-container-low hover:bg-surface-container text-on-surface font-ui-interactive text-xs font-semibold transition-colors"
+                href="assets/videos/video-3.mp4?v=2026-11-14-video3" data-media-href="assets/videos/video-3.mp4?v=2026-11-14-video3" download>
+                <span class="material-symbols-outlined text-[16px]">download</span>
+                <span>Download MP4</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. Video 4 - Tafsir & Scholastic Context -->
         <article
           class="flex flex-col rounded-2xl border border-border-subtle bg-surface shadow-xs overflow-hidden transition-all hover:border-primary/40 hover:shadow-md"
           data-media-card data-category="video">
@@ -416,7 +449,7 @@
           </div>
         </article>
 
-        <!-- 9. Video 5 Final - Master Compilation -->
+        <!-- 10. Video 5 Final - Master Compilation -->
         <article
           class="flex flex-col rounded-2xl border border-border-subtle bg-surface shadow-xs overflow-hidden transition-all hover:border-primary/40 hover:shadow-md"
           data-media-card data-category="video">
@@ -504,7 +537,7 @@
   </script>
   <script src="buttons.min.js" defer></script>
   <script src="js/script.min.js" defer></script>
-  <script src="js/shared-layout.js?v=2026-12-03-perf-2"></script>
+
 </body>
 
 </html>

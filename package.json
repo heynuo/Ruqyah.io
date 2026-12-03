@@ -2,7 +2,7 @@
   "name": "ruqyah-archive",
   "private": true,
   "scripts": {
-    "build:css": "tailwindcss --config tailwind.config.cjs --input css/tailwind.input.css --output css/tailwind.generated.css --minify",
+    "build:css": "tailwindcss --config tailwind.config.cjs --input css/tailwind.input.css --output css/tailwind.generated.css --minify && tailwindcss --config tailwind.home.config.cjs --input css/tailwind.input.css --output css/tailwind.home.generated.css --minify",
     "r2:upload": "node tools/r2-upload.mjs",
     "r2:upload:2": "node tools/r2-upload.mjs --account=2",
     "r2:untrack": "node tools/r2-untrack.mjs",

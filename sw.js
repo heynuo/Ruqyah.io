@@ -15,10 +15,8 @@ const PRECACHE_URLS = [
   'index.html',
   'thank-you.html',
   'HadithQudsi.html',
-  'Byealtareremix.html',
   'Allah.html',
   'Tawakkul.html',
-  'animated-heart-emoji.html',
   'quran.html',
   'quran-verses.html',
   'videos.html',
@@ -26,17 +24,15 @@ const PRECACHE_URLS = [
   'contact.html',
   'end.html',
   'privacy.html',
-  'rainbow.html',
-  'rgb-strip.html',
-  'disco-lights.html',
   '404.html',
   'manifest.json',
   'rss.xml',
   /* Canonical design tokens + chrome isolation. Every page links this file,
-     and the header/footer are injected by js/shared-layout.js - both must be
+     and the header/footer are injected by js/shared-layout.min.js - both must be
      available offline or the whole shell disappears. */
   `css/shared-layout.min.css?v=${BUILD_STAMP}`,
   `css/tailwind.generated.css?v=${BUILD_STAMP}`,
+  `css/tailwind.home.generated.css?v=${BUILD_STAMP}`,
   'assets/fonts/material-symbols-outlined-subset.woff2',
   /* The body face is worth pinning for the offline shell. Other weights and
      Arabic subsets stay out of the install payload and load on demand, so a
@@ -56,7 +52,7 @@ const PRECACHE_URLS = [
   'css/allah-tribute.css',
   'css/rgb-header-strip.css',
   'buttons.min.js',
-  'js/shared-layout.js',
+  'js/shared-layout.min.js',
   'js/r2-config.js',
   'js/r2-media.js',
   'js/audio-reciter-data.js',

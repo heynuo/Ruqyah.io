@@ -115,7 +115,7 @@ tailwind.config = {
         "title-page-mobile": ["Inter", "sans-serif"],
         "display-hero": ["Inter", "sans-serif"],
         "display-hero-mobile": ["Inter", "sans-serif"],
-        "code-mono": ["'JetBrains Mono'", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        "code-mono": ["ui-monospace", "'JetBrains Mono'", "SFMono-Regular", "Menlo", "monospace"],
         "heading-section": ["Inter", "sans-serif"],
         "heading-section-mobile": ["Inter", "sans-serif"],
         "body-article": ["Inter", "sans-serif"],

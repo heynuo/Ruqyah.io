@@ -398,9 +398,16 @@ test('heavy media elements do not request a missing local file before the R2 hel
 test('the service worker precaches every production HTML page', () => {
   const root = path.join(__dirname, '..');
   const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  const nonProductionPages = new Set([
+    'animated-heart-emoji.html',
+    'Byealtareremix.html',
+    'rainbow.html',
+    'rgb-strip.html',
+    'disco-lights.html'
+  ]);
 
   for (const page of fs.readdirSync(root).filter((name) =>
-    name.endsWith('.html') && !name.startsWith('_')
+    name.endsWith('.html') && !name.startsWith('_') && !nonProductionPages.has(name)
   )) {
     assert.match(serviceWorker, new RegExp(`'${page.replace('.', '\\.')}'`), `${page} should be available offline`);
   }
