@@ -338,8 +338,33 @@ test('Tawakkul exposes stable playback, replay, and audio-failure states', () =>
   assert.match(tawakkulHtml, /'↻ Replay'/);
   assert.match(tawakkulHtml, /'▶ Play'/);
   assert.match(tawakkulHtml, /playBtn\.setAttribute\('aria-label', active \? 'Pause reflection' : 'Play reflection'\)/);
-  assert.match(tawakkulHtml, /Narration unavailable\. Use Add audio\.?'/);
-  assert.match(tawakkulHtml, /Tap Play to start narration/);
+  assert.match(tawakkulHtml, /Narration unavailable\. Check your connection and reload\./);
+  assert.match(tawakkulHtml, /Playing visuals without narration\. Reload to retry the audio\./);
+});
+
+test('Tawakkul keeps one fixed 16:9 stage and one permanent narration track', () => {
+  const root = path.join(__dirname, '..');
+  const tawakkulHtml = fs.readFileSync(path.join(root, 'Tawakkul.html'), 'utf8');
+  const privacyHtml = fs.readFileSync(path.join(root, 'privacy.html'), 'utf8');
+
+  assert.match(tawakkulHtml, /<main id="stage-wrapper" class="ratio-16-9"/);
+  assert.match(tawakkulHtml, /<audio[^>]*\bdata-media-src="assets\/audio\/Tawakkul\.mp3"/);
+  assert.doesNotMatch(tawakkulHtml, /id="(?:upload-label|audio-upload|drop-banner|ratio-btn)"/);
+  assert.doesNotMatch(tawakkulHtml, /1:1 Square|9:16 Vertical|16:9 Wide|ratio-9-16/);
+  assert.doesNotMatch(tawakkulHtml, /indexedDB|createObjectURL|dragover|dragleave/);
+  assert.doesNotMatch(privacyHtml, /TawakkulVideoAudioDB/);
+});
+
+test('Tawakkul never routes cross-origin R2 narration through Web Audio', () => {
+  const root = path.join(__dirname, '..');
+  const tawakkulHtml = fs.readFileSync(path.join(root, 'Tawakkul.html'), 'utf8');
+
+  // A MediaElementAudioSourceNode silences cross-origin media that lacks CORS
+  // headers. The R2 bucket sends no Access-Control-Allow-Origin, so playback
+  // must stay on the element itself unless the file is same-origin.
+  assert.match(tawakkulHtml, /new URL\(audio\.currentSrc \|\| audio\.src, window\.location\.href\)/);
+  assert.match(tawakkulHtml, /mediaUrl\.origin === window\.location\.origin/);
+  assert.match(tawakkulHtml, /mediaUrl\.protocol/);
 });
 
 test('Tawakkul includes visible keyboard focus and compact mobile stage sizing', () => {

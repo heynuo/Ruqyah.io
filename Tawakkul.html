@@ -114,7 +114,7 @@
     }
 
     /* ==========================================
-       TOP CONTROL BAR & DRAG-AND-DROP OVERLAY
+       TOP CONTROL BAR
        ========================================== */
     #controls {
       position: fixed;
@@ -173,11 +173,6 @@
       background: #3b66f5;
       border-color: #6989f5;
       color: #fff;
-    }
-
-    .btn.success {
-      background: #0f766e;
-      border-color: #2dd4bf;
     }
 
     /* Animated equalizer visualizer in controls */
@@ -346,11 +341,6 @@
         height: calc(min(calc(100vw - 16px), calc((var(--app-viewport-height) - 180px) * 16 / 9)) * 9 / 16);
       }
 
-      #stage-wrapper.ratio-9-16 {
-        height: min(calc(var(--app-viewport-height) - 180px), calc((100vw - 16px) * 16 / 9));
-        width: calc(min(calc(var(--app-viewport-height) - 180px), calc((100vw - 16px) * 16 / 9)) * 9 / 16);
-      }
-
       .gcal-modal {
         width: min(420px, 92%) !important;
         right: 4% !important;
@@ -395,24 +385,6 @@
       }
     }
 
-    #drop-banner {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      background: rgba(15, 23, 42, 0.9);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 14px;
-      border: 4px dashed #60a5fa;
-      color: #fff;
-      font-size: 24px;
-      font-weight: 800;
-    }
-
     /* ==========================================
        MAIN STAGE & GLOBAL TEXTURE OVERLAYS
        ========================================== */
@@ -427,11 +399,6 @@
       perspective: 1150px;
       transition: width 0.35s ease, height 0.35s ease;
       z-index: 2;
-    }
-
-    #stage-wrapper.ratio-9-16 {
-      width: calc(88vh * 9 / 16);
-      height: 88vh;
     }
 
     #stage-wrapper.ratio-16-9 {
@@ -2351,16 +2318,11 @@
       }
     }
 
-    /* Reassert mobile stage sizing after the desktop ratio rules above. */
+    /* Reassert mobile 16:9 stage sizing after the desktop rules above. */
     @media (max-width: 768px) {
       #stage-wrapper {
         width: min(calc(100vw - 16px), calc(var(--app-viewport-height) - 220px));
         height: min(calc(100vw - 16px), calc(var(--app-viewport-height) - 220px));
-      }
-
-      #stage-wrapper.ratio-9-16 {
-        height: min(calc(var(--app-viewport-height) - 220px), calc((100vw - 16px) * 16 / 9));
-        width: calc(min(calc(var(--app-viewport-height) - 220px), calc((100vw - 16px) * 16 / 9)) * 9 / 16);
       }
 
       #stage-wrapper.ratio-16-9 {
@@ -2387,7 +2349,6 @@
     @media (max-height: 500px) and (max-width: 900px) {
 
       #stage-wrapper,
-      #stage-wrapper.ratio-9-16,
       #stage-wrapper.ratio-16-9 {
         width: min(calc(100vw - 20px), calc((var(--app-viewport-height) - 190px) * 16 / 9));
         height: calc(min(calc(100vw - 20px), calc((var(--app-viewport-height) - 190px) * 16 / 9)) * 9 / 16);
@@ -2418,7 +2379,6 @@
     }
 
     body.is-embedded #stage-wrapper,
-    body.is-embedded #stage-wrapper.ratio-9-16,
     body.is-embedded #stage-wrapper.ratio-16-9 {
       width: 100vw;
       height: 100vh;
@@ -2467,9 +2427,7 @@
       body.is-embedded #controls #seek-back-btn,
       body.is-embedded #controls #seek-fwd-btn,
       body.is-embedded #controls #time-display,
-      body.is-embedded #controls #ratio-btn,
       body.is-embedded #controls #fullscreen-btn,
-      body.is-embedded #controls #upload-label,
       body.is-embedded #controls .control-eq,
       body.is-embedded #controls .hide-hint {
         display: none !important;
@@ -2534,13 +2492,6 @@
     &#8592; Archive
   </a>
 
-  <!-- Drag & Drop Audio Banner -->
-  <div id="drop-banner">
-    <div>📥 Drop <code>Tawakkul.mp3</code> Here</div>
-    <div style="font-size:15px;font-weight:500;color:#93c5fd;">It will be saved inside your browser storage
-      automatically</div>
-  </div>
-
   <!-- Top Control Bar (Press H to hide) -->
   <div id="controls" role="group" aria-label="Reflection playback controls">
     <button type="button" id="play-btn" class="btn primary" aria-label="Play or pause reflection" aria-pressed="false">▶ Play</button>
@@ -2556,16 +2507,13 @@
     </div>
     <input id="scrubber" type="range" min="0" max="50.4533" step="0.02" value="0" aria-label="Timeline position">
     <span id="time-display">00:00 / 00:50</span>
-    <button type="button" id="ratio-btn" class="btn" title="Switch aspect ratio">16:9 Wide</button>
     <button type="button" id="fullscreen-btn" class="btn" title="Toggle fullscreen" aria-label="Toggle fullscreen"><span aria-hidden="true">⛶</span>
       Fullscreen</button>
-    <button type="button" class="btn" id="upload-label" aria-label="Add audio narration" aria-controls="audio-upload" title="Add or replace the narration track">🎵 Add audio</button>
-    <input id="audio-upload" type="file" accept="audio/*" style="display:none">
     <span id="audio-status" role="status" aria-live="polite" aria-atomic="true">Loading narration</span>
     <span class="hide-hint" style="font-size:11px;color:#9ca3af;">Press <b>H</b> to hide</span>
   </div>
 
-  <!-- Load narration from R2, with the bundled file as a fallback. -->
+  <!-- Permanent narration track, streamed from R2 with the bundled file as fallback. -->
   <audio id="audio-player" data-media-src="assets/audio/Tawakkul.mp3" data-media-eager preload="metadata"></audio>
 
   <!-- Main Viewport -->
@@ -3086,15 +3034,11 @@
     const seekFwdBtn = document.getElementById('seek-fwd-btn');
     const muteBtn = document.getElementById('mute-btn');
     const fullscreenBtn = document.getElementById('fullscreen-btn');
-    const audioUpload = document.getElementById('audio-upload');
-    const uploadLabel = document.getElementById('upload-label');
     const audioStatus = document.getElementById('audio-status');
     const scrubber = document.getElementById('scrubber');
     const timeDisplay = document.getElementById('time-display');
-    const ratioBtn = document.getElementById('ratio-btn');
     const controls = document.getElementById('controls');
     const stageWrapper = document.getElementById('stage-wrapper');
-    const dropBanner = document.getElementById('drop-banner');
     const subtitleBar = document.getElementById('subtitle-bar');
     const captionsBtn = document.getElementById('captions-btn');
     const openingTitle = document.getElementById('opening-title');
@@ -3116,95 +3060,18 @@
     let completionEventFired = false;
 
     /* ==========================================================
-       1. INDEXED-DB PERSISTENT AUDIO STORAGE
+       1. PERMANENT NARRATION SOURCE
        ========================================================== */
-    const DB_NAME = 'TawakkulVideoAudioDB';
-    const STORE_NAME = 'audioFiles';
-    let audioSourceName = 'Tawakkul.mp3';
     let localAudioFallbackAttempted = false;
-
-    function setAudioActionState(hasAudio) {
-      uploadLabel.classList.toggle('success', hasAudio);
-      uploadLabel.textContent = hasAudio ? '✓ Replace audio' : '🎵 Add audio';
-      uploadLabel.setAttribute('aria-label', hasAudio ? 'Replace audio narration' : 'Add audio narration');
-      uploadLabel.title = hasAudio ? 'Replace the narration track' : 'Add a narration track';
-    }
-
-    function openAudioDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            db.createObjectStore(STORE_NAME);
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function saveAudioToDB(blob) {
-      try {
-        const db = await openAudioDB();
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).put(blob, 'main_mp3');
-      } catch (e) { }
-    }
-
-    async function loadAudioFromDB() {
-      try {
-        const db = await openAudioDB();
-        return new Promise((resolve) => {
-          const tx = db.transaction(STORE_NAME, 'readonly');
-          const req = tx.objectStore(STORE_NAME).get('main_mp3');
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => resolve(null);
-        });
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function attachAudioFile(file) {
-      if (!file) return;
-      if (!file.type.startsWith('audio/') && !/\.(?:mp3|wav|ogg|m4a|aac|flac|webm)$/i.test(file.name)) {
-        audioStatus.textContent = 'Choose an audio file to replace this track';
-        return;
-      }
-      audioSourceName = file.name;
-      saveAudioToDB(file);
-      const url = URL.createObjectURL(file);
-      audio.src = url;
-      setAudioActionState(true);
-      audioStatus.textContent = `Loading ${file.name.slice(0, 18)}`;
-      currentTime = 0;
-      audio.currentTime = 0;
-      initWebAudio();
-      audio.play().then(() => {
-        useSynthClock = false;
-        setPlaybackState(true);
-        controls.classList.add('playing');
-        startAnimationLoop();
-      }).catch(() => {
-        useSynthClock = true;
-        synthStart = performance.now();
-        setPlaybackState(true);
-        audioStatus.textContent = 'Tap Play to start narration';
-        controls.classList.add('playing');
-        startAnimationLoop();
-      });
-    }
 
     audio.addEventListener('loadedmetadata', () => {
       if (isFinite(audio.duration) && audio.duration > 5) {
-        setAudioActionState(true);
         TOTAL_DURATION = audio.duration;
         scrubber.max = TOTAL_DURATION;
         currentTime = Math.min(currentTime, Math.max(0, TOTAL_DURATION - 0.05));
         scrubber.value = currentTime;
         renderFrame(currentTime);
-        if (!isPlaying) audioStatus.textContent = `${audioSourceName} ready`;
+        if (!isPlaying) audioStatus.textContent = 'Narration ready';
       }
     });
     audio.addEventListener('error', () => {
@@ -3221,27 +3088,8 @@
           audioStatus.textContent = 'Loading local Tawakkul.mp3';
           return;
         }
-        setAudioActionState(false);
-        audioStatus.textContent = 'Narration unavailable. Use Add audio.';
+        audioStatus.textContent = 'Narration unavailable. Check your connection and reload.';
       }, 0);
-    });
-
-    audioUpload.addEventListener('change', (e) => attachAudioFile(e.target.files[0]));
-    uploadLabel?.addEventListener('click', () => audioUpload.click());
-
-    window.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      dropBanner.style.display = 'flex';
-    });
-    window.addEventListener('dragleave', (e) => {
-      if (e.target === dropBanner) dropBanner.style.display = 'none';
-    });
-    window.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dropBanner.style.display = 'none';
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-        attachAudioFile(e.dataTransfer.files[0]);
-      }
     });
 
     /* ==========================================================
@@ -3265,10 +3113,17 @@
       }
       if (!mediaSourceConnected && audio.src && !useSynthClock) {
         try {
-          const src = audioCtx.createMediaElementSource(audio);
-          src.connect(analyser);
-          analyser.connect(audioCtx.destination);
-          mediaSourceConnected = true;
+          // A MediaElementAudioSourceNode silences cross-origin media that has
+          // no CORS headers, and the public R2 bucket sends none. Keep R2 audio
+          // on the element's native output; only the same-origin bundled file
+          // can safely feed the analyser.
+          const mediaUrl = new URL(audio.currentSrc || audio.src, window.location.href);
+          if (mediaUrl.origin === window.location.origin && /^https?:$/.test(mediaUrl.protocol)) {
+            const src = audioCtx.createMediaElementSource(audio);
+            src.connect(analyser);
+            analyser.connect(audioCtx.destination);
+            mediaSourceConnected = true;
+          }
         } catch (e) { }
       }
     }
@@ -3847,7 +3702,7 @@
         audio.play().then(() => {
           useSynthClock = false;
           setPlaybackState(true);
-          audioStatus.textContent = `Playing ${audioSourceName.slice(0, 18)}`;
+          audioStatus.textContent = 'Playing narration';
           controls.classList.add('playing');
           startAnimationLoop();
         }).catch(() => {
@@ -3856,7 +3711,7 @@
           setPlaybackState(true);
           audioStatus.textContent = audio.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && !audio.error
             ? 'Narration could not start; visuals are playing.'
-            : 'Playing visuals without narration. Use Add audio to hear a track.';
+            : 'Playing visuals without narration. Reload to retry the audio.';
           controls.classList.add('playing');
           startAnimationLoop();
         });
@@ -3900,20 +3755,6 @@
         synthStart = performance.now() - currentTime * 1000;
       }
       renderFrame(currentTime);
-    });
-
-    const ratios = [
-      { cls: '', label: '1:1 Square' },
-      { cls: 'ratio-9-16', label: '9:16 Vertical' },
-      { cls: 'ratio-16-9', label: '16:9 Wide' }
-    ];
-    let rIdx = window.matchMedia('(max-width: 768px) and (orientation: portrait)').matches ? 1 : 2;
-    stageWrapper.className = ratios[rIdx].cls;
-    ratioBtn.textContent = ratios[rIdx].label;
-    ratioBtn.addEventListener('click', () => {
-      rIdx = (rIdx + 1) % ratios.length;
-      stageWrapper.className = ratios[rIdx].cls;
-      ratioBtn.textContent = ratios[rIdx].label;
     });
 
     function seekBy(d) {

@@ -532,7 +532,7 @@
 
                 <div class="font-body-article text-on-surface-variant mt-4 space-y-4 leading-relaxed text-sm sm:text-base">
                   <p>
-                    To deliver a responsive, personalized experience—such as remembering your night reading theme, resuming a paused Surah recitation, or saving verse bookmarks—Ruqyah uses standard client-side web technologies: <code>localStorage</code>, <code>sessionStorage</code>, <code>IndexedDB</code>, and <code>CacheStorage</code>.
+                    To deliver a responsive, personalized experience—such as remembering your night reading theme, resuming a paused Surah recitation, or saving verse bookmarks—Ruqyah uses standard client-side web technologies: <code>localStorage</code>, <code>sessionStorage</code>, and <code>CacheStorage</code>.
                   </p>
                   <p>
                     These values <strong>never leave your computer</strong> and are not transmitted to any application server. You hold 100% sovereignty over your data.
@@ -615,11 +615,11 @@
 
                   <!-- Category Filter Pills -->
                   <div class="flex flex-wrap gap-1.5 mb-3" role="group" aria-label="Storage table categories" id="storageCategoryPills">
-                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-primary text-on-primary cursor-pointer transition-colors" data-category="all">All Entries (10)</button>
-                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors" data-category="aesthetic">Appearance &amp; Reading (4)</button>
+                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-primary text-on-primary cursor-pointer transition-colors" data-category="all">All Entries (8)</button>
+                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors" data-category="aesthetic">Appearance &amp; Reading (2)</button>
                     <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors" data-category="study">Study &amp; Bookmarks (2)</button>
-                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors" data-category="audio">Audio Engine (2)</button>
-                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors" data-category="forms">Drafts &amp; Session (2)</button>
+                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors" data-category="audio">Audio Engine (1)</button>
+                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors" data-category="forms">Drafts &amp; Session (3)</button>
                   </div>
 
                   <div class="verses-table-wrapper" id="privacy-storage-table-wrapper">
@@ -701,15 +701,6 @@
                           <td data-label="Purpose">Stores the email address entered into the local subscription form on this device; it is not sent to an external mailing list</td>
                           <td data-label="Data type">Email address string</td>
                           <td data-label="Duration">Persistent until browser data is cleared</td>
-                        </tr>
-                        <tr data-category="audio">
-                          <td data-label="Key & Engine">
-                            <code>TawakkulVideoAudioDB</code>
-                            <span class="block text-[10px] text-on-surface-variant font-code-mono mt-0.5">IndexedDB</span>
-                          </td>
-                          <td data-label="Purpose">Stores custom audio file chosen in the Tawakkul contemplative suite for offline ambient playback without server upload</td>
-                          <td data-label="Data type">Binary Blob / ArrayBuffer</td>
-                          <td data-label="Duration">Persistent in browser IndexedDB sandbox until cleared</td>
                         </tr>
                         <tr data-category="forms">
                           <td data-label="Key & Engine">
@@ -1313,9 +1304,6 @@
         try {
           localStorage.clear();
           sessionStorage.clear();
-          if (window.indexedDB && window.indexedDB.deleteDatabase) {
-            window.indexedDB.deleteDatabase('TawakkulVideoAudioDB');
-          }
           renderInspector();
           if (typeof window.showToast === 'function') {
             window.showToast('All local Ruqyah storage has been erased.', '🧹');
