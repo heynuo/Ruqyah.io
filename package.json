@@ -2,7 +2,7 @@
   "name": "ruqyah-archive",
   "private": true,
   "scripts": {
-    "build:css": "tailwindcss --config tailwind.config.cjs --input css/tailwind.input.css --output css/tailwind.generated.css --minify && tailwindcss --config tailwind.home.config.cjs --input css/tailwind.input.css --output css/tailwind.home.generated.css --minify",
+    "build:css": "tailwindcss --config tailwind.config.cjs --input css/tailwind.input.css --output css/tailwind.generated.css --minify && tailwindcss --config tailwind.home.config.cjs --input css/tailwind.input.css --output css/tailwind.home.generated.css --minify && tailwindcss --config tailwind.quran.config.cjs --input css/tailwind.input.css --output css/tailwind.quran.generated.css --minify && tailwindcss --config tailwind.verses.config.cjs --input css/tailwind.input.css --output css/tailwind.verses.generated.css --minify",
     "r2:upload": "node tools/r2-upload.mjs",
     "r2:upload:2": "node tools/r2-upload.mjs --account=2",
     "r2:untrack": "node tools/r2-untrack.mjs",
@@ -46,7 +46,7 @@
     "dbbyte:switch:2": "node tools/dbbyte-sync.mjs --account=2 --switch-site",
     "dbbyte:switch:3": "node tools/dbbyte-sync.mjs --account=3 --switch-site",
     "dbbyte:switch:4": "node tools/dbbyte-sync.mjs --account=4 --switch-site",
-    "build:assets": "node tools/build-assets.mjs"
+    "build:assets": "node tools/build-verse-data.mjs && node tools/build-assets.mjs"
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "^3.1170.0",

@@ -33,6 +33,8 @@ const PRECACHE_URLS = [
   `css/shared-layout.min.css?v=${BUILD_STAMP}`,
   `css/tailwind.generated.css?v=${BUILD_STAMP}`,
   `css/tailwind.home.generated.css?v=${BUILD_STAMP}`,
+  `css/tailwind.quran.generated.css?v=${BUILD_STAMP}`,
+  `css/tailwind.verses.generated.css?v=${BUILD_STAMP}`,
   'assets/fonts/material-symbols-outlined-subset.woff2',
   /* The body face is worth pinning for the offline shell. Other weights and
      Arabic subsets stay out of the install payload and load on demand, so a
@@ -58,7 +60,6 @@ const PRECACHE_URLS = [
   'js/audio-reciter-data.js',
   'js/home-page.min.js',
   'js/script.min.js',
-  'js/about-audio-player.js',
   'js/quran-page.min.js',
   'js/quran-verses-page.min.js',
   'js/allah-tribute.js',
@@ -83,13 +84,7 @@ const PRECACHE_URLS = [
   'assets/icons/share.png',
   'assets/icons/bookmark.png',
   'assets/icons/icon-192.png',
-  'assets/icons/icon-512.png',
-  'assets/videos/posters/featured.jpg.svg',
-  'assets/videos/posters/reflection-01.jpg.svg',
-  'assets/videos/posters/reflection-02.jpg.svg',
-  'assets/videos/posters/reflection-03.jpg.svg',
-  'assets/videos/posters/reflection-04.jpg.svg',
-  'assets/videos/posters/reflection-05.jpg.svg'
+  'assets/icons/icon-512.png'
 ];
 
 // Install Event - Pre-cache the app shell before taking control.

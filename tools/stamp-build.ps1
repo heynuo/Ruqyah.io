@@ -103,6 +103,14 @@ $homeTailwindStylesheetMarker = [System.Text.RegularExpressions.Regex]::new(
     '(<link rel="stylesheet" href="css/tailwind\.home\.generated\.css)(?:\?v=[^"]*)?(">)'
 )
 $homeTailwindStylesheetReplacement = '${1}?v=' + $Stamp + '${2}'
+$quranTailwindStylesheetMarker = [System.Text.RegularExpressions.Regex]::new(
+    '(<link rel="stylesheet" href="css/tailwind\.quran\.generated\.css)(?:\?v=[^"]*)?(">)'
+)
+$quranTailwindStylesheetReplacement = '${1}?v=' + $Stamp + '${2}'
+$versesTailwindStylesheetMarker = [System.Text.RegularExpressions.Regex]::new(
+    '(<link rel="stylesheet" href="css/tailwind\.verses\.generated\.css)(?:\?v=[^"]*)?(">)'
+)
+$versesTailwindStylesheetReplacement = '${1}?v=' + $Stamp + '${2}'
 $quranLightStylesheetMarker = [System.Text.RegularExpressions.Regex]::new(
     '(<link rel="stylesheet" href="css/quran-light\.css)(?:\?v=[^"]*)?(">)'
 )
@@ -144,6 +152,14 @@ foreach ($file in (Get-ChildItem -LiteralPath $rootPath -Filter '*.html' -File))
 
     if ($homeTailwindStylesheetMarker.IsMatch($newHtml)) {
         $newHtml = $homeTailwindStylesheetMarker.Replace($newHtml, $homeTailwindStylesheetReplacement, 1)
+    }
+
+    if ($quranTailwindStylesheetMarker.IsMatch($newHtml)) {
+        $newHtml = $quranTailwindStylesheetMarker.Replace($newHtml, $quranTailwindStylesheetReplacement, 1)
+    }
+
+    if ($versesTailwindStylesheetMarker.IsMatch($newHtml)) {
+        $newHtml = $versesTailwindStylesheetMarker.Replace($newHtml, $versesTailwindStylesheetReplacement, 1)
     }
 
     if ($quranLightStylesheetMarker.IsMatch($newHtml)) {
@@ -222,4 +238,6 @@ Write-Host "The service worker will register as sw.js?v=$Stamp and retire the pr
 Write-Host "The shared stylesheet will load as css/shared-layout.css?v=$Stamp to avoid stale CSS on the first load." -ForegroundColor DarkGray
 Write-Host "The compiled Tailwind stylesheet will load as css/tailwind.generated.css?v=$Stamp." -ForegroundColor DarkGray
 Write-Host "The homepage Tailwind stylesheet will load as css/tailwind.home.generated.css?v=$Stamp." -ForegroundColor DarkGray
+Write-Host "The Qur'an Tailwind stylesheet will load as css/tailwind.quran.generated.css?v=$Stamp." -ForegroundColor DarkGray
+Write-Host "The verse archive Tailwind stylesheet will load as css/tailwind.verses.generated.css?v=$Stamp." -ForegroundColor DarkGray
 Write-Host "The Qur'an light stylesheet will load as css/quran-light.css?v=$Stamp." -ForegroundColor DarkGray

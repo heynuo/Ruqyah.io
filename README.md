@@ -74,7 +74,6 @@
 │   ├── script.js                # Search dialog, keyboard shortcuts & site interactions
 │   ├── home-page.js             # Homepage audio player controller
 │   ├── quran-page.js            # Surah reader audio controller & navigation
-│   ├── about-audio-player.js    # About page audio controller
 │   ├── audio-reciter-data.js    # Verified reciters dataset
 │   └── data/
 │       └── master-verses-data.js# 108 Master Verses dataset with tafsir citations

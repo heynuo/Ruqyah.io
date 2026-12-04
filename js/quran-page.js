@@ -508,7 +508,13 @@
     if (!container) return;
     const toast = document.createElement('div');
     toast.className = 'bg-primary text-on-primary px-4 py-2.5 rounded-lg shadow-lg text-xs font-ui-interactive font-medium flex items-center gap-2 animate-toast pointer-events-auto';
-    toast.innerHTML = `<span class="material-symbols-outlined text-[16px]">check_circle</span><span>${msg}</span>`;
+    const icon = document.createElement('span');
+    icon.className = 'material-symbols-outlined text-[16px]';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = 'check_circle';
+    const text = document.createElement('span');
+    text.textContent = msg;
+    toast.append(icon, text);
     container.appendChild(toast);
     setTimeout(() => {
       toast.style.opacity = '0';
@@ -779,7 +785,7 @@
         } else {
           cardPlayBtn.textContent = 'play_arrow';
         }
-          card.querySelector('.surah-card-play')?.setAttribute('aria-pressed', String(active));
+        card.querySelector('.surah-card-play')?.setAttribute('aria-pressed', String(active));
       }
     });
   }
@@ -1681,6 +1687,7 @@
     const closeAllModals = () => {
       ['readerModal', 'tafsirModal', 'mushafModal', 'recitersModal', 'pdfModal']
         .forEach(id => document.getElementById(id)?.classList.add('hidden'));
+      document.body.classList.remove('is-modal-open');
     };
     const setActiveMode = (mode) => {
       modeTabs.forEach(tab => {
@@ -2071,7 +2078,6 @@
     initDirectoryFilters();
     updateBookmarkIcon();
     initErgonomicControls();
-    updateBookmarkIcon();
     updateActiveCard(activeSurahId);
   });
 

@@ -163,17 +163,11 @@
   // ── Theme (light only) ──────────────────────────────────────────────────
   // Sepia and dark themes were retired; the site now always renders in the
   // light palette. setTheme stays as a no-op API so older callers keep working.
-  function getCurrentTheme() {
-    return 'light';
-  }
-
   function setTheme() {
     document.documentElement.classList.remove('dark', 'sepia');
     document.documentElement.setAttribute('data-theme', 'light');
     try { localStorage.removeItem('heynuo-theme'); } catch (e) { /* noop */ }
   }
-
-  function updateThemeButtons() { /* theme switcher removed */ }
 
   // ── Inject Components ───────────────────────────────────────────────────
   function injectLayout() {
@@ -300,10 +294,8 @@
     }
   }
 
-  // Expose setTheme globally
+  // Expose setTheme globally for older callers that still request a theme.
   window.setTheme = setTheme;
-  // Expose updateThemeButtons so script.js can sync button states without re-applying theme
-  window.__heynuoUpdateThemeBtns = updateThemeButtons;
 
   // ── Ambient RGB Backdrop ────────────────────────────────────────────────
   // The blurred strip-light glow behind the page. Pages that include this

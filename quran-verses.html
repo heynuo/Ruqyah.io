@@ -7,7 +7,7 @@
   <meta name="shell-type" content="web_standard">
   <meta name="theme-color" content="#005c55">
   <meta name="color-scheme" content="light">
-  <meta name="heynuo-build" content="2026-12-03-perf-4">
+  <meta name="heynuo-build" content="2026-12-04-perf-7">
 
   <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
   <script>
@@ -63,14 +63,16 @@
   <!-- Typography Preconnect & Font Inclusions -->
   <link rel="preload" href="assets/fonts/material-symbols-outlined-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="js/data/master-verses-data.min.js" as="script">
+  <link rel="preload" href="js/quran-verses-page.min.js" as="script">
   <link rel="preconnect" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev" crossorigin>
   <link rel="dns-prefetch" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev">
   <link rel="preconnect" href="https://everyayah.com" crossorigin>
   <link rel="dns-prefetch" href="https://everyayah.com">
   <!-- Shared Design System Tokens (Light) -->
-  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-03-perf-4">
+  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-04-perf-7">
 
-  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-03-perf-4">
+  <link rel="stylesheet" href="css/tailwind.verses.generated.css?v=2026-12-04-perf-7">
 
   <style>
     .is-playing-card {
@@ -106,9 +108,9 @@
       background: transparent;
     }
   </style>
-  <script defer src="js/shared-layout.min.js?v=2026-12-03-perf-4"></script>
+  <script defer src="js/shared-layout.min.js?v=2026-12-04-perf-7"></script>
 <script defer src="js/r2-config.js"></script>
-  <script defer src="js/r2-media.js?v=2026-12-03-perf-4"></script>
+  <script defer src="js/r2-media.js?v=2026-12-04-perf-7"></script>
   <link rel="stylesheet" href="css/rgb-header-strip.css">
 </head>
 
@@ -139,7 +141,7 @@
             <!-- Ornate Islamic Header Badge -->
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary-container text-on-surface font-mono text-xs font-semibold tracking-wider">
               <span class="text-amber-700 font-bold">✦ ✦ ✦</span>
-              <span class="italic font-arabic-sacred text-sm font-normal">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span>
+              <span class="font-arabic-sacred text-sm font-normal">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span>
               <span class="font-sans font-normal">• Bismillahi Ar-Rahmani Ar-Raheem</span>
               <span class="text-amber-700 font-bold">✦ ✦ ✦</span>
             </div>
@@ -855,7 +857,6 @@
   <!-- LOAD DATA & CLIENT INTERACTIVITY SCRIPT -->
   <script defer src="js/data/master-verses-data.min.js"></script>
   <script defer src="js/quran-verses-page.min.js"></script>
-  <script src="buttons.min.js" defer></script>
   <script src="js/script.min.js" defer></script>
 </body>
 

@@ -770,29 +770,12 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   border-radius: 3px 3px 0 0 !important;
 }
 
-.rgb-stripe-wrapper.stripe-smooth,
-.rgb-stripe-bar.radius-smooth,
-.rgb-stripe-glow.radius-smooth {
-  --rgb-stripe-radius: 8px !important;
-  border-radius: 8px !important;
-}
-.rgb-stripe-bar.radius-smooth::before {
-  border-radius: 8px 8px 0 0 !important;
-}
-
 /* Modifiers: Heights */
 .rgb-stripe-wrapper.stripe-slim,
 .rgb-stripe-bar.height-slim,
 .rgb-stripe-glow.height-slim {
   --rgb-stripe-height: 16px !important;
   height: 16px !important;
-}
-
-.rgb-stripe-wrapper.stripe-bold,
-.rgb-stripe-bar.height-bold,
-.rgb-stripe-glow.height-bold {
-  --rgb-stripe-height: 28px !important;
-  height: 28px !important;
 }
 
 /* Modifiers: Glow Bloom Intensity */
@@ -904,19 +887,6 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
 @keyframes dialog-enter {
   from { opacity: 0; transform: translateY(8px) scale(0.985); }
   to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 420ms ease, transform 420ms cubic-bezier(0.2, 0.75, 0.25, 1);
-  }
-
-  .reveal.revealed {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* ==========================================================================
@@ -1188,7 +1158,6 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   padding: 0.5rem 0.75rem;
 }
 
-.cmd-palette-history-chip,
 .cmd-history-chip {
   padding: 3px 8px;
   border-radius: 6px;
@@ -1200,7 +1169,6 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.cmd-palette-history-chip:hover,
 .cmd-history-chip:hover {
   background: rgb(var(--color-surface-container));
   border-color: rgb(var(--color-primary));
@@ -1293,17 +1261,8 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
 }
 
 /* ==========================================================================
-   Article & Prose Layout (Privacy, Documentation & Scholastic Reading)
+   Shared Reading & Table Styles
    ========================================================================== */
-.article-enhanced {
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  max-width: 54rem;
-  margin-inline: auto;
-  padding-bottom: 3rem;
-}
-
 :focus-visible {
   outline: 3px solid rgb(var(--color-primary));
   outline-offset: 3px;
@@ -1338,79 +1297,6 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
 
 .breadcrumb a:hover {
   text-decoration: underline;
-}
-
-.article-header {
-  margin-bottom: 2rem;
-  border-bottom: 1px solid rgb(var(--color-border-subtle));
-  padding-bottom: 1.5rem;
-}
-
-.article-header h1 {
-  font-size: 2.25rem;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: rgb(var(--color-on-surface));
-  margin-bottom: 0.75rem;
-}
-
-.article-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  font-size: 0.8rem;
-  font-family: 'JetBrains Mono', monospace;
-  color: rgb(var(--color-on-surface-variant));
-}
-
-.prose {
-  color: rgb(var(--color-on-surface));
-  line-height: 1.8;
-  font-size: 1rem;
-}
-
-.prose h2 {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: rgb(var(--color-on-surface));
-  margin-top: 2.25rem;
-  margin-bottom: 0.75rem;
-  border-bottom: 1px solid rgb(var(--color-border-subtle));
-  padding-bottom: 0.5rem;
-}
-
-.prose p {
-  margin-bottom: 1.25rem;
-  color: rgb(var(--color-on-surface-variant));
-}
-
-.prose ul, .prose ol {
-  margin-bottom: 1.5rem;
-  padding-left: 1.5rem;
-  color: rgb(var(--color-on-surface-variant));
-}
-
-.prose ul { list-style-type: disc; }
-.prose ol { list-style-type: decimal; }
-
-.prose li {
-  margin-bottom: 0.5rem;
-}
-
-.prose a {
-  color: rgb(var(--color-primary));
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.info-card {
-  padding: 1rem 1.25rem;
-  border-radius: 10px;
-  background: rgb(var(--color-surface-container-low));
-  border: 1px solid rgb(var(--color-primary) / 0.25);
-  color: rgb(var(--color-on-surface));
-  margin-bottom: 1.75rem;
 }
 
 .verses-table-wrapper {
@@ -1458,15 +1344,6 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   border-radius: 4px;
   background: rgb(var(--color-surface-container));
   color: rgb(var(--color-primary));
-}
-
-.doc-end-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgb(var(--color-border-subtle));
 }
 
 .btn {
@@ -2084,48 +1961,6 @@ pre {
   -webkit-overflow-scrolling: touch;
 }
 
-/* ==========================================================================
-   Color-Changing Measuring Ruler Scale Divider (Pre-Footer Component)
-   ========================================================================== */
-.ruler-divider-wrap {
-  width: 100%;
-  max-width: 1000px;
-  margin: 3rem auto 1.5rem;
-  padding: 0 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  box-sizing: border-box;
-}
-
-.ruler-svg-container {
-  width: 100%;
-  max-width: 1000px;
-  height: auto;
-  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.22)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
-  transition: transform 0.25s ease, filter 0.25s ease;
-}
-
-.ruler-svg-container:hover {
-  transform: translateY(-2px);
-  filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.28)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.18));
-}
-
-.ruler-body-color {
-  animation: rulerHueShift 10s linear infinite;
-}
-
-@keyframes rulerHueShift {
-  0% {
-    filter: hue-rotate(0deg);
-  }
-  100% {
-    filter: hue-rotate(360deg);
-  }
-}
-
 /* -- Ambient RGB strip backdrop -------------------------------------------------
    The colorful strip-light look from rgb-strip.html, blurred and kept behind
    every page layer. Injected by js/shared-layout.js so pages that opt into the
@@ -2233,7 +2068,7 @@ pre {
   }
 }
 
-/* Pause decorative/reveal animations in distant sections. Their state is
+/* Pause decorative animations in distant sections. Their state is
    restored by the shared layout's IntersectionObserver shortly before entry. */
 main > section[data-animations-paused],
 main > section[data-animations-paused]::before,

@@ -371,7 +371,7 @@
                 '<h3 class="text-sm font-bold text-on-surface">' +
                   surahDisplay +
                 '</h3>' +
-                '<span class="px-2 py-0.5 rounded bg-secondary-container text-on-surface font-arabic-sacred text-xs font-semibold" dir="rtl">' +
+                '<span class="px-2 py-0.5 rounded bg-secondary-container text-on-surface font-arabic-sacred text-xs font-normal" dir="rtl">' +
                   (v.surahNameAr || '') +
                 '</span>' +
                 '<span class="px-2 py-0.5 rounded bg-surface-container text-secondary text-[11px] font-semibold uppercase tracking-wider">' +
@@ -578,6 +578,7 @@
           cardsRendering = false;
           dynamicVersesFeed.setAttribute('aria-busy', 'false');
           attachCardHandlers();
+          refreshBookmarkStates();
           applyFilter();
         }
 
@@ -597,7 +598,47 @@
         }
         tableBody.innerHTML = tableHtml;
         attachTableHandlers();
+        refreshBookmarkStates();
         tableRendered = true;
+      }
+
+      // 2b. Bookmark State (shared heynuo-bookmarks string IDs)
+      function getBookmarkIds() {
+        try {
+          const saved = JSON.parse(localStorage.getItem('heynuo-bookmarks') || '[]');
+          return Array.isArray(saved) ? saved.filter(id => typeof id === 'string') : [];
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function applyBookmarkState(button, isSaved) {
+        const icon = button.querySelector('.material-symbols-outlined');
+        if (icon) icon.textContent = isSaved ? 'bookmark' : 'bookmark_border';
+        button.classList.toggle('text-amber-700', isSaved);
+        button.setAttribute('aria-pressed', String(isSaved));
+        button.setAttribute('aria-label', isSaved ? 'Remove bookmark for this verse' : 'Bookmark this verse');
+      }
+
+      function refreshBookmarkStates() {
+        const saved = new Set(getBookmarkIds());
+        document.querySelectorAll('.bookmark-card-btn, .drawer-bookmark-btn').forEach(button => {
+          applyBookmarkState(button, saved.has(String(button.getAttribute('data-id'))));
+        });
+      }
+
+      function toggleBookmarkState(id) {
+        try {
+          const saved = getBookmarkIds();
+          const isSaved = saved.includes(id);
+          const next = isSaved ? saved.filter(item => item !== id) : [...saved, id];
+          localStorage.setItem('heynuo-bookmarks', JSON.stringify(next));
+          document.querySelectorAll('.bookmark-card-btn, .drawer-bookmark-btn').forEach(button => {
+            if (String(button.getAttribute('data-id')) === id) {
+              applyBookmarkState(button, !isSaved);
+            }
+          });
+        } catch (error) { }
       }
 
       // 3. Attach Card Interactive Handlers (Audio, Copy, Bookmark, External Link)
@@ -648,21 +689,8 @@
         document.querySelectorAll('.bookmark-card-btn').forEach(btn => {
           btn.onclick = () => {
             const card = btn.closest('.verse-article');
-            const id = card ? card.getAttribute('data-id') : btn.getAttribute('data-id');
-            try {
-              let saved = JSON.parse(localStorage.getItem('heynuo-bookmarks') || '[]');
-              const icon = btn.querySelector('.material-symbols-outlined');
-              if (saved.includes(id)) {
-                saved = saved.filter(x => x !== id);
-                if (icon) icon.textContent = 'bookmark_border';
-                btn.classList.remove('text-amber-700');
-              } else {
-                saved.push(id);
-                if (icon) icon.textContent = 'bookmark';
-                btn.classList.add('text-amber-700');
-              }
-              localStorage.setItem('heynuo-bookmarks', JSON.stringify(saved));
-            } catch (e) { }
+            const id = String(card ? card.getAttribute('data-id') : btn.getAttribute('data-id') || '');
+            if (id) toggleBookmarkState(id);
           };
         });
 
@@ -751,21 +779,8 @@
         document.querySelectorAll('.drawer-bookmark-btn').forEach(btn => {
           btn.onclick = (e) => {
             e.stopPropagation();
-            const id = btn.getAttribute('data-id');
-            try {
-              let saved = JSON.parse(localStorage.getItem('heynuo-bookmarks') || '[]');
-              const icon = btn.querySelector('.material-symbols-outlined');
-              if (saved.includes(id)) {
-                saved = saved.filter(x => x !== id);
-                if (icon) icon.textContent = 'bookmark_border';
-                btn.classList.remove('text-amber-700');
-              } else {
-                saved.push(id);
-                if (icon) icon.textContent = 'bookmark';
-                btn.classList.add('text-amber-700');
-              }
-              localStorage.setItem('heynuo-bookmarks', JSON.stringify(saved));
-            } catch (e) { }
+            const id = String(btn.getAttribute('data-id') || '');
+            if (id) toggleBookmarkState(id);
           };
         });
       }
@@ -1114,7 +1129,7 @@
         if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
 
-      // 9. PDF Viewer Modal Logic
+      // 12. PDF Viewer Modal Logic
       const pdfViewerModal = document.getElementById('pdfViewerModal');
       const openPdfViewerBtn = document.getElementById('openPdfViewerBtn');
       const closePdfModalBtn = document.getElementById('closePdfModalBtn');
@@ -1136,7 +1151,7 @@
         if (e.target === pdfViewerModal) togglePdfModal(false);
       });
 
-      // 10. Export JSON Action
+      // 13. Export JSON Action
       const exportJsonBtn = document.getElementById('exportJsonBtn');
       exportJsonBtn?.addEventListener('click', () => {
         if (typeof MASTER_VERSES_DATA !== 'undefined') {
@@ -1160,7 +1175,7 @@
         }
       });
 
-      // 11. Modal & Keyboard Shortcuts Handlers
+      // 14. Modal & Keyboard Shortcuts Handlers
       const closeShortcutsBtn = document.getElementById('closeShortcutsBtn');
       const shortcutsModal = document.getElementById('shortcutsModal');
       const searchModal = document.getElementById('searchModal');

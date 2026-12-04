@@ -10,6 +10,8 @@ const mediaScript = fs.readFileSync(
   'utf8'
 );
 const sharedLayoutScript = fs.readFileSync(path.join(__dirname, '..', 'js', 'shared-layout.js'), 'utf8');
+const globalScript = fs.readFileSync(path.join(__dirname, '..', 'js', 'script.js'), 'utf8');
+const quranPageScript = fs.readFileSync(path.join(__dirname, '..', 'js', 'quran-page.js'), 'utf8');
 const quranHtml = fs.readFileSync(path.join(__dirname, '..', 'quran.html'), 'utf8');
 const verseHtml = fs.readFileSync(path.join(__dirname, '..', 'quran-verses.html'), 'utf8');
 const remixHtml = fs.readFileSync(path.join(__dirname, '..', 'Byealtareremix.html'), 'utf8');
@@ -20,6 +22,25 @@ const sharedLayoutMinCss = fs.readFileSync(path.join(__dirname, '..', 'css', 'sh
 test('the initial Qur’an document does not duplicate all directory cards', () => {
   const staticCardCount = (quranHtml.match(/class="surah-card(?:\s|")/g) || []).length;
   assert.equal(staticCardCount, 0);
+});
+
+test('the Quran reader slash shortcut focuses Surah search instead of opening the global palette', () => {
+  assert.match(quranHtml, /<kbd[^>]*>\/<\/kbd>/);
+  assert.match(quranPageScript, /e\.key === '\/'[\s\S]*?searchInput\.focus\(\)/);
+  assert.match(globalScript, /isQuranReader:\s*\(\)\s*=>\s*Page\.getCurrentPage\(\)\s*===\s*'quran\.html'/);
+  assert.match(globalScript, /e\.key === '\/' && !Page\.isQuranReader\(\)/);
+  assert.match(
+    globalScript,
+    /function initGlobalSearchShortcut\(\)[\s\S]*?if \(Page\.isQuranReader\(\)\) return;/,
+    'the global slash shortcut must not run on the Quran reader page'
+  );
+});
+
+test('the Quran controllers are preloaded instead of waiting for the document tail', () => {
+  assert.match(quranHtml, /<link rel="preload" href="js\/script\.min\.js" as="script">/);
+  assert.match(quranHtml, /<link rel="preload" href="js\/quran-page\.min\.js" as="script">/);
+  assert.match(verseHtml, /<link rel="preload" href="js\/data\/master-verses-data\.min\.js" as="script">/);
+  assert.match(verseHtml, /<link rel="preload" href="js\/quran-verses-page\.min\.js" as="script">/);
 });
 
 test('compiled Tailwind output includes the active media-preview overlay gradient utilities', () => {

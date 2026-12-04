@@ -6,6 +6,9 @@ const test = require('node:test');
 const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const indexHtml = read('index.html');
+const quranHtml = read('quran.html');
+const verseHtml = read('quran-verses.html');
+const versePageScript = read('js/quran-verses-page.js');
 const videosHtml = read('videos.html');
 const sharedCss = read('css/shared-layout.css');
 const tailwindTokens = read('js/tailwind-config.js');
@@ -56,6 +59,11 @@ test('the homepage keeps Arabic text at regular weight and preserves Inter Latin
   assert.match(sharedCss, /amiri-normal-400-arabic\.woff2/);
 });
 
+test('the verse archive avoids loading unused Amiri Arabic weight and style files', () => {
+  assert.doesNotMatch(verseHtml, /class="italic font-arabic-sacred[^"]*"[^>]*>[^<]*[\u0600-\u06ff]/i);
+  assert.doesNotMatch(versePageScript, /font-arabic-sacred text-xs font-semibold/);
+});
+
 test('the code font uses the platform monospace face first', () => {
   assert.match(tailwindTokens, /"code-mono":\s*\["ui-monospace"/);
 });
@@ -70,6 +78,54 @@ test('homepage loads a focused Tailwind bundle built from homepage dependencies'
       fs.statSync(path.join(root, 'css/tailwind.generated.css')).size,
     'the homepage Tailwind bundle should be smaller than the site-wide bundle'
   );
+});
+
+test('the Quran reader loads a focused Tailwind bundle built from its dependencies', () => {
+  assert.match(quranHtml, /css\/tailwind\.quran\.generated\.css/);
+  const quranConfig = read('tailwind.quran.config.cjs');
+  assert.match(quranConfig, /quran\.html/);
+  assert.match(quranConfig, /js\/quran-page\.js/);
+  assert.doesNotMatch(quranConfig, /['"]\.\/\*\.html/);
+  assert.ok(
+    fs.statSync(path.join(root, 'css/tailwind.quran.generated.css')).size <
+      fs.statSync(path.join(root, 'css/tailwind.generated.css')).size,
+    'the Quran Tailwind bundle should be smaller than the site-wide bundle'
+  );
+  assert.match(
+    serviceWorker,
+    /css\/tailwind\.quran\.generated\.css\?v=\$\{BUILD_STAMP\}/,
+    'the worker should precache the Quran bundle'
+  );
+});
+
+test('the verse archive loads a focused Tailwind bundle built from its dependencies', () => {
+  assert.match(verseHtml, /css\/tailwind\.verses\.generated\.css/);
+  const versesConfig = read('tailwind.verses.config.cjs');
+  assert.match(versesConfig, /quran-verses\.html/);
+  assert.match(versesConfig, /js\/quran-verses-page\.js/);
+  assert.doesNotMatch(versesConfig, /['"]\.\/\*\.html/);
+  assert.ok(
+    fs.statSync(path.join(root, 'css/tailwind.verses.generated.css')).size <
+      fs.statSync(path.join(root, 'css/tailwind.generated.css')).size,
+    'the verse archive Tailwind bundle should be smaller than the site-wide bundle'
+  );
+  assert.match(
+    serviceWorker,
+    /css\/tailwind\.verses\.generated\.css\?v=\$\{BUILD_STAMP\}/,
+    'the worker should precache the verse archive bundle'
+  );
+});
+
+test('the button runtime only loads on pages that use it', () => {
+  const pages = fs.readdirSync(root).filter((file) => file.endsWith('.html') && !file.startsWith('_'));
+  for (const page of pages) {
+    const html = read(page);
+    const usesRuntime =
+      /class="(?:[^"]*\s)?btn(?:\s[^"]*)?"/.test(html) || html.includes('data-offline-disable');
+    if (html.includes('buttons.min.js')) {
+      assert.ok(usesRuntime, `${page} loads buttons.min.js but has no .btn control`);
+    }
+  }
 });
 
 test('shared layout is minified, deferred, and included in the asset build', () => {
