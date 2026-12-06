@@ -3,30 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="heynuo-build" content="2026-12-04-perf-7">
+  <meta name="heynuo-build" content="2026-12-06-rgb-stripe-2">
   <meta name="theme-color" content="#06090e">
-  <meta name="description" content="Interactive showcase of the RGB stripe divider used across Ruqyah — customize colors, speed, height, radius, and glow, then copy the CSS.">
+  <meta name="description" content="Interactive showcase of the RGB stripe divider used across Ruqyah — tune colors, speed, height, radius and glow, preview it before the footer, then copy a self-contained snippet.">
   <title>RGB Stripe Divider — Ruqyah</title>
   <link rel="canonical" href="https://heynuo.github.io/Ruqyah.io/rainbow.html">
   <meta name="robots" content="index, follow">
   <!-- Open Graph -->
   <meta property="og:title" content="RGB Stripe Divider — Ruqyah">
-  <meta property="og:description" content="Interactive showcase of the RGB stripe divider used across Ruqyah — customize colors, speed, height, radius, and glow, then copy the CSS.">
+  <meta property="og:description" content="Interactive showcase of the RGB stripe divider used across Ruqyah — tune colors, speed, height, radius and glow, preview it before the footer, then copy a self-contained snippet.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://heynuo.github.io/Ruqyah.io/rainbow.html">
   <meta property="og:image" content="https://heynuo.github.io/Ruqyah.io/assets/banners/og-banner.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="RGB Stripe Divider — Ruqyah">
+  <meta property="og:site_name" content="Ruqyah">
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RGB Stripe Divider — Ruqyah">
-  <meta name="twitter:description" content="Interactive showcase of the RGB stripe divider used across Ruqyah — customize colors, speed, height, radius, and glow, then copy the CSS.">
+  <meta name="twitter:description" content="Interactive showcase of the RGB stripe divider used across Ruqyah — tune colors, speed, height, radius and glow, preview it before the footer, then copy a self-contained snippet.">
   <meta name="twitter:image" content="https://heynuo.github.io/Ruqyah.io/assets/banners/og-banner.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20x='5'%20y='38'%20width='90'%20height='24'%20rx='12'%20fill='url(%23rgb)'/%3E%3Cdefs%3E%3ClinearGradient%20id='rgb'%20x1='0'%20y1='0'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0%25'%20stop-color='%23ff0055'/%3E%3Cstop%20offset='35%25'%20stop-color='%23ffaa00'/%3E%3Cstop%20offset='70%25'%20stop-color='%2300ffcc'/%3E%3Cstop%20offset='100%25'%20stop-color='%237700ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="css/rgb-header-strip.css">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -35,361 +38,886 @@
     }
 
     :root {
+      color-scheme: dark;
+      --page: #06090e;
+      --ink: #f1f5f9;
+      --muted: #9fb0c3;
+      --faint: #7b8ea3;
+      --line: rgba(255, 255, 255, 0.1);
+      --panel: rgba(255, 255, 255, 0.035);
+      --teal: #2dd4bf;
+      --cyan: #22d3ee;
       --rgb-flow-speed: 4s;
       --rgb-glow-opacity: 0.65;
       --rgb-stripe-height: 22px;
       --rgb-stripe-radius: 9999px;
+      --rgb-spectrum: linear-gradient(
+        90deg,
+        #FF0055 0%,
+        #FF5500 12%,
+        #FFAA00 24%,
+        #00E676 38%,
+        #00D4FF 52%,
+        #3B82F6 66%,
+        #8B5CF6 80%,
+        #FF00AA 92%,
+        #FF0055 100%
+      );
     }
 
-    html, body {
-      width: 100%;
-      min-height: 100%;
-      background: #06090e;
-      color: #f1f5f9;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 40px 16px 24px;
+    html {
+      background: var(--page);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--page);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       overflow-x: hidden;
-      user-select: none;
-      -webkit-user-select: none;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
-    /* Subtle ambient dark backdrop grid */
+    button,
+    input,
+    summary {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :where(a, button, input, summary):focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 3px;
+    }
+
+    .aura {
+      position: fixed;
+      inset: -24% -12% auto;
+      z-index: 0;
+      height: 76vh;
+      pointer-events: none;
+      background:
+        radial-gradient(42% 52% at 24% 30%, rgba(255, 0, 85, 0.12) 0%, transparent 70%),
+        radial-gradient(46% 54% at 72% 26%, rgba(0, 212, 255, 0.13) 0%, transparent 70%),
+        radial-gradient(38% 46% at 52% 52%, rgba(139, 92, 246, 0.1) 0%, transparent 72%);
+      filter: blur(40px);
+      opacity: 0.85;
+    }
+
     .bg-grid {
       position: fixed;
       inset: 0;
+      z-index: 0;
       pointer-events: none;
-      background-size: 40px 40px;
+      background-size: 44px 44px;
       background-image:
         linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      z-index: 0;
+      mask-image: radial-gradient(ellipse at 50% 24%, #000 10%, transparent 76%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 24%, #000 10%, transparent 76%);
     }
 
-    /* Minimalist back navigation link */
     .back-nav {
       position: fixed;
       top: 18px;
       left: 18px;
       z-index: 50;
-      color: rgba(255, 255, 255, 0.85);
-      background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 7px 16px;
-      border-radius: 9999px;
-      font-size: 12.5px;
-      font-weight: 500;
-      text-decoration: none;
-      letter-spacing: 0.02em;
-      transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      padding: 8px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      background: rgba(8, 12, 18, 0.68);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
 
     .back-nav:hover {
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      transform: translateX(-2px);
+      background: rgba(255, 255, 255, 0.12);
       border-color: rgba(255, 255, 255, 0.3);
+      transform: translateX(-2px);
     }
 
-    /* Main Showcase Container */
-    .showcase-container {
+    .page {
       position: relative;
-      z-index: 10;
+      z-index: 1;
       width: 100%;
-      max-width: 1080px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 92px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .hero {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 36px;
-      margin-top: 18px;
-    }
-
-    .showcase-header {
+      gap: 12px;
+      max-width: 780px;
+      margin: 0 auto 6px;
       text-align: center;
-      max-width: 680px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
 
-    .showcase-kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+    .kicker {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10.5px;
       font-weight: 700;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: #2dd4bf;
+      color: var(--teal);
     }
 
-    .showcase-title {
-      font-size: 32px;
+    .hero h1 {
+      font-size: clamp(2.35rem, 5.8vw, 4rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
-      color: #ffffff;
+      line-height: 1;
+      letter-spacing: -0.045em;
+      color: #fff;
+      text-wrap: balance;
     }
 
-    .showcase-desc {
+    .hero h1 span {
+      background: linear-gradient(100deg, #ff5f8f 4%, #ffb020 30%, #7cff4d 52%, #22d3ee 72%, #8b5cf6 96%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lede {
+      max-width: 620px;
       font-size: 14.5px;
-      color: #94a3b8;
-      line-height: 1.6;
+      line-height: 1.65;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.035);
+      color: #a9b9ca;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .badge::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 8px var(--teal);
     }
 
     /* ==========================================================================
-       THE DYNAMIC RGB STRIPE COMPONENT (PRE-FOOTER DIVIDER)
+       PREVIEW SHELL
        ========================================================================== */
-    .rgb-stripe-wrapper {
+
+    .preview-shell {
       position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(16, 22, 31, 0.94) 0%, rgba(7, 10, 15, 0.97) 100%);
+      box-shadow:
+        0 34px 100px rgba(0, 0, 0, 0.52),
+        0 0 80px -28px rgba(34, 211, 238, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.018);
+    }
+
+    .live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 10px var(--teal);
+      animation: blink 2.4s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.32; }
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .segment {
+      display: inline-flex;
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.26);
+    }
+
+    .segment button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border: 0;
+      border-radius: 9999px;
+      background: transparent;
+      color: var(--faint);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .segment button svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .segment button:hover {
+      color: #fff;
+    }
+
+    .segment button[aria-pressed="true"] {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ghost-btn svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .ghost-btn:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .preview-canvas {
+      --preview-bg:
+        radial-gradient(96% 100% at 50% -18%, rgba(255, 255, 255, 0.045) 0%, transparent 56%),
+        #080c12;
+      --preview-fg: #f1f5f9;
+      --preview-muted: #91a3b6;
+      --preview-line: rgba(255, 255, 255, 0.09);
+      --preview-line-soft: rgba(255, 255, 255, 0.05);
+      --preview-card: rgba(255, 255, 255, 0.022);
+      position: relative;
+      padding: 30px 0 0;
+      background: var(--preview-bg);
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    .preview-canvas[data-theme="light"] {
+      --preview-bg:
+        radial-gradient(96% 100% at 50% -18%, #ffffff 0%, transparent 62%),
+        linear-gradient(180deg, #f6f2e9 0%, #ece5d9 100%);
+      --preview-fg: #1a2330;
+      --preview-muted: #5d6b7a;
+      --preview-line: rgba(16, 26, 38, 0.12);
+      --preview-line-soft: rgba(16, 26, 38, 0.07);
+      --preview-card: rgba(255, 255, 255, 0.48);
+    }
+
+    .preview-content {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
       width: 100%;
       max-width: 1024px;
-      padding: 28px 0;
+      margin: 0 auto;
+      padding: 0 30px 8px;
+    }
+
+    .preview-kicker {
+      margin-bottom: 4px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--preview-muted);
+      opacity: 0.72;
+    }
+
+    .preview-rule {
+      display: block;
+      width: var(--w, 50%);
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--preview-line-soft);
+    }
+
+    .mock-footer {
+      border-top: 1px solid var(--preview-line);
+      background: var(--preview-card);
+      padding: 26px 30px 20px;
+    }
+
+    .mock-footer-inner {
+      display: grid;
+      grid-template-columns: 1.55fr repeat(3, minmax(0, 1fr));
+      gap: 26px;
+      width: 100%;
+      max-width: 1024px;
+      margin: 0 auto;
+      color: var(--preview-muted);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .mock-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mock-wordmark {
+      color: var(--preview-fg);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .mock-tagline {
+      max-width: 250px;
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: var(--preview-muted);
+      opacity: 0.82;
+    }
+
+    .mock-column {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mock-heading {
+      margin-bottom: 3px;
+      color: var(--preview-fg);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .mock-footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+      max-width: 1024px;
+      margin: 22px auto 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--preview-line);
+      color: var(--preview-muted);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .preview-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      padding: 11px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(2, 5, 9, 0.35);
+      color: var(--faint);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .preview-caption strong {
+      color: #b8c8d8;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       RGB STRIPE COMPONENT
+       ========================================================================== */
+
+    .rgb-stripe-wrapper {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
+      width: 100%;
+      max-width: 1024px;
+      margin: 24px auto 18px;
+      padding: 0 40px;
     }
 
-    /* Ambient Diffused Glow (Backlight) */
     .rgb-stripe-glow {
       position: absolute;
-      left: 16px;
-      right: 16px;
-      height: var(--rgb-stripe-height);
-      border-radius: var(--rgb-stripe-radius);
-      background: linear-gradient(
-        90deg,
-        #FF0055 0%,
-        #FF5500 12%,
-        #FFAA00 24%,
-        #00E676 38%,
-        #00D4FF 52%,
-        #3B82F6 66%,
-        #8B5CF6 80%,
-        #FF00AA 92%,
-        #FF0055 100%
-      );
-      background-size: 200% 100%;
-      animation: rgbFlowAnimation var(--rgb-flow-speed) linear infinite;
-      filter: blur(20px);
-      opacity: var(--rgb-glow-opacity);
+      top: 50%;
+      left: 56px;
+      right: 56px;
+      height: var(--rgb-stripe-height, 22px);
+      border-radius: var(--rgb-stripe-radius, 9999px);
+      transform: translateY(-50%);
+      opacity: var(--rgb-glow-opacity, 0.65);
       pointer-events: none;
-      z-index: 1;
-      transition: filter 0.3s ease, opacity 0.3s ease;
+      transition: opacity 0.25s ease;
+      z-index: 0;
     }
 
-    /* The Main Glowing RGB Stripe Bar */
+    .rgb-stripe-glow::before,
+    .rgb-stripe-bar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      background-image: var(--rgb-spectrum);
+      background-size: 50% 100%;
+      background-repeat: repeat-x;
+      animation: rgbFlowAnimation var(--rgb-flow-speed, 4s) linear infinite;
+      will-change: transform;
+    }
+
+    .rgb-stripe-glow::before {
+      --blur: 18px;
+      filter: blur(var(--blur));
+    }
+
     .rgb-stripe-bar {
       position: relative;
+      z-index: 1;
       width: 100%;
-      height: var(--rgb-stripe-height);
-      border-radius: var(--rgb-stripe-radius);
-      background: linear-gradient(
-        90deg,
-        #FF0055 0%,
-        #FF5500 12%,
-        #FFAA00 24%,
-        #00E676 38%,
-        #00D4FF 52%,
-        #3B82F6 66%,
-        #8B5CF6 80%,
-        #FF00AA 92%,
-        #FF0055 100%
-      );
-      background-size: 200% 100%;
-      animation: rgbFlowAnimation var(--rgb-flow-speed) linear infinite;
+      height: var(--rgb-stripe-height, 22px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--rgb-stripe-radius, 9999px);
+      overflow: hidden;
+      background-image: var(--rgb-spectrum);
+      background-size: 100% 100%;
       box-shadow:
         0 6px 20px -2px rgba(0, 0, 0, 0.5),
         inset 0 1.5px 1.5px rgba(255, 255, 255, 0.7),
         inset 0 -1.5px 2px rgba(0, 0, 0, 0.45);
-      z-index: 2;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      cursor: pointer;
-      transition: height 0.25s ease, border-radius 0.25s ease, transform 0.2s ease;
+      transition: height 0.25s ease, border-radius 0.25s ease, transform 0.25s ease;
     }
 
-    .rgb-stripe-bar:hover {
-      transform: scaleY(1.1);
-    }
-
-    /* Subtle Glass Reflection Stripe Along Upper Rim */
     .rgb-stripe-bar::before {
+      z-index: 0;
+    }
+
+    .rgb-stripe-bar::after {
       content: "";
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 40%;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.55) 0%,
-        rgba(255, 255, 255, 0.08) 100%
-      );
-      border-radius: var(--rgb-stripe-radius) var(--rgb-stripe-radius) 0 0;
+      z-index: 1;
+      height: 42%;
+      border-radius: var(--rgb-stripe-radius, 9999px) var(--rgb-stripe-radius, 9999px) 0 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 100%);
       pointer-events: none;
     }
 
-    /* Animation Keyframes: Continuous RGB Stream Flow */
+    .preview-canvas .rgb-stripe-bar:hover {
+      transform: scaleY(1.06);
+    }
+
     @keyframes rgbFlowAnimation {
-      0% {
-        background-position: 0% 50%;
-      }
-      100% {
-        background-position: 200% 50%;
+      to {
+        transform: translate3d(-50%, 0, 0);
       }
     }
 
-    /* Breathing Mode */
-    .rgb-stripe-bar.mode-breathe,
-    .rgb-stripe-glow.mode-breathe {
-      animation: rgbBreatheAnimation 6s ease-in-out infinite alternate !important;
-      background-size: 100% 100% !important;
+    .rgb-stripe-wrapper.mode-breathe .rgb-stripe-bar::before,
+    .rgb-stripe-wrapper.mode-breathe .rgb-stripe-glow::before {
+      animation: rgbBreatheAnimation calc(var(--rgb-flow-speed, 4s) * 1.6) ease-in-out infinite alternate;
     }
 
     @keyframes rgbBreatheAnimation {
-      0% { filter: hue-rotate(0deg) saturate(1.2); }
-      50% { filter: hue-rotate(180deg) saturate(1.5); }
-      100% { filter: hue-rotate(360deg) saturate(1.2); }
+      from {
+        filter: blur(var(--blur, 0px)) hue-rotate(0deg) saturate(1.15);
+      }
+      to {
+        filter: blur(var(--blur, 0px)) hue-rotate(360deg) saturate(1.4);
+      }
     }
 
-    /* Laser Comet Pulse Mode */
-    .rgb-stripe-bar.mode-comet {
-      animation: rgbCometAnimation 3s ease-in-out infinite alternate !important;
+    .rgb-stripe-wrapper.mode-comet .rgb-stripe-bar::before,
+    .rgb-stripe-wrapper.mode-comet .rgb-stripe-glow::before {
+      animation:
+        rgbFlowAnimation var(--rgb-flow-speed, 4s) linear infinite,
+        rgbCometAnimation calc(var(--rgb-flow-speed, 4s) / 3) ease-in-out infinite alternate;
     }
 
     @keyframes rgbCometAnimation {
-      0% { background-position: 0% 50%; filter: brightness(1); }
-      50% { filter: brightness(1.35) saturate(1.4); }
-      100% { background-position: 200% 50%; filter: brightness(1); }
+      from {
+        filter: blur(var(--blur, 0px)) brightness(1) saturate(1.05);
+      }
+      to {
+        filter: blur(var(--blur, 0px)) brightness(1.35) saturate(1.4);
+      }
     }
 
-    /* Paused State */
-    .is-paused {
-      animation-play-state: paused !important;
+    .rgb-stripe-wrapper.is-paused .rgb-stripe-bar::before,
+    .rgb-stripe-wrapper.is-paused .rgb-stripe-glow::before {
+      animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rgb-stripe-wrapper:not(.motion-approved) .rgb-stripe-bar::before,
+      .rgb-stripe-wrapper:not(.motion-approved) .rgb-stripe-glow::before {
+        animation-play-state: paused;
+      }
     }
 
     /* ==========================================================================
-       CONTROL PANEL & CUSTOMIZER TOOLBAR
+       CUSTOMIZER
        ========================================================================== */
-    .customizer-card {
-      width: 100%;
-      max-width: 920px;
-      background: rgba(13, 20, 29, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--panel);
+      padding: 22px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      padding: 24px 28px;
-      box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.5);
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
     }
 
-    .customizer-row {
+    .panel-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .panel-title h2 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-title p {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .reset-btn {
+      border-radius: 10px;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 18px 26px;
+      margin-top: 20px;
+    }
+
+    .control-row + .control-row {
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.065);
+    }
+
+    .control-block {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1 1 230px;
+      min-width: 0;
+    }
+
+    .control-block--mode {
+      flex: 1 1 420px;
+    }
+
+    .control-block--pause {
+      flex: 0 0 auto;
+      align-self: flex-end;
     }
 
     .control-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #94a3b8;
-      display: block;
-      margin-bottom: 8px;
+      color: #93a4b8;
     }
 
-    .btn-group {
+    .segmented {
       display: flex;
       align-items: center;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.22);
+      width: fit-content;
+      max-width: 100%;
     }
 
-    .btn-option {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #cbd5e1;
-      padding: 7px 15px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-option:hover {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .btn-option.active {
-      background: #0F766E;
-      color: #ffffff;
-      border-color: #2dd4bf;
-      box-shadow: 0 0 16px -2px rgba(45, 212, 191, 0.4);
-    }
-
-    /* Slider input controls */
-    .slider-wrap {
-      display: flex;
+    .segmented button {
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      font-family: 'JetBrains Mono', monospace;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #b6c4d4;
       font-size: 12px;
-      color: #cbd5e1;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .range-input {
-      -webkit-appearance: none;
-      width: 120px;
+    .segmented button svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+    }
+
+    .segmented button:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: linear-gradient(110deg, rgba(94, 234, 212, 0.18), rgba(34, 211, 238, 0.14));
+      color: #ecfffc;
+      box-shadow:
+        inset 0 0 0 1px rgba(45, 212, 191, 0.38),
+        0 0 22px -10px rgba(34, 211, 238, 0.8);
+    }
+
+    .pause-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      color: #cbd8e5;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .pause-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .pause-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .pause-btn[aria-pressed="true"] {
+      border-color: rgba(45, 212, 191, 0.4);
+      background: rgba(45, 212, 191, 0.1);
+      color: #d9fffa;
+    }
+
+    .motion-note {
+      max-width: 460px;
+      margin-top: 4px;
+      color: #d3a94a;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      line-height: 1.5;
+    }
+
+    .control-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .control-head output {
+      padding: 2px 7px;
+      border: 1px solid rgba(45, 212, 191, 0.2);
+      border-radius: 6px;
+      background: rgba(45, 212, 191, 0.07);
+      color: var(--teal);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    input[type="range"] {
+      width: 100%;
       height: 6px;
-      background: rgba(255, 255, 255, 0.15);
+      margin: 5px 0;
       border-radius: 9999px;
-      outline: none;
+      background: linear-gradient(90deg, rgba(45, 212, 191, 0.5), rgba(34, 211, 238, 0.28));
+      -webkit-appearance: none;
+      appearance: none;
       cursor: pointer;
     }
 
-    .range-input::-webkit-slider-thumb {
+    #glowRange {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.14), rgba(139, 92, 246, 0.55));
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      margin-top: -6px;
+      border: 2px solid #0b1018;
+      border-radius: 50%;
+      background: #f8fafc;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12), 0 0 16px rgba(34, 211, 238, 0.35);
+      transition: box-shadow 0.2s ease;
+    }
+
+    input[type="range"]:hover::-webkit-slider-thumb {
+      box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.16), 0 0 22px rgba(34, 211, 238, 0.55);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    input[type="range"]::-moz-range-progress {
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(45, 212, 191, 0.55);
+    }
+
+    input[type="range"]::-moz-range-thumb {
       width: 16px;
       height: 16px;
+      border: 2px solid #0b1018;
       border-radius: 50%;
-      background: #2dd4bf;
-      box-shadow: 0 0 10px #2dd4bf;
-      cursor: pointer;
-      border: 2px solid #ffffff;
+      background: #f8fafc;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12), 0 0 16px rgba(34, 211, 238, 0.35);
     }
 
     /* ==========================================================================
-       HOW TO ADD BEFORE FOOTER (COPYABLE CODE BOX)
+       EMBED / EXPORT
        ========================================================================== */
-    .embed-card {
-      width: 100%;
-      max-width: 920px;
-      background: #0b1118;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      padding: 24px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+
+    .export-card {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(13, 20, 29, 0.72), rgba(7, 11, 16, 0.78));
+      padding: 22px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
     }
 
-    .embed-header {
+    .embed-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -398,317 +926,1059 @@
     }
 
     .embed-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #ffffff;
       display: flex;
-      align-items: center;
-      gap: 8px;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    .btn-copy {
-      padding: 8px 18px;
-      border-radius: 10px;
-      background: #0F766E;
-      color: #ffffff;
-      border: 1px solid rgba(45, 212, 191, 0.5);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
+    .embed-title h2 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .embed-title p {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .copy-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.35);
-      transition: background 0.15s ease, transform 0.15s ease;
+      gap: 8px;
+      padding: 9px 16px;
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      border-radius: 10px;
+      background: rgba(15, 118, 110, 0.75);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(15, 118, 110, 0.28);
+      transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
     }
 
-    .btn-copy:hover {
-      background: #0d655e;
+    .copy-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .copy-btn:hover {
+      background: rgba(13, 101, 94, 0.92);
       transform: translateY(-1px);
     }
 
-    .code-box {
-      background: #03060a;
-      color: #e2e8f0;
-      padding: 18px 20px;
-      border-radius: 14px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      line-height: 1.65;
-      overflow-x: auto;
-      border: 1px solid #1e293b;
+    .copy-btn[data-state="copied"] {
+      border-color: rgba(45, 212, 191, 0.7);
+      background: rgba(45, 212, 191, 0.22);
+      color: #d9fffa;
     }
 
-    /* Standard Site Footer for Navigation & Validation */
-    footer.site-footer {
-      width: 100%;
-      max-width: 1080px;
-      padding: 28px 16px 16px;
-      margin-top: 36px;
+    .copy-btn[data-state="failed"] {
+      border-color: rgba(255, 138, 36, 0.55);
+      background: rgba(255, 138, 36, 0.16);
+      color: #ffe6c7;
+    }
+
+    .export-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+
+    .export-note code {
+      color: #cfe9e5;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px;
+    }
+
+    .code-box {
+      margin-top: 12px;
+      max-height: 420px;
+      overflow: auto;
+      border: 1px solid #1c2a38;
+      border-radius: 14px;
+      background: #03070c;
+      padding: 16px 18px;
+      color: #dbe6f2;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-size: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      color: #94a3b8;
+      line-height: 1.65;
+      tab-size: 2;
+      white-space: pre;
+      user-select: text;
+      -webkit-user-select: text;
+      scrollbar-width: thin;
+      scrollbar-color: #2a3b4b #03070c;
+    }
+
+    .code-box code {
+      font: inherit;
+    }
+
+    .embed-details {
+      margin-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 10px;
+    }
+
+    .embed-details summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 4px 0;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .embed-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .embed-details summary::before {
+      content: "+";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 5px;
+      color: var(--teal);
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .embed-details[open] summary::before {
+      content: "−";
+    }
+
+    .embed-details summary:hover {
+      color: #fff;
+    }
+
+    .embed-details .code-box {
+      max-height: 220px;
+    }
+
+    .embed-details-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .mini-copy {
+      padding: 6px 12px;
+      font-size: 11px;
+      border-radius: 8px;
+    }
+
+    .embed-details p {
+      margin-top: 6px;
+      color: var(--faint);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+
+    .site-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      position: relative;
-      z-index: 10;
+      gap: 10px;
+      margin-top: 4px;
+      padding: 18px 4px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--faint);
     }
 
-    footer.site-footer a {
-      color: #94a3b8;
+    .site-foot nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .site-foot a {
+      color: #8ea2b7;
       text-decoration: none;
-      margin-left: 14px;
-      transition: color 0.2s ease;
+      border-bottom: 1px solid rgba(142, 162, 183, 0.3);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
-    footer.site-footer a:hover {
-      color: #2dd4bf;
-      text-decoration: underline;
+    .site-foot a:hover {
+      color: var(--teal);
+      border-color: var(--teal);
     }
 
-    @media (max-width: 640px) {
-      .showcase-title {
-        font-size: 24px;
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .noscript-note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border: 1px solid rgba(211, 169, 74, 0.32);
+      border-radius: 10px;
+      background: rgba(211, 169, 74, 0.08);
+      color: #d3a94a;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        padding: 82px 14px 32px;
+        gap: 20px;
       }
-      .customizer-card, .embed-card {
-        padding: 20px 16px;
+
+      .preview-shell {
+        border-radius: 22px;
+      }
+
+      .preview-toolbar {
+        padding: 10px 12px;
+      }
+
+      .preview-canvas {
+        padding-top: 22px;
+      }
+
+      .preview-content,
+      .mock-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .rgb-stripe-wrapper {
+        margin: 18px auto 14px;
+        padding: 0 18px;
+      }
+
+      .rgb-stripe-glow {
+        left: 30px;
+        right: 30px;
+      }
+
+      .mock-footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 20px;
+      }
+
+      .mock-brand {
+        grid-column: 1 / -1;
+      }
+
+      .panel,
+      .export-card {
+        padding: 18px 16px;
+        border-radius: 20px;
+      }
+
+      .control-row {
+        gap: 16px;
+      }
+
+      .segmented {
+        width: 100%;
+      }
+
+      .segmented button {
+        flex: 1 1 auto;
+        padding: 8px 9px;
+      }
+
+      .control-block--pause {
+        flex: 1 1 100%;
+        align-self: stretch;
+        width: 100%;
+      }
+
+      .pause-btn {
+        width: 100%;
+      }
+
+      .motion-note {
+        max-width: 100%;
+      }
+
+      .code-box {
+        font-size: 11px;
+        padding: 13px 12px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .back-nav {
+        top: 12px;
+        left: 12px;
+      }
+
+      .page {
+        padding-top: 74px;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .lede {
+        font-size: 13.5px;
+      }
+
+      .badge {
+        font-size: 8px;
+      }
+
+      .preview-caption {
+        font-size: 8px;
+        letter-spacing: 0.06em;
+      }
+
+      .segment button {
+        padding: 5px 8px;
+        font-size: 8px;
+        letter-spacing: 0.05em;
+      }
+
+      .mock-footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .mock-footer-bottom {
+        flex-direction: column;
+      }
+
+      .segmented button {
+        font-size: 11px;
+        padding: 8px 6px;
+      }
+
+      .segmented button svg {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .live-dot {
+        animation: none;
+      }
+
+      .aura {
+        filter: none;
+      }
+
+      .back-nav,
+      .segment button,
+      .ghost-btn,
+      .segmented button,
+      .pause-btn,
+      .copy-btn,
+      .code-box,
+      .rgb-stripe-bar,
+      .preview-canvas {
+        transition: none;
       }
     }
   </style>
-  <link rel="stylesheet" href="css/rgb-header-strip.css">
 </head>
 <body>
-
-  <!-- Minimalist Back Navigation Link -->
-  <a href="index.html" class="back-nav" aria-label="Return to archive">← Archive</a>
-
+  <a class="back-nav" href="index.html" aria-label="Return to Ruqyah archive">&larr; Archive</a>
+  <div class="aura" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
 
-  <main class="showcase-container">
-    <!-- Header -->
-    <header class="showcase-header">
-      <span class="showcase-kicker">Customizable Pre-Footer Divider</span>
-      <h1 class="showcase-title">Color Changing RGB Stripe</h1>
-      <p class="showcase-desc">
-        A sleek 1024×25px horizontal RGB light stripe with continuous animated chroma stream, ambient neon backlighting, specular gloss highlights, and responsive scaling.
+  <main class="page">
+    <header class="hero">
+      <p class="kicker">Component Lab &middot; 01</p>
+      <h1>RGB Stripe <span>Divider</span></h1>
+      <p class="lede">
+        The neon pre-footer divider used across Ruqyah. Tune the motion, thickness, corners and glow,
+        preview it in context, then copy a self-contained snippet that works anywhere.
       </p>
+      <div class="badges" aria-label="Component details">
+        <span class="badge">Pure CSS</span>
+        <span class="badge">No dependencies</span>
+        <span class="badge">Reduced-motion aware</span>
+      </div>
     </header>
 
-    <!-- LIVE RGB STRIPE COMPONENT -->
-    <div class="rgb-stripe-wrapper" id="rgbStripePreview">
-      <!-- Neon Ambient Backlight Glow -->
-      <div id="stripeGlow" class="rgb-stripe-glow" aria-hidden="true"></div>
-      <!-- Core Animated RGB Light Strip -->
-      <div id="stripeBar" class="rgb-stripe-bar" role="separator" aria-label="RGB Color-Changing Stripe Divider"></div>
-    </div>
-
-    <!-- Customizer & Interactive Toolbar -->
-    <section class="customizer-card">
-      <!-- Mode Selection -->
-      <div class="customizer-row">
-        <div>
-          <span class="control-label">Animation Mode</span>
-          <div class="btn-group">
-            <button id="btnModeWave" type="button" class="btn-option active">🌊 Chroma Wave</button>
-            <button id="btnModeBreathe" type="button" class="btn-option">✨ Hue Breathe</button>
-            <button id="btnModeComet" type="button" class="btn-option">⚡ Neon Pulse</button>
-            <button id="btnPause" type="button" class="btn-option">⏸ Pause</button>
+    <section class="preview-shell" aria-labelledby="previewTitle">
+      <div class="preview-toolbar">
+        <span class="live">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="previewTitle">Live preview</span>
+        </span>
+        <div class="toolbar-actions">
+          <div class="segment" role="group" aria-label="Preview background">
+            <button type="button" data-theme="dark" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <path d="M20.4 14.2A8.4 8.4 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2Z"></path>
+              </svg>
+              Dark
+            </button>
+            <button type="button" data-theme="light" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2.6v2.1M12 19.3v2.1M4.4 4.4l1.5 1.5M18.1 18.1l1.5 1.5M2.6 12h2.1M19.3 12h2.1M4.4 19.6l1.5-1.5M18.1 5.9l1.5-1.5"></path>
+              </svg>
+              Light
+            </button>
           </div>
+          <button class="ghost-btn" id="resetBtn" type="button" title="Restore the default divider">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"></path>
+              <path d="M3.5 4.5V10h5.4"></path>
+            </svg>
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-canvas" id="previewCanvas" data-theme="dark">
+        <div class="preview-content" aria-hidden="true">
+          <span class="preview-kicker">End of page content</span>
+          <span class="preview-rule" style="--w: 44%"></span>
+          <span class="preview-rule" style="--w: 74%"></span>
+          <span class="preview-rule" style="--w: 57%"></span>
         </div>
 
-        <!-- Corner Style -->
-        <div>
-          <span class="control-label">Corner Radius</span>
-          <div class="btn-group">
-            <button id="btnRadiusPill" type="button" class="btn-option active">Capsule Pill</button>
-            <button id="btnRadiusSmooth" type="button" class="btn-option">Smooth (8px)</button>
-            <button id="btnRadiusSharp" type="button" class="btn-option">Sharp (3px)</button>
+        <div class="rgb-stripe-wrapper" id="stripeWrapper" role="separator" aria-label="Decorative RGB stripe divider preview">
+          <div class="rgb-stripe-glow" aria-hidden="true"></div>
+          <div class="rgb-stripe-bar"></div>
+        </div>
+
+        <div class="mock-footer" aria-hidden="true">
+          <div class="mock-footer-inner">
+            <div class="mock-brand">
+              <span class="mock-wordmark">Ruqyah</span>
+              <span class="mock-tagline">A quiet archive for Qur&rsquo;anic study and Ruqyah.</span>
+            </div>
+            <div class="mock-column">
+              <span class="mock-heading">Library</span>
+              <span>Qur&rsquo;an reader</span>
+              <span>Verse concordance</span>
+              <span>Media archive</span>
+            </div>
+            <div class="mock-column">
+              <span class="mock-heading">Study</span>
+              <span>Ruqyah guide</span>
+              <span>Classical sources</span>
+              <span>Reading notes</span>
+            </div>
+            <div class="mock-column">
+              <span class="mock-heading">Archive</span>
+              <span>Privacy</span>
+              <span>RSS feed</span>
+              <span>Colophon</span>
+            </div>
+          </div>
+          <div class="mock-footer-bottom">
+            <span>&copy; Ruqyah &middot; Ambient Lab 06</span>
+            <span>Made to sit before the footer</span>
           </div>
         </div>
       </div>
 
-      <!-- Sliders: Speed & Glow Intensity -->
-      <div class="customizer-row">
-        <div>
-          <span class="control-label">Flow Speed</span>
-          <div class="slider-wrap">
-            <input id="speedRange" type="range" class="range-input" min="1" max="10" value="4" aria-label="Adjust RGB flow speed">
-            <span id="speedVal">4s</span>
-          </div>
-        </div>
-
-        <div>
-          <span class="control-label">Glow Bloom</span>
-          <div class="slider-wrap">
-            <input id="glowRange" type="range" class="range-input" min="10" max="100" value="65" aria-label="Adjust neon glow intensity">
-            <span id="glowVal">65%</span>
-          </div>
-        </div>
-
-        <div>
-          <span class="control-label">Stripe Height</span>
-          <div class="btn-group">
-            <button id="btnHeightSlim" type="button" class="btn-option">Slim (16px)</button>
-            <button id="btnHeightStandard" type="button" class="btn-option active">Standard (22px)</button>
-            <button id="btnHeightBold" type="button" class="btn-option">Bold (28px)</button>
-          </div>
-        </div>
+      <div class="preview-caption">
+        <span><strong id="previewMeta">Chroma wave &middot; 4s cycle &middot; 22px</strong></span>
+        <span>Compositor-friendly flow &middot; no images</span>
       </div>
     </section>
 
-    <!-- Pre-Footer Embed Instructions & Code Box -->
-    <section class="embed-card">
-      <div class="embed-header">
-        <div class="embed-title">
-          <span>📋 Add This RGB Stripe Before Your Footer</span>
+    <section class="panel" aria-labelledby="customizerTitle">
+      <div class="panel-head">
+        <div class="panel-title">
+          <h2 id="customizerTitle">Tune the divider</h2>
+          <p>Changes apply live and update the snippet below</p>
         </div>
-        <button id="btnCopySnippet" type="button" class="btn-copy">
-          <span>Copy Embed Code</span>
+      </div>
+
+      <div class="control-row">
+        <div class="control-block control-block--mode">
+          <span class="control-label" id="modeLabel">Animation mode</span>
+          <div class="segmented" role="group" aria-labelledby="modeLabel">
+            <button type="button" data-mode="wave" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 12h3l2.2-5.4 3.8 10.8 2.6-7 2 3.6h5.4"></path>
+              </svg>
+              Chroma wave
+            </button>
+            <button type="button" data-mode="breathe" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <circle cx="12" cy="12" r="7.2" opacity="0.55"></circle>
+              </svg>
+              Hue breathe
+            </button>
+            <button type="button" data-mode="pulse" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 2 4.5 13.5H11l-1 8.5L19 10.5h-6.5L13 2Z"></path>
+              </svg>
+              Neon pulse
+            </button>
+          </div>
+        </div>
+
+        <div class="control-block control-block--pause">
+          <span class="control-label">Motion</span>
+          <button class="pause-btn" id="pauseBtn" type="button" aria-pressed="false">
+            <svg id="pauseIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M8 5v14M16 5v14"></path>
+            </svg>
+            <span id="pauseLabel">Pause</span>
+          </button>
+          <p class="motion-note" id="motionNote" hidden>Your system asks for reduced motion, so the divider starts paused. Press Resume to play it anyway.</p>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <div class="control-block">
+          <span class="control-label" id="radiusLabel">Corner radius</span>
+          <div class="segmented" role="group" aria-labelledby="radiusLabel">
+            <button type="button" data-radius="9999px" aria-pressed="true">Capsule</button>
+            <button type="button" data-radius="8px" aria-pressed="false">Smooth</button>
+            <button type="button" data-radius="3px" aria-pressed="false">Sharp</button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <span class="control-label" id="heightLabel">Stripe height</span>
+          <div class="segmented" role="group" aria-labelledby="heightLabel">
+            <button type="button" data-height="16px" aria-pressed="false">Slim</button>
+            <button type="button" data-height="22px" aria-pressed="true">Standard</button>
+            <button type="button" data-height="28px" aria-pressed="false">Bold</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <div class="control-block">
+          <div class="control-head">
+            <label for="speedRange">Cycle time</label>
+            <output id="speedVal" for="speedRange">4s</output>
+          </div>
+          <input id="speedRange" type="range" min="1" max="10" step="0.5" value="4" aria-describedby="speedHelp">
+          <span class="sr-only" id="speedHelp">Lower values make the colors travel faster.</span>
+        </div>
+
+        <div class="control-block">
+          <div class="control-head">
+            <label for="glowRange">Glow bloom</label>
+            <output id="glowVal" for="glowRange">65%</output>
+          </div>
+          <input id="glowRange" type="range" min="0" max="100" step="1" value="65">
+        </div>
+      </div>
+
+      <noscript>
+        <p class="noscript-note">The preview animates with CSS, but the controls need JavaScript. The default divider below still works.</p>
+      </noscript>
+    </section>
+
+    <section class="export-card" aria-labelledby="embedTitle">
+      <div class="embed-head">
+        <div class="embed-title">
+          <h2 id="embedTitle">Embed it</h2>
+          <p id="snippetMeta">Self-contained snippet &middot; updates live</p>
+        </div>
+        <button class="copy-btn" id="copyStandalone" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span data-copy-label>Copy snippet</span>
         </button>
       </div>
-      <p style="font-size: 13.5px; color: #94a3b8;">
-        Now integrated directly into <a href="css/shared-layout.min.css" style="color: #2dd4bf; text-decoration: underline;">css/shared-layout.min.css</a>. Paste this directly right before <code>&lt;footer id="heynuo-footer"&gt;</code> on any page:
+      <p class="export-note">
+        Paste this once before your footer. It carries its own CSS, pauses for reduced-motion visitors,
+        and has no dependencies. On Ruqyah pages the shared stylesheet already provides the base styles.
       </p>
-      <pre class="code-box"><code id="embedCodeSnippet">&lt;!-- Pre-Footer RGB Color-Changing Stripe Divider (1024×25) --&gt;
-&lt;div class="rgb-stripe-wrapper" role="separator" aria-label="Decorative RGB Stripe Divider"&gt;
-  &lt;div class="rgb-stripe-glow" aria-hidden="true"&gt;&lt;/div&gt;
-  &lt;div class="rgb-stripe-bar"&gt;&lt;/div&gt;
-&lt;/div&gt;</code></pre>
+      <pre class="code-box" aria-label="Self-contained RGB stripe embed code"><code id="embedCodeSnippet"></code></pre>
+
+      <details class="embed-details">
+        <summary>Using Ruqyah&rsquo;s shared stylesheet</summary>
+        <p>
+          The production copy lives in <code>css/shared-layout.min.css</code> and is already used before the
+          footer on <a href="end.html">end.html</a>. This shorter markup inherits those classes.
+        </p>
+        <pre class="code-box" aria-label="RGB stripe markup for Ruqyah pages"><code id="siteCodeSnippet"></code></pre>
+        <div class="embed-details-actions">
+          <button class="ghost-btn mini-copy" id="copySite" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span data-copy-label>Copy site markup</span>
+          </button>
+        </div>
+      </details>
+
+      <p class="sr-only" id="status" aria-live="polite"></p>
     </section>
+
+    <footer class="site-foot">
+      <span>Ruqyah &middot; Component Lab</span>
+      <nav aria-label="Footer links">
+        <a href="rgb-strip.html">RGB Strip Light</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="rss.xml">RSS</a>
+        <a href="end.html">The End</a>
+      </nav>
+    </footer>
   </main>
 
-  <!-- Site Footer for Standards & Navigation -->
-  <footer class="site-footer">
-    <span>&copy; Ruqyah &bull; Standalone RGB Stripe Component</span>
-    <nav aria-label="Footer links">
-      <a href="rgb-strip.html">RGB Strip Light</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="rss.xml">RSS</a>
-      <a href="end.html">The End</a>
-    </nav>
-  </footer>
-
   <script>
-    (function () {
+    (() => {
       'use strict';
 
-      const bar = document.getElementById('stripeBar');
-      const glow = document.getElementById('stripeGlow');
+      const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const DEFAULT_STATE = Object.freeze({
+        mode: 'wave',
+        radius: '9999px',
+        height: '22px',
+        speed: 4,
+        glow: 65,
+        paused: reduceMotionQuery.matches,
+        theme: 'dark'
+      });
 
-      // Mode Buttons
-      const btnWave = document.getElementById('btnModeWave');
-      const btnBreathe = document.getElementById('btnModeBreathe');
-      const btnComet = document.getElementById('btnModeComet');
-      const btnPause = document.getElementById('btnPause');
+      const state = { ...DEFAULT_STATE };
+      let motionApproved = false;
+      let previewTimer = 0;
+      let lastPreviewColor = '';
 
-      // Radius Buttons
-      const btnRadiusPill = document.getElementById('btnRadiusPill');
-      const btnRadiusSmooth = document.getElementById('btnRadiusSmooth');
-      const btnRadiusSharp = document.getElementById('btnRadiusSharp');
-
-      // Height Buttons
-      const btnHeightSlim = document.getElementById('btnHeightSlim');
-      const btnHeightStandard = document.getElementById('btnHeightStandard');
-      const btnHeightBold = document.getElementById('btnHeightBold');
-
-      // Sliders
+      const wrapper = document.getElementById('stripeWrapper');
+      const previewCanvas = document.getElementById('previewCanvas');
+      const previewMeta = document.getElementById('previewMeta');
+      const motionNote = document.getElementById('motionNote');
       const speedRange = document.getElementById('speedRange');
       const speedVal = document.getElementById('speedVal');
       const glowRange = document.getElementById('glowRange');
       const glowVal = document.getElementById('glowVal');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const pauseLabel = document.getElementById('pauseLabel');
+      const resetBtn = document.getElementById('resetBtn');
+      const embedCode = document.getElementById('embedCodeSnippet');
+      const siteCode = document.getElementById('siteCodeSnippet');
+      const snippetMeta = document.getElementById('snippetMeta');
+      const copyStandalone = document.getElementById('copyStandalone');
+      const copySite = document.getElementById('copySite');
+      const status = document.getElementById('status');
+      const modeButtons = Array.from(document.querySelectorAll('[data-mode]'));
+      const radiusButtons = Array.from(document.querySelectorAll('[data-radius]'));
+      const heightButtons = Array.from(document.querySelectorAll('[data-height]'));
+      const themeButtons = Array.from(document.querySelectorAll('[data-theme]'));
 
-      // Copy Button
-      const btnCopy = document.getElementById('btnCopySnippet');
-      const codeSnippet = document.getElementById('embedCodeSnippet');
+      const MODE_DETAILS = {
+        wave: { label: 'Chroma wave', cls: '' },
+        breathe: { label: 'Hue breathe', cls: 'mode-breathe' },
+        pulse: { label: 'Neon pulse', cls: 'mode-comet' }
+      };
 
-      let isPaused = false;
-
-      function clearModes() {
-        bar.classList.remove('mode-breathe', 'mode-comet');
-        glow.classList.remove('mode-breathe', 'mode-comet');
-        [btnWave, btnBreathe, btnComet].forEach(b => b.classList.remove('active'));
+      function formatSpeed(value) {
+        return `${Number.isInteger(value) ? value.toFixed(0) : value.toFixed(1)}s`;
       }
 
-      btnWave.addEventListener('click', () => {
-        clearModes();
-        btnWave.classList.add('active');
-      });
-
-      btnBreathe.addEventListener('click', () => {
-        clearModes();
-        bar.classList.add('mode-breathe');
-        glow.classList.add('mode-breathe');
-        btnBreathe.classList.add('active');
-      });
-
-      btnComet.addEventListener('click', () => {
-        clearModes();
-        bar.classList.add('mode-comet');
-        glow.classList.add('mode-comet');
-        btnComet.classList.add('active');
-      });
-
-      btnPause.addEventListener('click', () => {
-        isPaused = !isPaused;
-        bar.classList.toggle('is-paused', isPaused);
-        glow.classList.toggle('is-paused', isPaused);
-        btnPause.classList.toggle('active', isPaused);
-        btnPause.textContent = isPaused ? '▶ Resume' : '⏸ Pause';
-      });
-
-      // Corner Radii
-      function setRadius(r, btn) {
-        document.documentElement.style.setProperty('--rgb-stripe-radius', r);
-        [btnRadiusPill, btnRadiusSmooth, btnRadiusSharp].forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+      function currentMode() {
+        return MODE_DETAILS[state.mode] || MODE_DETAILS.wave;
       }
-      btnRadiusPill.addEventListener('click', () => setRadius('9999px', btnRadiusPill));
-      btnRadiusSmooth.addEventListener('click', () => setRadius('8px', btnRadiusSmooth));
-      btnRadiusSharp.addEventListener('click', () => setRadius('3px', btnRadiusSharp));
 
-      // Heights
-      function setHeight(h, btn) {
-        document.documentElement.style.setProperty('--rgb-stripe-height', h);
-        [btnHeightSlim, btnHeightStandard, btnHeightBold].forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+      function announce(message) {
+        status.textContent = '';
+        window.setTimeout(() => {
+          status.textContent = message;
+        }, 30);
       }
-      btnHeightSlim.addEventListener('click', () => setHeight('16px', btnHeightSlim));
-      btnHeightStandard.addEventListener('click', () => setHeight('22px', btnHeightStandard));
-      btnHeightBold.addEventListener('click', () => setHeight('28px', btnHeightBold));
 
-      // Speed Range
-      speedRange.addEventListener('input', (e) => {
-        const v = parseInt(e.target.value, 10);
-        const sec = (11 - v);
-        document.documentElement.style.setProperty('--rgb-flow-speed', `${sec}s`);
-        speedVal.textContent = `${sec}s`;
-      });
+      function updatePreviewMeta() {
+        previewMeta.textContent = `${currentMode().label} · ${state.paused ? 'paused' : `${formatSpeed(state.speed)} cycle`} · ${state.height}`;
+      }
 
-      // Glow Range
-      glowRange.addEventListener('input', (e) => {
-        const v = parseInt(e.target.value, 10);
-        const op = (v / 100).toFixed(2);
-        document.documentElement.style.setProperty('--rgb-glow-opacity', op);
-        glowVal.textContent = `${v}%`;
-      });
+      function updateButtons() {
+        modeButtons.forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.mode === state.mode));
+        });
 
-      // Copy Embed Code
-      btnCopy.addEventListener('click', () => {
-        const code = codeSnippet.textContent;
+        radiusButtons.forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.radius === state.radius));
+        });
+
+        heightButtons.forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.height === state.height));
+        });
+
+        themeButtons.forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.theme === state.theme));
+        });
+      }
+
+      function updatePauseControl() {
+        pauseBtn.setAttribute('aria-pressed', String(state.paused));
+        pauseLabel.textContent = state.paused ? 'Resume' : 'Pause';
+        pauseIcon.innerHTML = state.paused
+          ? '<path d="M8 5l11 7-11 7V5Z" fill="currentColor" stroke="none"></path>'
+          : '<path d="M8 5v14M16 5v14"></path>';
+        motionNote.hidden = !(reduceMotionQuery.matches && state.paused);
+      }
+
+      function applyState() {
+        wrapper.style.setProperty('--rgb-flow-speed', `${state.speed}s`);
+        wrapper.style.setProperty('--rgb-glow-opacity', (state.glow / 100).toFixed(2));
+        wrapper.style.setProperty('--rgb-stripe-height', state.height);
+        wrapper.style.setProperty('--rgb-stripe-radius', state.radius);
+        wrapper.classList.toggle('mode-breathe', state.mode === 'breathe');
+        wrapper.classList.toggle('mode-comet', state.mode === 'pulse');
+        wrapper.classList.toggle('is-paused', state.paused);
+        wrapper.classList.toggle('motion-approved', motionApproved);
+        previewCanvas.dataset.theme = state.theme;
+
+        speedVal.textContent = formatSpeed(state.speed);
+        speedRange.setAttribute('aria-valuetext', `${state.speed} second cycle`);
+        glowVal.textContent = `${state.glow}%`;
+        glowRange.setAttribute('aria-valuetext', `${state.glow} percent glow`);
+
+        updateButtons();
+        updatePauseControl();
+        updatePreviewMeta();
+        renderSnippets();
+      }
+
+      function buildStandaloneSnippet() {
+        const mode = state.mode;
+        const modeClass = mode === 'breathe' ? ' rgb-divider--breathe' : mode === 'pulse' ? ' rgb-divider--pulse' : '';
+        const pausedClass = state.paused ? ' is-paused' : '';
+        const approvedMotionClass = motionApproved ? ' is-motion-approved' : '';
+        const speed = `${state.speed}s`;
+        const glow = (state.glow / 100).toFixed(2);
+
+        return `<!-- Pre-footer RGB stripe divider -->
+<style>
+  .rgb-divider {
+    --flow: ${speed};
+    --glow: ${glow};
+    --height: ${state.height};
+    --radius: ${state.radius};
+    --spectrum: linear-gradient(90deg, #FF0055 0%, #FF5500 12%, #FFAA00 24%, #00E676 38%, #00D4FF 52%, #3B82F6 66%, #8B5CF6 80%, #FF00AA 92%, #FF0055 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 1024px;
+    margin: 3.5rem auto 1.5rem;
+    padding: 0 1rem;
+    box-sizing: border-box;
+  }
+
+  .rgb-divider *,
+  .rgb-divider *::before,
+  .rgb-divider *::after {
+    box-sizing: border-box;
+  }
+
+  .rgb-divider__glow {
+    position: absolute;
+    top: 50%;
+    left: 2.5rem;
+    right: 2.5rem;
+    height: var(--height);
+    border-radius: var(--radius);
+    transform: translateY(-50%);
+    opacity: var(--glow);
+    pointer-events: none;
+  }
+
+  .rgb-divider__glow::before,
+  .rgb-divider__bar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    background-image: var(--spectrum);
+    background-size: 50% 100%;
+    background-repeat: repeat-x;
+    animation: rgb-divider-flow var(--flow) linear infinite;
+    will-change: transform;
+  }
+
+  .rgb-divider__glow::before {
+    --blur: 18px;
+    filter: blur(var(--blur));
+  }
+
+  .rgb-divider__bar {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: var(--height);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background-image: var(--spectrum);
+    background-size: 100% 100%;
+    box-shadow:
+      0 6px 20px -2px rgba(0, 0, 0, 0.5),
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.7),
+      inset 0 -1.5px 2px rgba(0, 0, 0, 0.45);
+  }
+
+  .rgb-divider__bar::before {
+    z-index: 0;
+  }
+
+  .rgb-divider__bar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    height: 42%;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 100%);
+    pointer-events: none;
+  }
+
+  @keyframes rgb-divider-flow {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .rgb-divider--breathe .rgb-divider__bar::before,
+  .rgb-divider--breathe .rgb-divider__glow::before {
+    animation: rgb-divider-breathe calc(var(--flow) * 1.6) ease-in-out infinite alternate;
+  }
+
+  @keyframes rgb-divider-breathe {
+    from {
+      filter: blur(var(--blur, 0px)) hue-rotate(0deg) saturate(1.15);
+    }
+    to {
+      filter: blur(var(--blur, 0px)) hue-rotate(360deg) saturate(1.4);
+    }
+  }
+
+  .rgb-divider--pulse .rgb-divider__bar::before,
+  .rgb-divider--pulse .rgb-divider__glow::before {
+    animation:
+      rgb-divider-flow var(--flow) linear infinite,
+      rgb-divider-pulse calc(var(--flow) / 3) ease-in-out infinite alternate;
+  }
+
+  @keyframes rgb-divider-pulse {
+    from {
+      filter: blur(var(--blur, 0px)) brightness(1) saturate(1.05);
+    }
+    to {
+      filter: blur(var(--blur, 0px)) brightness(1.35) saturate(1.4);
+    }
+  }
+
+  .rgb-divider.is-paused .rgb-divider__bar::before,
+  .rgb-divider.is-paused .rgb-divider__glow::before {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rgb-divider:not(.is-motion-approved) .rgb-divider__bar::before,
+    .rgb-divider:not(.is-motion-approved) .rgb-divider__glow::before {
+      animation-play-state: paused;
+    }
+  }
+</style>
+<div class="rgb-divider${modeClass}${pausedClass}${approvedMotionClass}" role="separator" aria-label="Decorative RGB stripe divider">
+  <span class="rgb-divider__glow" aria-hidden="true"></span>
+  <span class="rgb-divider__bar"></span>
+</div>`;
+      }
+
+      function buildSiteSnippet() {
+        const modeClass = state.mode === 'breathe' ? ' mode-breathe' : state.mode === 'pulse' ? ' mode-pulse' : '';
+        const pauseStyle = state.paused ? ' style="animation-play-state: paused;"' : '';
+        return `<!-- Requires css/shared-layout.css (Ruqyah pages) -->
+<div class="rgb-stripe-wrapper${modeClass}"
+     style="--rgb-flow-speed: ${state.speed}s; --rgb-glow-opacity: ${(state.glow / 100).toFixed(2)}; --rgb-stripe-height: ${state.height}; --rgb-stripe-radius: ${state.radius}"
+     role="separator" aria-label="Decorative RGB stripe divider">
+  <div class="rgb-stripe-glow" aria-hidden="true"${pauseStyle}></div>
+  <div class="rgb-stripe-bar"${pauseStyle}></div>
+</div>`;
+      }
+
+      function renderSnippets() {
+        const standalone = buildStandaloneSnippet();
+        const site = buildSiteSnippet();
+        embedCode.textContent = standalone;
+        siteCode.textContent = site;
+        snippetMeta.textContent = `Self-contained snippet · ${standalone.split('\n').length} lines · updates live`;
+      }
+
+      function copyText(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(code).then(() => {
-            btnCopy.innerHTML = '<span>✓ Copied!</span>';
-            setTimeout(() => {
-              btnCopy.innerHTML = '<span>Copy Embed Code</span>';
-            }, 2000);
-          }).catch(() => {});
+          return navigator.clipboard.writeText(text)
+            .then(() => true)
+            .catch(() => fallbackCopy(text));
         }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        try {
+          const field = document.createElement('textarea');
+          field.value = text;
+          field.setAttribute('readonly', '');
+          field.style.position = 'fixed';
+          field.style.top = '-1000px';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          field.setSelectionRange(0, field.value.length);
+          const copied = document.execCommand('copy');
+          field.remove();
+          return copied;
+        } catch (error) {
+          return false;
+        }
+      }
+
+      function setCopyState(button, stateName, label) {
+        button.dataset.state = stateName;
+        const labelNode = button.querySelector('[data-copy-label]');
+        if (labelNode) labelNode.textContent = label;
+        window.clearTimeout(button.copyTimer);
+        button.copyTimer = window.setTimeout(() => {
+          delete button.dataset.state;
+          if (labelNode) {
+            labelNode.textContent = button === copyStandalone ? 'Copy snippet' : 'Copy site markup';
+          }
+        }, 2200);
+      }
+
+      function wireCopy(button, getText, successMessage) {
+        button.addEventListener('click', async () => {
+          const copied = await copyText(getText());
+          if (copied) {
+            setCopyState(button, 'copied', 'Copied');
+            announce(successMessage);
+          } else {
+            setCopyState(button, 'failed', 'Select & copy');
+            announce('Copying was blocked by the browser. Select the code and copy it manually.');
+          }
+        });
+      }
+
+      modeButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          if (!MODE_DETAILS[button.dataset.mode]) return;
+          state.mode = button.dataset.mode;
+          applyState();
+          announce(`${currentMode().label} selected.`);
+        });
       });
+
+      radiusButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          state.radius = button.dataset.radius;
+          applyState();
+        });
+      });
+
+      heightButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          state.height = button.dataset.height;
+          applyState();
+        });
+      });
+
+      themeButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          state.theme = button.dataset.theme;
+          applyState();
+          announce(`Preview switched to ${state.theme === 'dark' ? 'dark' : 'light'} background.`);
+        });
+      });
+
+      speedRange.addEventListener('input', () => {
+        state.speed = parseFloat(speedRange.value);
+        applyState();
+      });
+
+      glowRange.addEventListener('input', () => {
+        state.glow = parseInt(glowRange.value, 10);
+        applyState();
+      });
+
+      pauseBtn.addEventListener('click', () => {
+        state.paused = !state.paused;
+        if (!state.paused) motionApproved = true;
+        applyState();
+        announce(state.paused ? 'Divider animation paused.' : 'Divider animation resumed.');
+      });
+
+      resetBtn.addEventListener('click', () => {
+        Object.assign(state, DEFAULT_STATE);
+        state.paused = reduceMotionQuery.matches;
+        motionApproved = false;
+        applyState();
+        announce('Divider settings reset.');
+      });
+
+      reduceMotionQuery.addEventListener?.('change', (event) => {
+        state.paused = event.matches;
+        motionApproved = false;
+        applyState();
+        announce(event.matches ? 'Motion paused to respect your system setting.' : 'Motion restored.');
+      });
+
+      wireCopy(copyStandalone, buildStandaloneSnippet, 'Self-contained RGB stripe snippet copied.');
+      wireCopy(copySite, buildSiteSnippet, 'Ruqyah page markup copied.');
+
+      // A tiny color probe keeps the caption honest about what is on screen.
+      function samplePreview() {
+        const bar = wrapper.querySelector('.rgb-stripe-bar');
+        if (!bar) return;
+        const styles = window.getComputedStyle(bar);
+        const color = styles.borderTopColor;
+        if (color && color !== lastPreviewColor) {
+          lastPreviewColor = color;
+        }
+        previewTimer = window.setTimeout(samplePreview, 1000);
+      }
+
+      applyState();
+      samplePreview();
     })();
   </script>
 </body>

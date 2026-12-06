@@ -12,6 +12,7 @@ const mediaScript = fs.readFileSync(
 const sharedLayoutScript = fs.readFileSync(path.join(__dirname, '..', 'js', 'shared-layout.js'), 'utf8');
 const globalScript = fs.readFileSync(path.join(__dirname, '..', 'js', 'script.js'), 'utf8');
 const quranPageScript = fs.readFileSync(path.join(__dirname, '..', 'js', 'quran-page.js'), 'utf8');
+const homeHtml = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const quranHtml = fs.readFileSync(path.join(__dirname, '..', 'quran.html'), 'utf8');
 const verseHtml = fs.readFileSync(path.join(__dirname, '..', 'quran-verses.html'), 'utf8');
 const remixHtml = fs.readFileSync(path.join(__dirname, '..', 'Byealtareremix.html'), 'utf8');
@@ -22,6 +23,13 @@ const sharedLayoutMinCss = fs.readFileSync(path.join(__dirname, '..', 'css', 'sh
 test('the initial Qur’an document does not duplicate all directory cards', () => {
   const staticCardCount = (quranHtml.match(/class="surah-card(?:\s|")/g) || []).length;
   assert.equal(staticCardCount, 0);
+});
+
+test('the homepage preloads its LCP poster at high priority', () => {
+  const preload = homeHtml.match(/<link\b(?=[^>]*\brel="preload")(?=[^>]*\bas="image")(?=[^>]*\bhref="assets\/posters\/featured\.jpg\.svg")[^>]*>/);
+  assert.ok(preload, 'the featured video poster should be preloaded');
+  assert.match(preload[0], /\bfetchpriority="high"/);
+  assert.match(homeHtml, /poster="assets\/posters\/featured\.jpg\.svg"/);
 });
 
 test('the Quran reader slash shortcut focuses Surah search instead of opening the global palette', () => {
@@ -253,16 +261,25 @@ test('the hidden PDF iframe is marked for explicit loading', () => {
   assert.doesNotMatch(iframe[0], /\ssrc=/);
 });
 
-function createMediaHarness({ onDemand = false, bounds = { top: 0, bottom: 0, width: 0, height: 0 } } = {}) {
+function createMediaHarness({
+  onDemand = false,
+  hidden = false,
+  inertAncestor = false,
+  bounds = { top: 0, bottom: 0, width: 0, height: 0 }
+} = {}) {
   const timers = [];
   const iframe = {
     dataset: {
       mediaSrc: 'assets/pdf/archive.pdf',
       mediaOnDemand: onDemand ? '' : undefined
     },
+    hidden,
     loadCount: 0,
     hasAttribute(name) {
       return name === 'data-media-src' || (onDemand && name === 'data-media-on-demand');
+    },
+    closest() {
+      return hidden || inertAncestor ? this : null;
     },
     querySelectorAll() {
       return [];
@@ -292,19 +309,69 @@ function createMediaHarness({ onDemand = false, bounds = { top: 0, bottom: 0, wi
       return [];
     }
   };
+  let observerCallback;
+  let observerInstance;
+  const unobserved = [];
   class IntersectionObserver {
     constructor(callback) {
       this.callback = callback;
+      observerCallback = callback;
+      observerInstance = this;
     }
 
     observe() {}
+
+    unobserve(media) {
+      unobserved.push(media);
+    }
   }
   window.IntersectionObserver = IntersectionObserver;
 
   vm.runInNewContext(mediaScript, { window, document, IntersectionObserver });
 
-  return { timers, iframe, window };
+  return {
+    timers,
+    iframe,
+    window,
+    unobserved,
+    notifyIntersection(isIntersecting = true) {
+      observerCallback([{ target: iframe, isIntersecting }], observerInstance);
+    }
+  };
 }
+
+test('IntersectionObserver does not load hidden, inert, or zero-size media', () => {
+  const hidden = createMediaHarness({
+    hidden: true,
+    bounds: { top: 0, bottom: 500, width: 800, height: 500 }
+  });
+  const inert = createMediaHarness({
+    inertAncestor: true,
+    bounds: { top: 0, bottom: 500, width: 800, height: 500 }
+  });
+  const zeroSize = createMediaHarness();
+
+  hidden.notifyIntersection();
+  inert.notifyIntersection();
+  zeroSize.notifyIntersection();
+
+  for (const { iframe } of [hidden, inert, zeroSize]) {
+    assert.equal(iframe.loadCount, 0);
+    assert.equal(iframe.src, undefined);
+  }
+});
+
+test('IntersectionObserver loads visible media when it enters the viewport', () => {
+  const harness = createMediaHarness({
+    bounds: { top: 0, bottom: 500, width: 800, height: 500 }
+  });
+
+  harness.notifyIntersection();
+
+  assert.equal(harness.iframe.src, 'https://media.example.test/assets/pdf/archive.pdf');
+  assert.equal(harness.iframe.loadCount, 1);
+  assert.deepEqual(harness.unobserved, [harness.iframe]);
+});
 
 test('hidden zero-size media stays unloaded when the observer fallback runs', () => {
   const { timers, iframe } = createMediaHarness();
@@ -375,6 +442,37 @@ test('Tawakkul includes visible keyboard focus and compact mobile stage sizing',
   assert.match(tawakkulHtml, /#stage-wrapper\.ratio-16-9/);
   assert.match(tawakkulHtml, /#subtitle-bar/);
   assert.match(tawakkulHtml, /captions-hidden/);
+});
+
+test('Tawakkul keeps playback motion out of layout and pauses hidden scene animation', () => {
+  const root = path.join(__dirname, '..');
+  const tawakkulHtml = fs.readFileSync(path.join(root, 'Tawakkul.html'), 'utf8');
+  const upgradeJs = fs.readFileSync(path.join(root, 'tawakkul-upgrade.js'), 'utf8');
+  const progressFill = tawakkulHtml.match(/\.scene-progress-segment::after\s*\{(?<rules>[^}]+)\}/);
+  const drawDust = upgradeJs.match(/function drawDust\(e, n\)\s*\{[\s\S]*?\n  \}/)?.[0];
+
+  assert.ok(progressFill, 'scene progress fill should have a dedicated rule');
+  assert.match(progressFill.groups.rules, /transform:\s*scaleX\(/);
+  assert.doesNotMatch(progressFill.groups.rules, /transition:\s*width/);
+  assert.match(tawakkulHtml, /\.scene:not\(\.active\)\s*\*\s*\{\s*animation-play-state:\s*paused/);
+  assert.doesNotMatch(tawakkulHtml, /\.scene\s*\{[^}]*will-change:\s*transform,\s*opacity,\s*filter/s);
+  assert.match(tawakkulHtml, /\.scene\.active\s+\.camera-rig\s*\{\s*will-change:\s*transform/);
+  assert.match(upgradeJs, /ResizeObserver/);
+  assert.ok(drawDust, 'ambient dust drawing function should exist');
+  assert.doesNotMatch(drawDust, /stage\.client(?:Width|Height)/,
+    'dust drawing should not force a layout read on every frame');
+});
+
+test('Tawakkul keeps touch controls large and safe-area aware on phones', () => {
+  const tawakkulHtml = fs.readFileSync(path.join(__dirname, '..', 'Tawakkul.html'), 'utf8');
+  const coarsePointerRules = [...tawakkulHtml.matchAll(/@media\s*\(pointer:\s*coarse\)\s*\{([\s\S]*?)\n\s*\}/g)]
+    .map((match) => match[1]);
+
+  assert.ok(coarsePointerRules.some((rules) =>
+    /#controls\s+\.btn[\s\S]*?min-height:\s*44px/.test(rules)
+  ), 'touch playback buttons should retain 44px targets after responsive overrides');
+  assert.match(tawakkulHtml, /#controls\s*\{\s*top:\s*auto;\s*bottom:\s*calc\(8px\s*\+\s*env\(safe-area-inset-bottom/);
+  assert.match(tawakkulHtml, /@media\s*\(max-height:\s*500px\)\s*and\s*\(max-width:\s*900px\)/);
 });
 
 test('Tawakkul loads the public R2 MP3 and keeps a bundled local fallback', () => {

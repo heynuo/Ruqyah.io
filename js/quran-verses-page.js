@@ -1,6 +1,14 @@
     (function () {
       'use strict';
 
+      function singleKeyShortcutsEnabled() {
+        try {
+          return localStorage.getItem('heynuo_shortcuts_enabled') !== 'false';
+        } catch (error) {
+          return true;
+        }
+      }
+
       // 1. Audio Engine State
       let audio = null;
       let isPlaying = false;
@@ -25,6 +33,7 @@
       const playerCurrentTime = document.getElementById('playerCurrentTime');
       const playerTotalTime = document.getElementById('playerTotalTime');
       const playerProgressFill = document.getElementById('playerProgressFill');
+      const playerBufferedFill = document.getElementById('playerBufferedFill');
       const playerScrubBar = document.getElementById('playerScrubBar');
       const speedCycleBtn = document.getElementById('speedCycleBtn');
       const speedValLabel = document.getElementById('speedValLabel');
@@ -54,6 +63,17 @@
         return `${mins}:${secs}`;
       }
 
+      // Keep the seek bar's ARIA state in sync with the audio element so
+      // screen-reader and keyboard users can perceive playback position.
+      function updateScrubberAria(currentTime, duration) {
+        if (!playerScrubBar) return;
+        const pct = duration && isFinite(duration)
+          ? Math.round((currentTime / duration) * 100)
+          : 0;
+        playerScrubBar.setAttribute('aria-valuenow', String(Math.max(0, Math.min(100, pct))));
+        playerScrubBar.setAttribute('aria-valuetext', `${formatTime(currentTime)} of ${formatTime(duration)}`);
+      }
+
       function getEveryAyahUrl(surah, ayah) {
         const sPad = String(surah).padStart(3, '0');
         const aPad = String(ayah).padStart(3, '0');
@@ -69,6 +89,7 @@
             const pct = (audio.currentTime / audio.duration) * 100;
             if (playerProgressFill) playerProgressFill.style.width = pct + '%';
             if (playerCurrentTime) playerCurrentTime.textContent = formatTime(audio.currentTime);
+            updateScrubberAria(audio.currentTime, audio.duration);
           }
         });
 
@@ -76,6 +97,15 @@
           if (playerTotalTime && audio.duration) {
             playerTotalTime.textContent = formatTime(audio.duration);
           }
+          updateScrubberAria(audio.currentTime || 0, audio.duration || 0);
+        });
+
+        // Show how much of the current recitation has been downloaded.
+        audio.addEventListener('progress', () => {
+          if (!playerBufferedFill || !audio.buffered || !audio.buffered.length || !audio.duration) return;
+          const bufferedEnd = audio.buffered.end(audio.buffered.length - 1);
+          const pct = Math.min(100, (bufferedEnd / audio.duration) * 100);
+          playerBufferedFill.style.width = pct + '%';
         });
 
         audio.addEventListener('play', () => {
@@ -140,6 +170,13 @@
         audioFallbackAttempted = false;
         audio.src = getEveryAyahUrl(currentPlayingSurah, currentAyah);
         audio.playbackRate = currentSpeed;
+
+        // Reset the timeline for the new recitation.
+        if (playerProgressFill) playerProgressFill.style.width = '0%';
+        if (playerBufferedFill) playerBufferedFill.style.width = '0%';
+        if (playerCurrentTime) playerCurrentTime.textContent = '00:00';
+        if (playerTotalTime) playerTotalTime.textContent = '00:00';
+        updateScrubberAria(0, 0);
 
         if (playerTrackTitle) {
           playerTrackTitle.textContent = `${currentPlaybackTitle} (Ayah ${currentAyah})`;
@@ -209,7 +246,7 @@
         }
         if (playerMainPlayBtn) {
           playerMainPlayBtn.setAttribute('aria-pressed', String(isPlaying));
-          playerMainPlayBtn.setAttribute('aria-label', isPlaying ? 'Pause recitation' : 'Play or pause recitation');
+          playerMainPlayBtn.setAttribute('aria-label', isPlaying ? 'Pause recitation (Space)' : 'Play or pause recitation (Space)');
         }
         document.querySelectorAll('.play-card-btn').forEach(btn => {
           const card = btn.closest('.verse-article');
@@ -300,17 +337,73 @@
       prevAyahBtn?.addEventListener('click', advanceToPrevCard);
       nextAyahBtn?.addEventListener('click', advanceToNextCard);
 
-      playerScrubBar?.addEventListener('click', (e) => {
-        if (!audio || !audio.duration) return;
+      // Seek bar: pointer drag (with capture) plus full keyboard support.
+      let isScrubbing = false;
+      function seekFromPointer(e) {
+        if (!audio || !audio.duration || !playerScrubBar) return;
         const rect = playerScrubBar.getBoundingClientRect();
+        if (!rect.width) return;
         const pos = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        audio.currentTime = audio.duration * pos;
+        const targetTime = audio.duration * pos;
+        audio.currentTime = targetTime;
+        if (playerProgressFill) playerProgressFill.style.width = (pos * 100) + '%';
+        if (playerCurrentTime) playerCurrentTime.textContent = formatTime(targetTime);
+        updateScrubberAria(targetTime, audio.duration);
+      }
+
+      playerScrubBar?.addEventListener('pointerdown', (e) => {
+        if (!audio || !audio.duration) return;
+        isScrubbing = true;
+        try { playerScrubBar.setPointerCapture(e.pointerId); } catch (_) { }
+        seekFromPointer(e);
+        e.preventDefault();
+      });
+      playerScrubBar?.addEventListener('pointermove', (e) => {
+        if (isScrubbing) seekFromPointer(e);
+      });
+      const finishScrub = (e) => {
+        if (!isScrubbing) return;
+        isScrubbing = false;
+        try { playerScrubBar?.releasePointerCapture(e.pointerId); } catch (_) { }
+      };
+      playerScrubBar?.addEventListener('pointerup', finishScrub);
+      playerScrubBar?.addEventListener('pointercancel', finishScrub);
+
+      playerScrubBar?.addEventListener('keydown', (e) => {
+        if (!audio || !audio.duration) return;
+        const step = e.shiftKey ? 15 : 5;
+        let next = null;
+        switch (e.key) {
+          case 'ArrowLeft':
+          case 'ArrowDown':
+            next = audio.currentTime - step;
+            break;
+          case 'ArrowRight':
+          case 'ArrowUp':
+            next = audio.currentTime + step;
+            break;
+          case 'Home':
+            next = 0;
+            break;
+          case 'End':
+            next = audio.duration;
+            break;
+          default:
+            return;
+        }
+        e.preventDefault();
+        next = Math.max(0, Math.min(audio.duration, next));
+        audio.currentTime = next;
+        if (playerProgressFill) playerProgressFill.style.width = (next / audio.duration) * 100 + '%';
+        if (playerCurrentTime) playerCurrentTime.textContent = formatTime(next);
+        updateScrubberAria(next, audio.duration);
       });
 
       speedCycleBtn?.addEventListener('click', () => {
         const nextIdx = (speeds.indexOf(currentSpeed) + 1) % speeds.length;
         currentSpeed = speeds[nextIdx];
         if (speedValLabel) speedValLabel.textContent = currentSpeed + 'x';
+        speedCycleBtn?.setAttribute('aria-label', `Playback speed: ${currentSpeed}x`);
         if (audio) audio.playbackRate = currentSpeed;
       });
 
@@ -318,12 +411,14 @@
         isLooping = !isLooping;
         repeatToggleBtn.classList.toggle('text-primary', isLooping);
         repeatToggleBtn.classList.toggle('bg-surface-container-low', isLooping);
+        repeatToggleBtn.setAttribute('aria-pressed', String(isLooping));
       });
 
       let lastVolume = 1.0;
       volumeToggleBtn?.addEventListener('click', () => {
         if (!audio) return;
-        if (audio.muted || audio.volume === 0) {
+        const isMuted = audio.muted || audio.volume === 0;
+        if (isMuted) {
           audio.muted = false;
           audio.volume = lastVolume || 1.0;
           if (volumeIcon) volumeIcon.textContent = 'volume_up';
@@ -332,6 +427,9 @@
           audio.muted = true;
           if (volumeIcon) volumeIcon.textContent = 'volume_off';
         }
+        // Stable toggle label: "pressed" means audio is muted. isMuted is the
+        // state before the click, so the resulting state is its inverse.
+        volumeToggleBtn?.setAttribute('aria-pressed', String(!isMuted));
       });
 
       // 2. Render ALL 108 Master Verses & Top 10 Bonus items
@@ -968,6 +1066,18 @@
       const categoryTabBtns = document.querySelectorAll('.category-tab-btn');
       let activeCategory = 'all';
 
+      // innerText forces a layout for every card on every keystroke. The verse
+      // text is static, so cache a lowercase textContent snapshot instead.
+      const filterTextCache = new WeakMap();
+      const getFilterText = (element) => {
+        let text = filterTextCache.get(element);
+        if (text === undefined) {
+          text = (element.textContent || '').toLowerCase();
+          filterTextCache.set(element, text);
+        }
+        return text;
+      };
+
       function applyFilter() {
         if ((currentView === 'cards' && !cardsRendered) || (currentView === 'table' && !tableRendered)) return;
 
@@ -1019,7 +1129,7 @@
         }
 
         articles.forEach(card => {
-          const cardText = card.innerText.toLowerCase();
+          const cardText = getFilterText(card);
           const cardCat = (card.getAttribute('data-category') || '').toLowerCase();
           const surah = card.getAttribute('data-surah');
           const ref = (card.getAttribute('data-ayah') || '').trim();
@@ -1030,7 +1140,7 @@
         });
 
         rows.forEach(row => {
-          const rowText = row.innerText.toLowerCase();
+          const rowText = getFilterText(row);
           const rowCat = (row.getAttribute('data-category') || '').toLowerCase();
           const surah = row.getAttribute('data-surah');
           const ref = (row.getAttribute('data-ayah') || '').trim();
@@ -1039,6 +1149,7 @@
 
           const matches = itemMatches(rowText, rowCat, surah, ref);
           row.style.display = matches ? '' : 'none';
+          if (matches) visibleCount++;
           if (!matches && drawer) {
             drawer.classList.add('hidden');
           }
@@ -1048,7 +1159,11 @@
         if (emptyFilterState) emptyFilterState.classList.toggle('hidden', visibleCount > 0);
       }
 
-      corpusSearchInput?.addEventListener('input', applyFilter);
+      let filterInputTimer = null;
+      corpusSearchInput?.addEventListener('input', () => {
+        clearTimeout(filterInputTimer);
+        filterInputTimer = setTimeout(applyFilter, 120);
+      });
 
       categoryTabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1133,12 +1248,26 @@
       const pdfViewerModal = document.getElementById('pdfViewerModal');
       const openPdfViewerBtn = document.getElementById('openPdfViewerBtn');
       const closePdfModalBtn = document.getElementById('closePdfModalBtn');
+      let pdfModalOpen = false;
+      let pdfPreviousBodyOverflow = '';
 
       function togglePdfModal(open) {
         if (!pdfViewerModal) return;
+        if (open && !pdfModalOpen) {
+          pdfPreviousBodyOverflow = document.body.style.overflow;
+        }
         pdfViewerModal.classList.toggle('hidden', !open);
         pdfViewerModal.hidden = !open;
-        document.body.style.overflow = open ? 'hidden' : '';
+        pdfViewerModal.setAttribute('aria-hidden', String(!open));
+        if (open) {
+          pdfModalOpen = true;
+          document.body.style.overflow = 'hidden';
+        } else if (pdfModalOpen) {
+          // Only release the lock this modal took, so closing it cannot
+          // unlock the page while the Command Palette is still open.
+          pdfModalOpen = false;
+          document.body.style.overflow = pdfPreviousBodyOverflow || '';
+        }
       }
 
       openPdfViewerBtn?.addEventListener('click', () => {
@@ -1226,15 +1355,11 @@
           return;
         }
 
-        if (e.key === '?') {
-          if (shortcutsModal) {
-            const isVisible = shortcutsModal.getAttribute('aria-hidden') === 'false';
-            setShortcutsModalVisible(!isVisible);
-          }
-          return;
-        }
+        // The shared controller in js/script.js owns the "?" shortcut so it
+        // is not toggled twice (opened then immediately closed) on this page.
 
         if (e.code === 'Space') {
+          if (!singleKeyShortcutsEnabled()) return;
           e.preventDefault();
           togglePlayPause();
           return;

@@ -59,6 +59,12 @@
       :root { --app-viewport-height: 100dvh; }
     }
 
+    html {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior: none;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -93,6 +99,7 @@
       width: 100vw;
       height: var(--app-viewport-height);
       overflow: hidden;
+      overscroll-behavior: none;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -105,7 +112,7 @@
       width: min(104vh, 104vw);
       height: min(104vh, 104vw);
       border-radius: 50%;
-      filter: blur(108px);
+      filter: blur(clamp(36px, 8vw, 108px));
       opacity: 0.58;
       pointer-events: none;
       z-index: 1;
@@ -150,16 +157,25 @@
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
-    .btn:hover {
-      background: #30374a;
-      border-color: rgba(255, 255, 255, 0.3);
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover {
+        background: #30374a;
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+    }
+
+    .btn:active {
+      transform: scale(0.97);
     }
 
     .btn:focus-visible,
@@ -188,8 +204,9 @@
       width: 2.5px;
       background: #60a5fa;
       border-radius: 2px;
-      height: 25%;
-      transition: height 0.1s ease;
+      height: 100%;
+      transform: scaleY(0.2);
+      transform-origin: center bottom;
     }
 
     #controls.playing .control-eq .eq-bar:nth-child(1) {
@@ -209,15 +226,8 @@
     }
 
     @keyframes eqBounce {
-      0% {
-        height: 20%;
-        background: #60a5fa;
-      }
-
-      100% {
-        height: 100%;
-        background: #93c5fd;
-      }
+      from { transform: scaleY(0.2); }
+      to { transform: scaleY(1); }
     }
 
     #scrubber {
@@ -263,14 +273,19 @@
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(147, 197, 253, 0.3);
       text-decoration: none;
-      transition: all 0.2s ease;
+      transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
-    .back-to-archive:hover {
-      background: #1e3a8a;
-      color: #fff;
-      border-color: rgba(147, 197, 253, 0.7);
-      transform: translateY(-1px);
+    @media (hover: hover) and (pointer: fine) {
+      .back-to-archive:hover {
+        background: #1e3a8a;
+        color: #fff;
+        border-color: rgba(147, 197, 253, 0.7);
+        transform: translateY(-1px);
+      }
     }
 
     body.is-embedded .back-to-archive {
@@ -397,7 +412,6 @@
       overflow: hidden;
       box-shadow: 0 35px 105px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.1);
       perspective: 1150px;
-      transition: width 0.35s ease, height 0.35s ease;
       z-index: 2;
     }
 
@@ -448,11 +462,15 @@
       align-items: center;
       justify-content: center;
       transform-style: preserve-3d;
-      will-change: transform, opacity, filter;
     }
 
     .scene.active {
       opacity: 1;
+      will-change: opacity;
+    }
+
+    .scene:not(.active) * {
+      animation-play-state: paused !important;
     }
 
     .camera-rig {
@@ -463,6 +481,9 @@
       align-items: center;
       justify-content: center;
       transform-style: preserve-3d;
+    }
+
+    .scene.active .camera-rig {
       will-change: transform;
     }
 
@@ -674,7 +695,9 @@
       border-radius: 16px;
       padding: 18px 24px;
       box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
-      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+      transition: background-color 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+        color 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+        box-shadow 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
     }
 
     .gcal-event-block.done {
@@ -712,7 +735,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: all 0.25s ease;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
     }
 
     .check-svg {
@@ -937,7 +960,7 @@
       gap: 18px;
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
       z-index: 30;
-      transition: all 0.3s ease;
+      transition: opacity 0.3s ease;
     }
 
     .alttab-card {
@@ -951,7 +974,8 @@
       justify-content: space-between;
       position: relative;
       overflow: hidden;
-      transition: all 0.28s ease;
+      transition: border-color 0.28s ease, box-shadow 0.28s ease,
+        transform 0.28s ease;
     }
 
     .alttab-card.focused {
@@ -2080,17 +2104,12 @@
     }
 
     .scene.active {
-      animation: sceneReveal 0.68s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+      animation: sceneReveal 0.52s cubic-bezier(0.2, 0.75, 0.25, 1) both;
     }
 
     @keyframes sceneReveal {
-      from {
-        filter: blur(5px);
-      }
-
-      to {
-        filter: blur(0);
-      }
+      from { opacity: 0.7; }
+      to { opacity: 1; }
     }
 
     #scene-progress {
@@ -2116,12 +2135,13 @@
     .scene-progress-segment::after {
       content: "";
       display: block;
-      width: var(--segment-progress, 0%);
+      width: 100%;
       height: 100%;
       border-radius: inherit;
       background: rgb(var(--scene-accent));
       box-shadow: 0 0 10px rgba(var(--scene-accent), 0.8);
-      transition: width 70ms linear;
+      transform: scaleX(var(--segment-progress, 0));
+      transform-origin: left center;
     }
 
     #opening-title {
@@ -2242,8 +2262,10 @@
       box-shadow: 0 5px 18px rgba(202, 169, 93, 0.22);
     }
 
-    .btn.primary:hover {
-      background: linear-gradient(135deg, #fff0b7, #d8b868);
+    @media (hover: hover) and (pointer: fine) {
+      .btn.primary:hover {
+        background: linear-gradient(135deg, #fff0b7, #d8b868);
+      }
     }
 
     #captions-btn[aria-pressed="true"] {
@@ -2368,13 +2390,13 @@
       }
 
       .back-to-archive {
-        top: 7px;
+        top: calc(8px + env(safe-area-inset-top, 0px));
         bottom: auto;
       }
 
       #controls {
         top: auto;
-        bottom: 7px;
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
       }
     }
 
@@ -2448,6 +2470,19 @@
       body.is-embedded #controls #scrubber {
         flex: 1 1 auto;
         min-width: 48px;
+      }
+    }
+
+    @media (pointer: coarse) {
+      body:not(.is-embedded) #controls .btn,
+      body:not(.is-embedded) .back-to-archive {
+        min-width: 44px;
+        min-height: 44px;
+      }
+
+      body:not(.is-embedded) #controls #scrubber {
+        height: 44px;
+        touch-action: pan-x;
       }
     }
 
@@ -3053,6 +3088,8 @@
     let isPlaying = false;
     let currentTime = 0;
     let lastSceneIdx = -1;
+    let lastSubtitleIdx = -1;
+    let lastTimeLabel = '';
     let useSynthClock = false;
     let synthStart = 0;
     let lastTypedTick = 0;
@@ -3286,12 +3323,14 @@
     const scenes = Array.from(document.querySelectorAll('.scene'));
 
     function activateScene(idx) {
-      if (idx !== lastSceneIdx) {
-        if (lastSceneIdx !== -1) playWhoosh();
-        lastSceneIdx = idx;
-        setSceneMood(idx);
+      if (idx === lastSceneIdx) return;
+      if (lastSceneIdx !== -1) {
+        scenes[lastSceneIdx]?.classList.remove('active');
+        playWhoosh();
       }
-      scenes.forEach((s, i) => s.classList.toggle('active', i === idx));
+      scenes[idx]?.classList.add('active');
+      lastSceneIdx = idx;
+      setSceneMood(idx);
     }
 
     const sceneAccents = [
@@ -3319,10 +3358,13 @@
       if (sceneIdx < 0) sceneIdx = scenes.length - 1;
       const start = sceneIdx === 0 ? 0 : CUTS[sceneIdx - 1];
       const end = sceneIdx < CUTS.length ? CUTS[sceneIdx] : BASE_DURATION;
-      const progress = clamp((t - start) / (end - start)) * 100;
+      const progress = clamp((t - start) / (end - start));
       progressSegments.forEach((segment, idx) => {
-        const value = idx < sceneIdx ? 100 : idx === sceneIdx ? progress : 0;
-        segment.style.setProperty('--segment-progress', `${value}%`);
+        const value = idx < sceneIdx ? 1 : idx === sceneIdx ? progress : 0;
+        const serialized = value.toFixed(4);
+        if (segment.dataset.progress === serialized) return;
+        segment.dataset.progress = serialized;
+        segment.style.setProperty('--segment-progress', serialized);
       });
     }
 
@@ -3333,27 +3375,6 @@
       const opacity = Math.min(fadeIn, fadeOut);
       openingTitle.style.opacity = String(opacity);
       openingTitle.style.transform = `translate(-50%, ${((1 - opacity) * 12).toFixed(1)}px) scale(${(0.97 + opacity * 0.03).toFixed(3)})`;
-    }
-
-    function applyTransition(t) {
-      if (prefersReducedMotion) {
-        scenes.forEach((scene) => {
-          scene.style.filter = '';
-          scene.style.opacity = '';
-        });
-        return;
-      }
-      const d = Math.min(...CUTS.map(c => Math.abs(t - c)));
-      const k = clamp(1 - d / 0.26);
-      scenes.forEach((sc, i) => {
-        if (i === lastSceneIdx && k > 0) {
-          sc.style.filter = `blur(${(k * k * 8).toFixed(2)}px) brightness(${(1 + k * 0.55).toFixed(2)})`;
-          sc.style.opacity = (1 - k * 0.5).toFixed(2);
-        } else {
-          sc.style.filter = '';
-          sc.style.opacity = '';
-        }
-      });
     }
 
     const grainEl = document.querySelector('.texture-grain');
@@ -3367,17 +3388,28 @@
 
     function renderFrame(realT) {
       scrubber.value = realT;
-      timeDisplay.textContent = `${formatTime(realT)} / ${formatTime(TOTAL_DURATION)}`;
+      const timeLabel = `${formatTime(realT)} / ${formatTime(TOTAL_DURATION)}`;
+      if (timeLabel !== lastTimeLabel) {
+        timeDisplay.textContent = timeLabel;
+        lastTimeLabel = timeLabel;
+      }
 
       const t = realT * (BASE_DURATION / TOTAL_DURATION);
       updateSceneProgress(t);
       updateOpeningTitle(t);
 
       const subtitleTime = t + 0.000001;
-      const sub = subtitles.find((s, i) => subtitleTime >= s.start && (subtitleTime < s.end || i === subtitles.length - 1)) || subtitles[subtitles.length - 1];
-      document.getElementById('sub-hindi').textContent = sub.hindi;
-      document.getElementById('sub-urdu').textContent = sub.urdu;
-      document.getElementById('sub-eng').textContent = sub.eng;
+      const subtitleIdx = subtitles.findIndex((s, i) =>
+        subtitleTime >= s.start && (subtitleTime < s.end || i === subtitles.length - 1)
+      );
+      const activeSubtitleIdx = subtitleIdx < 0 ? subtitles.length - 1 : subtitleIdx;
+      if (activeSubtitleIdx !== lastSubtitleIdx) {
+        const sub = subtitles[activeSubtitleIdx];
+        document.getElementById('sub-hindi').textContent = sub.hindi;
+        document.getElementById('sub-urdu').textContent = sub.urdu;
+        document.getElementById('sub-eng').textContent = sub.eng;
+        lastSubtitleIdx = activeSubtitleIdx;
+      }
 
       const voiceBoost = prefersReducedMotion ? 0 : getAudioEnergy() * 0.04;
       stageWrapper.style.setProperty('--bloom-strength', (prefersReducedMotion ? 0.22 : 0.28 + voiceBoost * 2.5).toFixed(2));
@@ -3627,7 +3659,6 @@
         }
       }
 
-      applyTransition(t);
     }
 
     function animate() {

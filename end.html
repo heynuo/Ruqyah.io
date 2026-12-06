@@ -142,15 +142,41 @@
       height: 100%;
       border: 0;
       object-fit: cover;
-      filter: brightness(1.32) saturate(1.1) contrast(1.04);
+      filter: brightness(1.55) saturate(0.95) contrast(1.02);
       opacity: 0;
       visibility: hidden;
       transition: opacity 250ms ease;
     }
 
     #final-video .end-bye-bye-video-pair .end-bye-bye-video.is-active {
-      opacity: 1;
+      opacity: 0.72;
       visibility: visible;
+    }
+
+    #final-video .end-bye-bye-scrim {
+      background:
+        linear-gradient(180deg, rgba(3, 8, 7, 0.1) 0%, rgba(3, 8, 7, 0.22) 55%, rgba(3, 8, 7, 0.42) 100%),
+        radial-gradient(ellipse 78% 78% at 50% 46%, rgba(3, 8, 7, 0.22) 0%, rgba(3, 8, 7, 0.08) 100%);
+    }
+
+    #end-bye-bye .end-bye-bye-video {
+      opacity: 0.75;
+      filter: brightness(0.92) saturate(0.85) contrast(1.02);
+    }
+
+    #end-bye-bye .end-bye-bye-scrim {
+      background:
+        linear-gradient(180deg, rgba(3, 8, 7, 0.08) 0%, rgba(3, 8, 7, 0.2) 55%, rgba(3, 8, 7, 0.38) 100%),
+        radial-gradient(ellipse 78% 78% at 50% 46%, rgba(3, 8, 7, 0.1) 0%, rgba(3, 8, 7, 0.25) 100%);
+    }
+
+    @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+      #end-bye-bye,
+      #final-video {
+        width: 133.333333vw;
+        max-width: none;
+        margin-left: -66.666667vw;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -223,6 +249,9 @@
           <p class="font-body-lead text-base sm:text-lg text-on-surface-variant leading-relaxed">
             Every seeker journeys through a season of striving, every breath measures an appointed decree, and every soul returns unto the One Who initiated it. In Qur'anic wisdom, the “End” is not oblivion—it is the unveiling of truth, the arrival at eternal tranquility, and the ultimate homecoming to Allah.
           </p>
+
+          <!-- Improve Arabic text rendering -->
+          <style>.font-arabic-sacred{font-variant-ligatures:common-ligatures contextual;font-feature-settings:"liga"1,"clig"1,"calt"1,"ccmp"1}</style>
 
           <!-- Calligraphic Ayah Card -->
           <div class="flex flex-col gap-4 rounded-xl bg-surface-container-low p-6 sm:p-8 border border-border-subtle">

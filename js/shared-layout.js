@@ -52,6 +52,7 @@
     'about.html': 'about',
     'quran.html': 'quran',
     'quran-verses.html': 'master-verses',
+    'quran-light.html': 'quran',
     'videos.html': 'videos',
     'contact.html': 'contact',
     'end.html': 'end',
@@ -111,7 +112,7 @@
       <button id="navSearchBtn" type="button" title="Search the archive (${searchShortcutLabel})"
         aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"
         class="header-search-trigger flex items-center rounded-lg border border-border-subtle bg-surface-container-low text-on-surface-variant cursor-pointer">
-        <span aria-hidden="true" class="material-symbols-outlined text-[17px] text-primary">search</span>
+        <svg aria-hidden="true" class="header-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
         <span class="header-search-label hidden sm:inline font-ui-interactive">Search</span>
         <kbd class="header-search-kbd hidden md:inline-flex items-center font-code-mono">${searchShortcutLabel}</kbd>
       </button>

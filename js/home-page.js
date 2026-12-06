@@ -132,19 +132,26 @@
       /* Publish the docked player's real height so floating overlays (the AI
          companion) can sit above it instead of covering the reciter/volume
          controls. The compact mobile bar is much taller than the desktop one. */
-      function syncAudioBarOffset() {
+      function syncAudioBarOffset(measuredHeight) {
         if (!audioPlayerBar || !document.body) return;
         const hidden = audioPlayerBar.classList.contains('hidden');
-        const height = hidden ? 0 : Math.ceil(audioPlayerBar.getBoundingClientRect().height || 0);
+        const height = hidden ? 0 : Math.ceil(
+          Number.isFinite(measuredHeight) ? measuredHeight : audioPlayerBar.getBoundingClientRect().height || 0
+        );
         document.body.classList.toggle('has-audio-player', !hidden);
         document.body.style.setProperty('--audio-player-height', height + 'px');
       }
 
       if (audioPlayerBar) {
-        syncAudioBarOffset();
         if (typeof ResizeObserver === 'function') {
-          new ResizeObserver(syncAudioBarOffset).observe(audioPlayerBar);
+          new ResizeObserver((entries) => {
+            const entry = entries[0];
+            const borderBox = entry.borderBoxSize;
+            const observedSize = Array.isArray(borderBox) ? borderBox[0] : borderBox;
+            syncAudioBarOffset(observedSize?.blockSize ?? entry.contentRect.height);
+          }).observe(audioPlayerBar);
         } else {
+          syncAudioBarOffset();
           window.addEventListener('resize', syncAudioBarOffset);
         }
       }
@@ -873,8 +880,10 @@
 
         let singleKeyShortcuts = true;
         try {
-          const saved = localStorage.getItem('heynuo-single-shortcuts');
-          if (saved !== null) singleKeyShortcuts = saved === 'true';
+          // Must match the key written by the shared shortcuts modal in
+          // js/script.js, otherwise disabling single-key shortcuts here has no
+          // effect on the homepage transport keys.
+          singleKeyShortcuts = localStorage.getItem('heynuo_shortcuts_enabled') !== 'false';
         } catch (err) { }
         if (!singleKeyShortcuts) return;
 
@@ -894,6 +903,9 @@
 
       // 8. Auto-adjust Gratitude Sanctuary iframe height dynamically
       window.addEventListener('message', (event) => {
+        // The gratitude frame is same-origin; ignore resize messages from any
+        // other window or origin.
+        if (event.origin !== window.location.origin) return;
         if (event.data && event.data.type === 'ruqyah-iframe-resize' && event.data.frame === 'thank-you') {
           const gratitudeIframe = document.querySelector('iframe[src*="thank-you"]');
           if (gratitudeIframe && typeof event.data.height === 'number') {

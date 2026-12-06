@@ -51,13 +51,20 @@
   }
   #fx-leak {
     position: absolute;
-    inset: 0;
+    inset: 0 -8%;
     z-index: 705;
     pointer-events: none;
     mix-blend-mode: screen;
     opacity: 0;
     background: linear-gradient(105deg, rgba(255,140,50,.9), rgba(255,70,140,.6) 38%, rgba(255,230,160,.95) 68%, transparent);
     transition: opacity 0.1s ease;
+  }
+  body.is-playing #fx-leak {
+    animation: leakDrift 5s ease-in-out infinite alternate;
+  }
+  @keyframes leakDrift {
+    from { transform: translate3d(-4%, 0, 0); }
+    to { transform: translate3d(4%, 0, 0); }
   }
   #fx-fade {
     position: absolute;
@@ -73,10 +80,12 @@
     left: 0;
     bottom: 0;
     height: 3.5px;
+    width: 100%;
     z-index: 899;
     background: linear-gradient(90deg, #fde047, #f97316 50%, #38bdf8 100%);
     box-shadow: 0 0 12px #f59e0b;
-    width: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
   }
   #subtitle-bar {
     border-color: rgba(var(--scene-accent),.38) !important;
@@ -133,6 +142,35 @@
   const fade = mk('div', 'fx-fade');
   const bar = mk('div', 'fx-bar');
   const dctx = dust.getContext('2d');
+  const ambientEl = document.getElementById('stage-ambient');
+  const controlsEl = document.getElementById('controls');
+  const subEngEl = document.getElementById('sub-eng');
+  const subtitleBar = document.getElementById('subtitle-bar');
+  const reduceMotionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)') || { matches: false };
+  let dustWidth = 0;
+  let dustHeight = 0;
+  let lastDustTime = 0;
+
+  function resizeDust(width, height) {
+    const nextWidth = Math.max(0, Math.round(width));
+    const nextHeight = Math.max(0, Math.round(height));
+    if (nextWidth === dustWidth && nextHeight === dustHeight) return;
+    dustWidth = nextWidth;
+    dustHeight = nextHeight;
+    dust.width = dustWidth;
+    dust.height = dustHeight;
+  }
+
+  resizeDust(stage.clientWidth, stage.clientHeight);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(([entry]) => {
+      resizeDust(entry.contentRect.width, entry.contentRect.height);
+    }).observe(stage);
+  } else {
+    window.addEventListener('resize', () => {
+      resizeDust(stage.clientWidth, stage.clientHeight);
+    }, { passive: true });
+  }
 
   // Stardust & ambient ember particles
   const P = Array.from({ length: 65 }, () => ({
@@ -147,16 +185,17 @@
   }));
 
   function drawDust(e, n) {
-    if (dust.width !== stage.clientWidth) dust.width = stage.clientWidth;
-    if (dust.height !== stage.clientHeight) dust.height = stage.clientHeight;
-    const w = dust.width, h = dust.height;
+    const w = dustWidth, h = dustHeight;
     if (!w || !h) return;
+    const elapsed = lastDustTime ? (n - lastDustTime) / 1000 : 1 / 60;
+    const delta = elapsed > 0.1 ? 1 / 60 : Math.min(elapsed, 0.05);
+    lastDustTime = n;
     dctx.clearRect(0, 0, w, h);
 
     const boost = 1 + e * 7;
     for (const p of P) {
-      p.x += p.vx * boost * .016;
-      p.y += p.vy * boost * .016;
+      p.x += p.vx * boost * delta;
+      p.y += p.vy * boost * delta;
       if (p.y < -.05) { p.y = 1.05; p.x = Math.random(); }
       if (p.x < -.05) p.x = 1.05;
       if (p.x > 1.05) p.x = -.05;
@@ -177,13 +216,14 @@
   const CUT = [3.35, 8.45, 16.60, 23.45, 34.85, 37.35, 41.65, 46.25];
   const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   let lastSub = '', finished = false, hasStarted = false;
+  let lastAmbientBg = '';
 
   function fx() {
     const n = performance.now();
     const e = state.getAudioEnergy?.() || 0;
     const T = state.totalDuration || 50.83;
     const t = state.currentTime || 0;
-    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const reduceMotion = reduceMotionQuery.matches;
 
     // Handheld camera subtle natural drift on the active scene
     const sc = document.querySelector('.scene.active');
@@ -209,10 +249,7 @@
     const tt = t * (state.baseDuration / T);
     const d = Math.min(...CUT.map(c => Math.abs(tt - c)));
     leak.style.opacity = reduceMotion ? '0' : (cl(1 - d / .22) * .48).toFixed(2);
-    if (!reduceMotion) leak.style.backgroundPosition = `${(n * .05) % 200}% 0`;
-
     // Ambient Ambilight Backlight
-    const ambientEl = document.getElementById('stage-ambient');
     if (ambientEl) {
       let ambBg = 'radial-gradient(circle at center, rgba(59, 130, 246, 0.45), transparent 70%)';
       if (tt < 3.35) ambBg = 'radial-gradient(circle at center, rgba(59, 130, 246, 0.48), transparent 70%)';
@@ -225,12 +262,14 @@
       else if (tt < 46.25) ambBg = 'radial-gradient(circle at center, rgba(249, 115, 22, 0.68), transparent 70%)';
       else ambBg = tt >= 48.0 ? 'radial-gradient(circle at center, rgba(234, 179, 8, 0.8), rgba(245, 158, 11, 0.45) 50%, transparent 70%)' : 'radial-gradient(circle at center, rgba(37, 99, 235, 0.52), transparent 70%)';
 
-      ambientEl.style.background = ambBg;
+      if (ambBg !== lastAmbientBg) {
+        ambientEl.style.background = ambBg;
+        lastAmbientBg = ambBg;
+      }
       ambientEl.style.transform = `scale(${(reduceMotion ? 1 : 1 + e * 0.2).toFixed(3)})`;
     }
 
     // Controls Equalizer visualizer
-    const controlsEl = document.getElementById('controls');
     if (controlsEl) {
       controlsEl.classList.toggle('playing', state.isPlaying);
     }
@@ -244,19 +283,17 @@
       fade.style.opacity = '0';
     }
 
-    bar.style.width = (cl(t / T) * 100).toFixed(2) + '%';
+    bar.style.transform = `scaleX(${cl(t / T).toFixed(4)})`;
 
     // Subtitle pop on line change
-    const subEngEl = document.getElementById('sub-eng');
     if (subEngEl) {
       const s = subEngEl.textContent;
       if (s !== lastSub) {
         lastSub = s;
-        const sb = document.getElementById('subtitle-bar');
-        if (sb) {
-          sb.classList.remove('pop');
-          void sb.offsetWidth;
-          sb.classList.add('pop');
+        if (subtitleBar) {
+          subtitleBar.classList.remove('pop');
+          void subtitleBar.offsetWidth;
+          subtitleBar.classList.add('pop');
         }
       }
     }

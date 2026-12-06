@@ -9,6 +9,15 @@
   <meta name="color-scheme" content="light">
   <meta name="heynuo-build" content="2026-12-04-perf-7">
 
+  <!-- Improved Arabic text rendering: proper ligatures and contextual forms -->
+  <style>
+    .font-arabic-sacred {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-variant-ligatures: common-ligatures contextual;
+      font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1;
+    }
+  </style>
+
   <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
   <script>
     (function () {
@@ -106,6 +115,58 @@
     }
     .custom-scrollbar::-webkit-scrollbar-track {
       background: transparent;
+    }
+
+    /* Gold ayah-reference badge, shared with the Noor study page but sized
+       for the dense Top 10 table. Declared after Tailwind so it overrides
+       the text-primary / font-mono utilities on the same element. */
+    .noor-ref {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 24px;
+      padding: 0.18rem 0.55rem;
+      border: 1px solid rgba(183, 121, 31, 0.42);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffeba9 0%, #f7c948 36%, #f0b429 62%, #d97706 100%);
+      color: #3b2a04;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+      vertical-align: middle;
+      box-shadow:
+        0 4px 10px -6px rgba(217, 119, 6, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .noor-ref::before {
+      content: "";
+      flex: none;
+      width: 0.4rem;
+      height: 0.4rem;
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 30%, #fff7d6, #fbbf24 60%, #b45309 100%);
+      box-shadow: 0 0 5px rgba(255, 244, 214, 0.85);
+    }
+
+    /* Docked recitation player: a keyboard-accessible, draggable seek bar with
+       a buffered-progress layer behind the played portion. */
+    #playerScrubBar {
+      touch-action: none;
+    }
+    #playerScrubBar:focus-visible {
+      outline: 2px solid rgb(var(--color-primary));
+      outline-offset: 3px;
+    }
+    #playerBufferedFill {
+      background-color: rgb(var(--color-primary) / 0.28);
+    }
+    #playerStatus {
+      font-variant-numeric: tabular-nums;
     }
   </style>
   <script defer src="js/shared-layout.min.js?v=2026-12-04-perf-7"></script>
@@ -349,7 +410,9 @@
 
               <tr class="hover:bg-surface-container-low/40 transition-colors">
                 <td class="py-2.5 px-3 text-center font-mono font-bold text-primary">1</td>
-                <td class="py-2.5 px-4 font-bold text-on-surface">Ayat ul-Kursi (2:255)</td>
+                <td class="py-2.5 px-4 font-bold text-on-surface">
+                  <span class="noor-ref text-primary font-mono font-bold">2:255</span> Ayat ul-Kursi
+                </td>
                 <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-mono text-xs font-semibold">8+ books</span></td>
                 <td class="py-2.5 px-4">Greatest verse; supreme protection from Jinn &amp; evil</td>
                 <td class="py-2.5 px-4 text-right">
@@ -362,7 +425,9 @@
 
               <tr class="hover:bg-surface-container-low/40 transition-colors">
                 <td class="py-2.5 px-3 text-center font-mono font-bold text-primary">2</td>
-                <td class="py-2.5 px-4 font-bold text-on-surface">Al-Ikhlas (112:1–4)</td>
+                <td class="py-2.5 px-4 font-bold text-on-surface">
+                  <span class="noor-ref text-primary font-mono font-bold">112:1-4</span> Al-Ikhlas
+                </td>
                 <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-mono text-xs font-semibold">5+ books</span></td>
                 <td class="py-2.5 px-4">Tawheed; equivalent to one-third of Qur'an; protection</td>
                 <td class="py-2.5 px-4 text-right">
@@ -375,7 +440,9 @@
 
               <tr class="hover:bg-surface-container-low/40 transition-colors">
                 <td class="py-2.5 px-3 text-center font-mono font-bold text-primary">3</td>
-                <td class="py-2.5 px-4 font-bold text-on-surface">Al-Fatiha (1:1–7)</td>
+                <td class="py-2.5 px-4 font-bold text-on-surface">
+                  <span class="noor-ref text-primary font-mono font-bold">1:1-7</span> Al-Fatiha
+                </td>
                 <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-mono text-xs font-semibold">4+ books</span></td>
                 <td class="py-2.5 px-4">Ruqyah healing; opening recitation; Umm al-Kitab</td>
                 <td class="py-2.5 px-4 text-right">
@@ -388,7 +455,9 @@
 
               <tr class="hover:bg-surface-container-low/40 transition-colors">
                 <td class="py-2.5 px-3 text-center font-mono font-bold text-primary">4</td>
-                <td class="py-2.5 px-4 font-bold text-on-surface">Al-Baqarah (2:285–286)</td>
+                <td class="py-2.5 px-4 font-bold text-on-surface">
+                  <span class="noor-ref text-primary font-mono font-bold">2:285-286</span> Al-Baqarah
+                </td>
                 <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-mono text-xs font-semibold">4+ books</span></td>
                 <td class="py-2.5 px-4">Night protection; last two verses sufficient for the believer</td>
                 <td class="py-2.5 px-4 text-right">
@@ -401,7 +470,9 @@
 
               <tr class="hover:bg-surface-container-low/40 transition-colors">
                 <td class="py-2.5 px-3 text-center font-mono font-bold text-primary">5</td>
-                <td class="py-2.5 px-4 font-bold text-on-surface">Al-Baqarah (2:102)</td>
+                <td class="py-2.5 px-4 font-bold text-on-surface">
+                  <span class="noor-ref text-primary font-mono font-bold">2:102</span> Al-Baqarah
+                </td>
                 <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-mono text-xs font-semibold">4+ books</span></td>
                 <td class="py-2.5 px-4">Sorcery of Harut &amp; Marut; nullification of occult magic</td>
                 <td class="py-2.5 px-4 text-right">
@@ -414,7 +485,9 @@
 
               <tr class="hover:bg-surface-container-low/40 transition-colors">
                 <td class="py-2.5 px-3 text-center font-mono font-bold text-primary">6</td>
-                <td class="py-2.5 px-4 font-bold text-on-surface">An-Nur (24:35)</td>
+                <td class="py-2.5 px-4 font-bold text-on-surface">
+                  <span class="noor-ref text-primary font-mono font-bold">24:35</span> An-Nur
+                </td>
                 <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-mono text-xs font-semibold">4+ books</span></td>
                 <td class="py-2.5 px-4">The Light Verse (Ayat an-Nur); cosmic divine illumination</td>
                 <td class="py-2.5 px-4 text-right">
@@ -427,7 +500,9 @@
 
               <tr class="hover:bg-surface-container-low/40 transition-colors">
                 <td class="py-2.5 px-3 text-center font-mono font-bold text-primary">7</td>
-                <td class="py-2.5 px-4 font-bold text-on-surface">Ya-Sin (36:82)</td>
+                <td class="py-2.5 px-4 font-bold text-on-surface">
+                  <span class="noor-ref text-primary font-mono font-bold">36:82</span> Ya-Sin
+                </td>
                 <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-mono text-xs font-semibold">4+ books</span></td>
                 <td class="py-2.5 px-4">Absolute sovereignty: "Be! And it is" (Kun Fayakun)</td>
                 <td class="py-2.5 px-4 text-right">
@@ -440,7 +515,9 @@
 
               <tr class="hover:bg-surface-container-low/40 transition-colors">
                 <td class="py-2.5 px-3 text-center font-mono font-bold text-primary">8</td>
-                <td class="py-2.5 px-4 font-bold text-on-surface">Al-Falaq (113:1–5)</td>
+                <td class="py-2.5 px-4 font-bold text-on-surface">
+                  <span class="noor-ref text-primary font-mono font-bold">113:1-5</span> Al-Falaq
+                </td>
                 <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-mono text-xs font-semibold">3+ books</span></td>
                 <td class="py-2.5 px-4">Protection from evil, darkness, witchcraft, and envy (Hasad)</td>
                 <td class="py-2.5 px-4 text-right">
@@ -453,7 +530,9 @@
 
               <tr class="hover:bg-surface-container-low/40 transition-colors">
                 <td class="py-2.5 px-3 text-center font-mono font-bold text-primary">9</td>
-                <td class="py-2.5 px-4 font-bold text-on-surface">An-Nas (114:1–6)</td>
+                <td class="py-2.5 px-4 font-bold text-on-surface">
+                  <span class="noor-ref text-primary font-mono font-bold">114:1-6</span> An-Nas
+                </td>
                 <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-mono text-xs font-semibold">3+ books</span></td>
                 <td class="py-2.5 px-4">Protection from the insidious whisperer (Waswas) of jinn &amp; men</td>
                 <td class="py-2.5 px-4 text-right">
@@ -466,7 +545,9 @@
 
               <tr class="hover:bg-surface-container-low/40 transition-colors">
                 <td class="py-2.5 px-3 text-center font-mono font-bold text-primary">10</td>
-                <td class="py-2.5 px-4 font-bold text-on-surface">Al-A'raf (7:117–122)</td>
+                <td class="py-2.5 px-4 font-bold text-on-surface">
+                  <span class="noor-ref text-primary font-mono font-bold">7:117-122</span> Al-A'raf
+                </td>
                 <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-mono text-xs font-semibold">3+ books</span></td>
                 <td class="py-2.5 px-4">Moses' staff swallowing Pharaoh's sorcerers' illusions</td>
                 <td class="py-2.5 px-4 text-right">
@@ -606,7 +687,7 @@
               <th class="py-3 px-3 w-12 text-center">#</th>
               <th class="py-3 px-2 w-14 text-center">Surah</th>
               <th class="py-3 px-4">Surah Name</th>
-              <th class="py-3 px-3">Verse</th>
+              <th class="py-3 px-3">Verse <span class="noor-ref text-primary text-xs font-mono font-bold">Ref</span></th>
               <th class="py-3 px-4">Thematic Context</th>
               <th class="py-3 px-4">Source Book</th>
               <th class="py-3 px-4 text-right">Actions</th>
@@ -718,7 +799,7 @@
       <!-- Track Meta Info (Left) -->
       <div class="flex items-center gap-2 sm:gap-3 min-w-0 sm:min-w-[200px] shrink truncate">
         <button id="playerMainPlayBtn" class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container flex items-center justify-center transition-transform active:scale-95 shadow-sm cursor-pointer" type="button" aria-label="Play or pause recitation (Space)" aria-pressed="false">
-          <span id="playerMainIcon" class="material-symbols-outlined text-[20px] sm:text-[22px]">play_arrow</span>
+          <span id="playerMainIcon" class="material-symbols-outlined text-[20px] sm:text-[22px]" aria-hidden="true">play_arrow</span>
         </button>
         <div class="flex flex-col min-w-0">
           <span id="playerTrackTitle" class="text-xs font-semibold text-on-surface truncate">Surah Al-Fatihah 1:1</span>
@@ -729,31 +810,32 @@
       <!-- Scrubber & Timeline (Center) -->
       <div class="hidden md:flex flex-1 max-w-xl flex-col items-center gap-1">
         <div class="w-full flex items-center gap-3">
-          <span id="playerCurrentTime" class="font-mono text-xs text-secondary w-10 text-right">00:00</span>
-          <div id="playerScrubBar" class="flex-1 h-1.5 bg-surface rounded-full overflow-hidden relative cursor-pointer border border-outline-variant/40">
-            <div id="playerProgressFill" class="h-full bg-primary rounded-full transition-all duration-75 w-0"></div>
+          <span id="playerCurrentTime" class="font-mono text-xs text-secondary w-10 text-right" aria-hidden="true">00:00</span>
+          <div id="playerScrubBar" class="flex-1 h-2 bg-surface rounded-full overflow-hidden relative cursor-pointer border border-outline-variant/40" role="slider" tabindex="0" aria-label="Seek within recitation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="00:00 of 00:00" aria-orientation="horizontal">
+            <div id="playerBufferedFill" class="absolute inset-y-0 left-0 w-0 rounded-full" aria-hidden="true"></div>
+            <div id="playerProgressFill" class="absolute inset-y-0 left-0 w-0 bg-primary rounded-full transition-all duration-75" aria-hidden="true"></div>
           </div>
-          <span id="playerTotalTime" class="font-mono text-xs text-secondary w-10">00:00</span>
+          <span id="playerTotalTime" class="font-mono text-xs text-secondary w-10" aria-hidden="true">00:00</span>
         </div>
-        <span id="playerStatus" class="hidden text-[10px] text-secondary" role="status" aria-live="polite"></span>
+        <span id="playerStatus" class="hidden text-[10px] text-secondary" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
 
       <!-- Quick Controls (Right) -->
       <div class="flex items-center gap-0.5 sm:gap-2 shrink-0">
-        <button id="prevAyahBtn" class="p-1 sm:p-2 text-on-surface-variant hover:text-primary hover:bg-surface rounded transition-colors cursor-pointer" type="button" title="Previous verse">
-          <span class="material-symbols-outlined text-[18px]">skip_previous</span>
+        <button id="prevAyahBtn" class="p-1 sm:p-2 text-on-surface-variant hover:text-primary hover:bg-surface rounded transition-colors cursor-pointer" type="button" title="Previous verse" aria-label="Previous verse">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">skip_previous</span>
         </button>
-        <button id="nextAyahBtn" class="p-1 sm:p-2 text-on-surface-variant hover:text-primary hover:bg-surface rounded transition-colors cursor-pointer" type="button" title="Next verse">
-          <span class="material-symbols-outlined text-[18px]">skip_next</span>
+        <button id="nextAyahBtn" class="p-1 sm:p-2 text-on-surface-variant hover:text-primary hover:bg-surface rounded transition-colors cursor-pointer" type="button" title="Next verse" aria-label="Next verse">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">skip_next</span>
         </button>
-        <button id="speedCycleBtn" class="flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 rounded bg-surface text-on-surface-variant hover:text-on-surface font-mono text-[11px] sm:text-xs border border-outline-variant/40 transition-colors cursor-pointer" type="button" title="Playback speed">
-          <span id="speedValLabel">1.0x</span>
+        <button id="speedCycleBtn" class="flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 rounded bg-surface text-on-surface-variant hover:text-on-surface font-mono text-[11px] sm:text-xs border border-outline-variant/40 transition-colors cursor-pointer" type="button" title="Playback speed" aria-label="Playback speed: 1x">
+          <span id="speedValLabel" aria-hidden="true">1x</span>
         </button>
-        <button id="repeatToggleBtn" class="p-1 sm:p-2 text-on-surface-variant hover:text-primary hover:bg-surface rounded transition-colors cursor-pointer" type="button" title="Repeat Ayah">
-          <span class="material-symbols-outlined text-[18px]">repeat</span>
+        <button id="repeatToggleBtn" class="p-1 sm:p-2 text-on-surface-variant hover:text-primary hover:bg-surface rounded transition-colors cursor-pointer" type="button" title="Repeat Ayah" aria-label="Repeat current passage" aria-pressed="false">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">repeat</span>
         </button>
-        <button id="volumeToggleBtn" class="p-1 sm:p-2 text-on-surface-variant hover:text-primary hover:bg-surface rounded transition-colors cursor-pointer" type="button" title="Mute / Unmute">
-          <span id="volumeIcon" class="material-symbols-outlined text-[18px]">volume_up</span>
+        <button id="volumeToggleBtn" class="p-1 sm:p-2 text-on-surface-variant hover:text-primary hover:bg-surface rounded transition-colors cursor-pointer" type="button" title="Mute / Unmute" aria-label="Mute recitation" aria-pressed="false">
+          <span id="volumeIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
         </button>
       </div>
     </div>

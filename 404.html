@@ -7,7 +7,10 @@
        loads its styles, scripts, and links at GitHub Pages project-site paths. -->
   <script>
     (function () {
-      if (location.protocol === 'file:') return;
+      // Only rebase on real web origins (GitHub Pages serves from a project
+      // subpath). file:, oc-preview: and other local protocols must keep their
+      // document-relative URLs or every asset resolves outside the project.
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
       var project = location.pathname.match(/^(.*?\/Ruqyah\.io)\//i);
       var base = document.createElement('base');
       base.href = project ? project[1] + '/' : '/';
@@ -107,7 +110,7 @@
       color: rgb(var(--color-on-surface)); font-size: 0.8rem; font-weight: 500;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .error-quick-card:hover { border-color: rgb(var(--color-primary)); box-shadow: 0 2px 8px rgba(var(--color-primary), 0.12); }
+    .error-quick-card:hover { border-color: rgb(var(--color-primary)); box-shadow: 0 2px 8px rgb(var(--color-primary) / 0.12); }
     .error-quick-card span { font-size: 1.5rem; }
     /* Btn styles for pages not loading heynuo.css */
     .btn {

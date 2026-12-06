@@ -968,6 +968,7 @@
       let lastTs = 0;
       let lastGlow = 0;
       let clock = 0;
+      let frameId = null;
 
       function clamp(value, min, max) {
         return Math.min(max, Math.max(min, value));
@@ -1177,19 +1178,37 @@
       }
 
       function frame(timestamp) {
-        window.requestAnimationFrame(frame);
+        frameId = null;
+        if (!state.on || !state.motion || document.hidden) {
+          lastTs = 0;
+          return;
+        }
 
         if (!lastTs) lastTs = timestamp;
         const delta = Math.min(0.05, (timestamp - lastTs) / 1000);
         lastTs = timestamp;
+        clock += delta * state.speed;
 
-        if (state.on && state.motion) {
-          clock += delta * state.speed;
+        if (timestamp - lastFrame >= 33) {
+          lastFrame = timestamp;
+          draw(clock);
         }
 
-        if (timestamp - lastFrame < 33) return;
-        lastFrame = timestamp;
-        draw(clock);
+        scheduleFrame();
+      }
+
+      function scheduleFrame() {
+        if (frameId === null && state.on && state.motion && !document.hidden) {
+          frameId = window.requestAnimationFrame(frame);
+        }
+      }
+
+      function stopFrameLoop() {
+        if (frameId !== null) {
+          window.cancelAnimationFrame(frameId);
+          frameId = null;
+        }
+        lastTs = 0;
       }
 
       function announce(message) {
@@ -1249,6 +1268,11 @@
         state.on = on;
         syncUI();
         draw(clock);
+        if (on) {
+          scheduleFrame();
+        } else {
+          stopFrameLoop();
+        }
         announce(on ? 'Strip light on.' : 'Strip light off.');
       }
 
@@ -1293,7 +1317,33 @@
         state.motion = true;
         motionBtn.hidden = true;
         motionNote.hidden = true;
+        scheduleFrame();
         announce('Animation enabled.');
+      });
+
+      const handleMotionPreferenceChange = (event) => {
+        state.motion = !event.matches;
+        motionNote.hidden = !event.matches;
+        motionBtn.hidden = !event.matches;
+        if (state.motion) {
+          scheduleFrame();
+        } else {
+          stopFrameLoop();
+        }
+      };
+
+      if (typeof reduceMotionQuery.addEventListener === 'function') {
+        reduceMotionQuery.addEventListener('change', handleMotionPreferenceChange);
+      } else if (typeof reduceMotionQuery.addListener === 'function') {
+        reduceMotionQuery.addListener(handleMotionPreferenceChange);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopFrameLoop();
+        } else {
+          scheduleFrame();
+        }
       });
 
       fullscreenBtn.addEventListener('click', async () => {
@@ -1350,7 +1400,7 @@
 
       syncUI();
       resize();
-      window.requestAnimationFrame(frame);
+      scheduleFrame();
     })();
   </script>
 </body>

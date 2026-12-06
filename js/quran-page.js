@@ -418,6 +418,22 @@
   // =========================================================================
   // 5. APPLICATION STATE
   // =========================================================================
+  function singleKeyShortcutsEnabled() {
+    try {
+      return localStorage.getItem('heynuo_shortcuts_enabled') !== 'false';
+    } catch (error) {
+      return true;
+    }
+  }
+
+  // Dialogs use different hide mechanisms (.hidden, aria-hidden, inert, or
+  // CSS-only display), so test what is actually rendered. This avoids treating
+  // the always-present, CSS-hidden Command Palette as an open dialog.
+  function hasOpenDialog() {
+    return Array.from(document.querySelectorAll('[role="dialog"]'))
+      .some(dialog => dialog.getClientRects().length > 0);
+  }
+
   let activeSurahId = 1;
   let activeReciter = RECITERS[0];
   let loadedSurahId = null;
@@ -1198,14 +1214,23 @@
 
     // Keyboard shortcut '/' to focus search
     window.addEventListener('keydown', (e) => {
-      if (e.key === '/' && document.activeElement !== searchInput && !['input', 'textarea'].includes(document.activeElement.tagName.toLowerCase())) {
+      if (e.key === '/') {
+        if (!searchInput || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+        if (!singleKeyShortcutsEnabled()) return;
+
+        const activeElement = document.activeElement;
+        const isTyping = activeElement instanceof HTMLElement && (
+          activeElement.isContentEditable ||
+          ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeElement.tagName)
+        );
+        if (isTyping || hasOpenDialog()) return;
+
         e.preventDefault();
-        if (searchInput) {
-          searchInput.focus();
-          searchInput.select();
-        }
+        searchInput.focus();
+        searchInput.select();
+        return;
       }
-      if (e.key === 'Escape' && document.activeElement === searchInput) {
+      if (e.key === 'Escape' && searchInput && document.activeElement === searchInput) {
         searchInput.blur();
       }
     });
@@ -1961,15 +1986,17 @@
     }
 
     window.addEventListener('keydown', (e) => {
+      if (e.code !== 'Space' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!singleKeyShortcutsEnabled()) return;
+
       const target = e.target;
       const isEditable = target instanceof HTMLElement && (
         target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(target.tagName)
       );
-      const activeDialog = document.querySelector('[role="dialog"]:not(.hidden)');
-      if (e.code === 'Space' && !isEditable && !activeDialog && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        e.preventDefault();
-        togglePlayPause();
-      }
+      if (isEditable || hasOpenDialog()) return;
+
+      e.preventDefault();
+      togglePlayPause();
     });
 
     // Page jump controls in Mushaf modal
@@ -2003,37 +2030,34 @@
       { id: 'pdfCloseBtn', modalId: 'pdfModal' }
     ];
 
+    const anyModalOpen = () => closeBtns.some(item => {
+      const modal = document.getElementById(item.modalId);
+      return modal && !modal.classList.contains('hidden');
+    });
+
+    const closeModal = (modalId) => {
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.add('hidden');
+      if (!anyModalOpen()) {
+        document.body.classList.remove('is-modal-open');
+        setActiveMode('directory');
+      }
+    };
+
     const dismissAllModals = () => {
-      closeBtns.forEach(item => {
-        const m = document.getElementById(item.modalId);
-        if (m) m.classList.add('hidden');
-      });
-      document.body.classList.remove('is-modal-open');
-      setActiveMode('directory');
+      if (anyModalOpen()) closeBtns.forEach(item => closeModal(item.modalId));
     };
 
     closeBtns.forEach(item => {
       const btn = document.getElementById(item.id);
-      if (btn) {
-        btn.addEventListener('click', () => {
-          const m = document.getElementById(item.modalId);
-          if (m) m.classList.add('hidden');
-          const anyOpen = closeBtns.some(b => {
-            const el = document.getElementById(b.modalId);
-            return el && !el.classList.contains('hidden');
-          });
-          if (!anyOpen) {
-            document.body.classList.remove('is-modal-open');
-            setActiveMode('directory');
-          }
-        });
-      }
+      if (btn) btn.addEventListener('click', () => closeModal(item.modalId));
     });
 
     // Close on Escape or click outside
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         dismissAllModals();
+        return;
       }
       // Arrow keys navigation in Mushaf modal
       const mushafEl = document.getElementById('mushafModal');
@@ -2054,17 +2078,7 @@
       const m = document.getElementById(mId);
       if (m) {
         m.addEventListener('click', (e) => {
-          if (e.target === m) {
-            m.classList.add('hidden');
-            const anyOpen = closeBtns.some(b => {
-              const el = document.getElementById(b.modalId);
-              return el && !el.classList.contains('hidden');
-            });
-            if (!anyOpen) {
-              document.body.classList.remove('is-modal-open');
-              setActiveMode('directory');
-            }
-          }
+          if (e.target === m) closeModal(mId);
         });
       }
     });

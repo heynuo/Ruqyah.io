@@ -44,6 +44,13 @@
     if (hasSource && typeof media.load === 'function') media.load();
   }
 
+  function getEligibleMediaBounds(media) {
+    if (media.hidden || (media.closest && media.closest('[hidden], [inert]'))) return null;
+
+    const bounds = media.getBoundingClientRect();
+    return bounds.width > 0 && bounds.height > 0 ? bounds : null;
+  }
+
   function observeNearViewport(mediaElements) {
     const pending = new Set(mediaElements);
     const margin = 300;
@@ -59,10 +66,8 @@
         const viewportBottom = window.innerHeight + margin;
 
         pending.forEach((media) => {
-          if (media.hidden || (media.closest && media.closest('[hidden], [inert]'))) return;
-          const bounds = media.getBoundingClientRect();
-          if (bounds.width <= 0 || bounds.height <= 0 ||
-              bounds.bottom < -margin || bounds.top > viewportBottom) return;
+          const bounds = getEligibleMediaBounds(media);
+          if (!bounds || bounds.bottom < -margin || bounds.top > viewportBottom) return;
           loadMedia(media);
           pending.delete(media);
         });
@@ -135,7 +140,7 @@
 
     const observer = new IntersectionObserver((entries, currentObserver) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
+        if (!entry.isIntersecting || !getEligibleMediaBounds(entry.target)) return;
         loadMedia(entry.target);
         currentObserver.unobserve(entry.target);
       });

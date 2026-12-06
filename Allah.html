@@ -211,7 +211,7 @@ button,input{font:inherit}
 .control-row{display:flex;align-items:center;gap:14px}
 .play-btn,.icon-btn{
   border:1px solid rgba(235,208,145,.44);background:rgba(235,208,145,.1);color:#f3dea9;
-  display:grid;place-items:center;cursor:pointer;transition:all .2s ease;flex:0 0 auto;
+  display:grid;place-items:center;cursor:pointer;flex:0 0 auto;transition:background-color .2s ease,box-shadow .2s ease,transform .2s ease,color .2s ease,border-color .2s ease;
 }
 .play-btn{width:44px;height:44px;border-radius:50%;font-size:15px}
 .icon-btn{width:34px;height:34px;border-radius:50%;font-size:13px;color:#d6c399}
@@ -319,7 +319,7 @@ button,input{font:inherit}
   padding:6px 14px;border-radius:999px;font-size:11px;font-weight:500;
   letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-soft);
   background:rgba(3,12,10,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border:1px solid rgba(235,208,145,.35);text-decoration:none;transition:all .2s ease;
+  border:1px solid rgba(235,208,145,.35);text-decoration:none;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
 }
 .back-to-archive:hover{
   background:rgba(22,74,64,.85);color:#fff;border-color:rgba(235,208,145,.7);transform:translateY(-1px);

@@ -217,6 +217,7 @@
   <!-- Typography Preconnect & Font Inclusions (Unified) -->
   <link rel="preload" href="assets/fonts/material-symbols-outlined-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/posters/featured.jpg.svg" as="image" type="image/svg+xml" fetchpriority="high">
   <link rel="preconnect" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev" crossorigin>
   <link rel="dns-prefetch" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev">
   <!-- Shared Design System Tokens (Light) -->
@@ -341,14 +342,6 @@
         <!-- Left: Academic Mission & CTAs (6 Cols) -->
         <div class="lg:col-span-6 flex flex-col justify-between items-start">
           <div>
-            <!-- Editorial Folio Label -->
-            <div
-              class="inline-flex items-center gap-2 px-3 py-1 rounded-sm border border-primary/25 bg-surface-container-low text-primary mb-4 shadow-xs">
-              <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
-              <span class="font-body-lead text-xs font-semibold">Qur’anic study &amp; Ruqyah resources</span>
-            </div>
-
-            <!-- Bold Academic Headline -->
             <h1
               class="font-title-page text-3xl sm:text-4xl md:text-5xl font-extrabold text-on-surface tracking-tight leading-[1.12] mb-4 text-balance">
               Study the Qur’an with care.
@@ -1753,10 +1746,6 @@
 
         <!-- Quick Actions (Repeat & Mobile Minimize) -->
         <div id="player-quick-actions" class="flex shrink-0 items-center gap-1">
-          <select id="player-reciter-select" aria-label="Choose reciter" title="Choose reciter"
-            class="h-8 max-w-28 rounded border border-border-subtle bg-surface px-1.5 text-[10px] font-code-mono text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">
-            <option value="alafasy">Alafasy</option>
-          </select>
           <button id="player-repeat-btn" aria-label="Repeat current verse" aria-pressed="false"
             class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
             title="Repeat Current Ayah" type="button">
@@ -1834,6 +1823,10 @@
         <div id="player-audio-utilities" class="player-audio-utilities hidden xl:flex items-center gap-3"
           role="group" aria-label="Audio playback settings">
           <div class="flex items-center gap-1.5">
+            <select id="player-reciter-select" aria-label="Choose reciter" title="Choose reciter"
+              class="h-9 w-28 rounded border border-border-subtle bg-surface px-1.5 text-xs font-code-mono text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">
+              <option value="alafasy">Alafasy</option>
+            </select>
             <!-- Speed Toggle -->
             <button id="speed-toggle-btn" aria-label="Playback Speed"
               class="px-2 py-1 rounded bg-surface border border-border-subtle hover:bg-surface-container font-code-mono text-xs font-semibold text-primary transition-colors cursor-pointer"

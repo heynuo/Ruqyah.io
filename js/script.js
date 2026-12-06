@@ -214,13 +214,21 @@ function initReadingProgress() {
   if (Page.isHome()) return;
 
   let ticking = false;
+  let scrollableHeight = 0;
+  let resizeObserver = null;
+
+  // Reading scrollHeight inside every scroll frame forces a layout. Measure it
+  // only when the viewport or the document height can actually change.
+  const measure = () => {
+    scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+  };
+
   const updateProgress = () => {
-    const docH = document.documentElement.scrollHeight - window.innerHeight;
-    if (docH > 0) {
-      const progress = Math.min(Math.max(window.scrollY / docH, 0), 1);
-      bar.style.transform = `scaleX(${progress})`;
-    }
     ticking = false;
+    const progress = scrollableHeight > 0
+      ? Math.min(Math.max(window.scrollY / scrollableHeight, 0), 1)
+      : 0;
+    bar.style.transform = `scaleX(${progress})`;
   };
 
   const onScroll = () => {
@@ -230,7 +238,21 @@ function initReadingProgress() {
     }
   };
 
+  const remeasure = () => {
+    measure();
+    onScroll();
+  };
+
+  measure();
   $.on(window, 'scroll', onScroll, { passive: true });
+  $.on(window, 'resize', remeasure, { passive: true });
+  $.on(window, 'load', remeasure);
+  if (document.body && typeof ResizeObserver === 'function') {
+    try {
+      resizeObserver = new ResizeObserver(remeasure);
+      resizeObserver.observe(document.body);
+    } catch (_) { /* ResizeObserver is optional */ }
+  }
   updateProgress();
 }
 
@@ -344,7 +366,9 @@ const CommandPalette = {
       if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
         e.preventDefault();
         this.toggle();
-      } else if (e.key === '/' && !Page.isQuranReader() && !e.ctrlKey && !e.metaKey && !e.altKey && !this.isEditableTarget(e.target)) {
+      } else if (e.key === '/' && !Page.isQuranReader() && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !this.isEditableTarget(e.target) && !$.get('#searchInput') && safeStorage.get('localStorage', 'heynuo_shortcuts_enabled') !== 'false') {
+        // Pages with an inline search field let initGlobalSearchShortcut focus
+        // that field instead; without this guard both handlers would fire.
         e.preventDefault();
         this.open();
       } else if (e.key === 'Escape' && this.isOpen()) {
@@ -917,6 +941,10 @@ function initShortcutsModal() {
   const closeBtn = $.get('#shortcutsClose', backdrop) || $.get('#closeShortcutsBtn', backdrop);
 
   function openModal() {
+    // Static markup ships the modal with the `hidden` class/attribute, so
+    // clear them before showing it rather than relying on CSS overrides.
+    backdrop.classList.remove('hidden');
+    backdrop.hidden = false;
     backdrop.classList.add('active');
     backdrop.setAttribute('aria-hidden', 'false');
     backdrop.removeAttribute('inert');
@@ -925,6 +953,8 @@ function initShortcutsModal() {
 
   function closeModal() {
     backdrop.classList.remove('active');
+    backdrop.classList.add('hidden');
+    backdrop.hidden = true;
     backdrop.setAttribute('aria-hidden', 'true');
     backdrop.setAttribute('inert', '');
   }
@@ -1088,7 +1118,8 @@ function initGlobalSearchShortcut() {
   if (Page.isQuranReader()) return;
 
   $.on(document, 'keydown', (e) => {
-    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (safeStorage.get('localStorage', 'heynuo_shortcuts_enabled') === 'false') return;
 
     const activeEl = document.activeElement;
     const isTyping = activeEl && (
@@ -1102,16 +1133,13 @@ function initGlobalSearchShortcut() {
     // Shift+/ is the "?" shortcut that opens the keyboard-shortcuts modal.
     if (e.shiftKey) return;
 
-    e.preventDefault();
-
+    // No inline field on this page: CommandPalette.bindShortcuts owns "/".
     const inlineSearch = $.get('#searchInput');
-    if (inlineSearch) {
-      inlineSearch.focus();
-      inlineSearch.select();
-      return;
-    }
+    if (!inlineSearch) return;
 
-    CommandPalette.open();
+    e.preventDefault();
+    inlineSearch.focus();
+    inlineSearch.select();
   });
 }
 

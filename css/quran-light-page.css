@@ -1,0 +1,1744 @@
+/* ==========================================================================
+   The Light of the Qur'an — gateway panel and dedicated Noor study page
+   Palette: warm paper, deep teal, lamplight gold, ember orange.
+   All selectors are scoped to .noor-* so the shared shell is untouched.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Shared reflection panel (used on quran.html and quran-light.html)
+   -------------------------------------------------------------------------- */
+
+.noor-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: clamp(2rem, 5vw, 3.75rem) clamp(1.25rem, 4vw, 3.5rem);
+  border: 1px solid rgba(15, 118, 110, 0.16);
+  border-radius: clamp(1.25rem, 2.5vw, 2rem);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(240, 180, 41, 0.16), transparent 60%),
+    radial-gradient(ellipse 70% 60% at 50% 110%, rgba(15, 118, 110, 0.1), transparent 65%),
+    #fffdf8;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 24px 60px -32px rgba(5, 46, 43, 0.45),
+    0 8px 24px -18px rgba(15, 118, 110, 0.25);
+  text-align: center;
+}
+
+.noor-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 18% 26%, rgba(240, 180, 41, 0.35) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 82% 22%, rgba(15, 118, 110, 0.28) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 70% 78%, rgba(240, 180, 41, 0.3) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 28% 82%, rgba(15, 118, 110, 0.24) 0 1px, transparent 1.6px);
+  background-size: 120px 120px, 150px 150px, 180px 180px, 210px 210px;
+  opacity: 0.5;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+}
+
+.noor-panel > :not(.noor-panel-glow) {
+  position: relative;
+  z-index: 1;
+}
+
+.noor-panel-glow {
+  position: absolute;
+  z-index: 0;
+  top: -30%;
+  left: 50%;
+  width: min(44rem, 90%);
+  aspect-ratio: 2 / 1;
+  transform: translateX(-50%) translateZ(0);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at center, rgba(240, 180, 41, 0.26) 0%, rgba(15, 118, 110, 0.16) 45%, transparent 72%);
+  filter: blur(18px);
+  pointer-events: none;
+  animation: noor-glow-breathe 6s ease-in-out infinite alternate;
+}
+
+.noor-panel-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  color: #9a6a12;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.noor-panel-kicker .material-symbols-outlined {
+  color: #d97706;
+  font-size: 20px;
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.55));
+  animation: noor-icon-pulse 3.2s ease-in-out infinite alternate;
+}
+
+.noor-panel-title {
+  max-width: 19ch;
+  margin: 0;
+  color: #123c38;
+  font-size: clamp(1.75rem, 4.8vw, 3.9rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.noor-panel-light {
+  color: #0f766e;
+  text-shadow: 0 0 22px rgba(15, 118, 110, 0.24);
+}
+
+.noor-panel-dark {
+  color: #c2410c;
+  text-shadow: 0 0 22px rgba(194, 65, 12, 0.22);
+}
+
+.noor-panel-beam {
+  width: clamp(120px, 30%, 240px);
+  height: 4px;
+  margin-top: 0.15rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0f766e 0%, #f0b429 55%, #c2410c 100%);
+  box-shadow:
+    0 0 10px rgba(240, 180, 41, 0.5),
+    0 0 20px rgba(15, 118, 110, 0.28);
+  transform-origin: center center;
+  animation: noor-beam-breathe 5s ease-in-out infinite alternate;
+}
+
+.noor-panel-lead {
+  max-width: 52rem;
+  margin: 0.25rem auto 0;
+  color: #4f625e;
+  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+  line-height: 1.75;
+}
+
+.noor-panel-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.9rem;
+  margin-top: 0.15rem;
+  color: #5a6d68;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.noor-panel-meta span:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.9rem;
+  color: #b7791f;
+}
+
+.noor-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 0.4rem;
+}
+
+.noor-panel-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.35rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #005c55;
+  color: #ffffff;
+  box-shadow: 0 14px 28px -14px rgba(0, 92, 85, 0.65);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.noor-panel-cta .material-symbols-outlined {
+  font-size: 19px;
+  transition: transform 0.2s ease;
+}
+
+.noor-panel-cta:hover {
+  background: #0f766e;
+  box-shadow: 0 18px 34px -14px rgba(0, 92, 85, 0.7);
+  transform: translateY(-1px);
+}
+
+.noor-panel-cta:hover .material-symbols-outlined {
+  transform: translateX(3px);
+}
+
+.noor-panel-cta:focus-visible {
+  outline: 3px solid rgba(240, 180, 41, 0.6);
+  outline-offset: 3px;
+}
+
+.noor-panel-cta--ghost {
+  background: transparent;
+  color: #005c55;
+  border-color: rgba(15, 118, 110, 0.28);
+  box-shadow: none;
+}
+
+.noor-panel-cta--ghost:hover {
+  background: rgba(15, 118, 110, 0.07);
+  border-color: rgba(15, 118, 110, 0.45);
+  box-shadow: none;
+}
+
+.noor-panel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  max-width: 54rem;
+  margin-top: 0.5rem;
+}
+
+.noor-panel-chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid rgba(15, 118, 110, 0.14);
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.055);
+  color: #4f625e;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 0.2s ease, color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.noor-panel-chips a:hover {
+  border-color: rgba(15, 118, 110, 0.32);
+  background: rgba(15, 118, 110, 0.1);
+  color: #005c55;
+  transform: translateY(-1px);
+}
+
+.noor-panel-chips a:focus-visible {
+  outline: 2px solid rgba(240, 180, 41, 0.7);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Dedicated page shell
+   -------------------------------------------------------------------------- */
+
+body.noor-page,
+body.noor-page *,
+body.noor-page *::before,
+body.noor-page *::after {
+  box-sizing: border-box;
+}
+
+body.noor-page {
+  margin: 0;
+  min-height: 100vh;
+  /* `clip` keeps horizontal overflow contained without making the body a
+     scroll container, which would stop the sticky chapter nav from sticking. */
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 90% 50% at 50% -8%, rgba(240, 180, 41, 0.16), transparent 62%),
+    radial-gradient(ellipse 70% 40% at 100% 18%, rgba(15, 118, 110, 0.08), transparent 66%),
+    radial-gradient(ellipse 60% 40% at 0% 60%, rgba(194, 65, 12, 0.05), transparent 70%),
+    #f7f3e9;
+  color: #123c38;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+/* This page does not ship a Tailwind bundle, so give the injected shell the
+   layout and surface colours its utility classes would normally provide. */
+body.noor-page #heynuo-header {
+  background: rgb(var(--color-surface));
+  color: rgb(var(--color-on-surface));
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+body.noor-page #heynuo-header > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  /* Match the study page shell: 1180px of content plus the header's 1rem
+     inline padding on each side. */
+  max-width: calc(1180px + 2rem);
+  margin-inline: auto;
+}
+
+body.noor-page #heynuo-header > div > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+body.noor-page #heynuo-header > div > div:last-child {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+body.noor-page #heynuo-header .header-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.375rem;
+  border-radius: 0.5rem;
+  color: rgb(var(--color-primary));
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+
+body.noor-page #heynuo-header .header-brand-link:hover {
+  opacity: 0.9;
+}
+
+body.noor-page #heynuo-header .header-brand-link:focus-visible {
+  outline: 2px solid rgb(var(--color-primary));
+  outline-offset: 2px;
+}
+
+body.noor-page #heynuo-header .header-brand-mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  background: rgb(var(--color-primary-container));
+  color: rgb(var(--color-on-primary-container));
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+body.noor-page #heynuo-header .header-brand-link > span:nth-child(2) {
+  color: rgb(var(--color-on-surface));
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+body.noor-page #heynuo-header .header-brand-link > .material-symbols-outlined {
+  display: none;
+  color: rgb(var(--color-primary));
+  font-size: 18px;
+  line-height: 1;
+}
+
+body.noor-page #heynuo-header nav[aria-label="Primary Navigation"] {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+body.noor-page #heynuo-header #heynuo-mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: rgb(var(--color-on-surface-variant));
+  cursor: pointer;
+}
+
+body.noor-page #heynuo-header #heynuo-mobile-menu-btn:hover {
+  background: rgb(var(--color-surface-container-low));
+  color: rgb(var(--color-on-surface));
+}
+
+body.noor-page #heynuo-header #heynuo-mobile-menu-btn:focus-visible {
+  outline: 2px solid rgb(var(--color-primary));
+  outline-offset: 2px;
+}
+
+body.noor-page #heynuo-header #heynuo-mobile-menu-btn .material-symbols-outlined {
+  font-size: 22px;
+  line-height: 1;
+}
+
+body.noor-page #heynuo-header .header-search-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.125rem;
+  padding: 0 0.375rem 0 0.625rem;
+  border: 1px solid rgb(var(--color-border-subtle));
+  border-radius: 0.5rem;
+  background: rgb(var(--color-surface-container-low));
+  color: rgb(var(--color-on-surface-variant));
+  cursor: pointer;
+}
+
+body.noor-page #heynuo-header #navSearchBtn .material-symbols-outlined {
+  color: rgb(var(--color-primary));
+  font-size: 17px;
+  line-height: 1;
+}
+
+body.noor-page #heynuo-header .header-search-label {
+  display: none;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+body.noor-page #heynuo-header .header-search-kbd {
+  display: none;
+  align-items: center;
+  height: 1.25rem;
+  padding: 0 0.375rem;
+  border: 1px solid rgb(var(--color-border-subtle));
+  border-radius: 0.375rem;
+  background: rgb(var(--color-surface-container) / 0.9);
+  color: rgb(var(--color-on-surface-variant));
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.625rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+body.noor-page #heynuo-mobile-nav {
+  position: absolute;
+  inset-inline: 0;
+  padding: 0.75rem 1rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgb(var(--color-border-subtle));
+  background: rgb(var(--color-surface));
+}
+
+body.noor-page #heynuo-mobile-nav > div:first-child {
+  margin-bottom: 0.75rem;
+}
+
+body.noor-page #mobileNavSearchBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgb(var(--color-border-subtle));
+  border-radius: 0.5rem;
+  background: rgb(var(--color-surface-container-low));
+  color: rgb(var(--color-on-surface-variant));
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+body.noor-page #mobileNavSearchBtn > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+body.noor-page #mobileNavSearchBtn .material-symbols-outlined {
+  color: rgb(var(--color-primary));
+  font-size: 18px;
+  line-height: 1;
+}
+
+body.noor-page #mobileNavSearchBtn kbd {
+  padding: 0.125rem 0.375rem;
+  border: 1px solid rgb(var(--color-border-subtle));
+  border-radius: 0.25rem;
+  background: rgb(var(--color-surface));
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.625rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+body.noor-page #heynuo-mobile-nav > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* This page has no Tailwind bundle, so the drawer's utility classes cannot
+   supply the link colour or remove the browser's default underline. */
+body.noor-page #heynuo-mobile-nav a {
+  min-height: 44px;
+  color: rgb(var(--color-on-surface-variant));
+  text-decoration: none;
+}
+
+body.noor-page #heynuo-mobile-nav a:hover,
+body.noor-page #heynuo-mobile-nav a:focus-visible {
+  color: rgb(var(--color-on-surface));
+  background: rgb(var(--color-surface-container-low));
+}
+
+body.noor-page #heynuo-mobile-nav a[aria-current="page"] {
+  color: rgb(var(--color-primary));
+  background: rgb(var(--color-surface-container-low));
+  font-weight: 600;
+}
+
+@media (max-width: 639px) {
+  body.noor-page #heynuo-header #navSearchBtn {
+    width: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 640px) {
+  body.noor-page #heynuo-header .header-brand-link > .material-symbols-outlined {
+    display: inline-block;
+  }
+
+  body.noor-page #heynuo-header .header-search-label {
+    display: inline;
+  }
+}
+
+@media (min-width: 768px) {
+  body.noor-page #heynuo-header .header-search-kbd {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 900px) {
+  body.noor-page #heynuo-header nav[aria-label="Primary Navigation"] {
+    display: flex;
+  }
+
+  body.noor-page #heynuo-header #heynuo-mobile-menu-btn,
+  body.noor-page #heynuo-mobile-nav {
+    display: none;
+  }
+}
+
+.noor-main {
+  padding-top: calc(3.5rem + env(safe-area-inset-top, 0px));
+}
+
+.noor-shell {
+  width: min(100% - 2rem, 1180px);
+  margin-inline: auto;
+}
+
+.noor-skip {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.7rem 1rem;
+  border-radius: 0.6rem;
+  background: #005c55;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.noor-skip:focus {
+  top: calc(0.75rem + env(safe-area-inset-top, 0px));
+  outline: 3px solid #f0b429;
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+
+.noor-hero-wrap {
+  padding: clamp(1.75rem, 5vw, 4.25rem) 0 1.25rem;
+}
+
+.noor-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  list-style: none;
+  color: #5a6d68;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.noor-breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.noor-breadcrumb li + li::before {
+  content: "/";
+  color: #b3a98f;
+}
+
+.noor-breadcrumb a {
+  color: #005c55;
+  text-decoration: none;
+}
+
+.noor-breadcrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.noor-breadcrumb [aria-current="page"] {
+  color: #5a6d68;
+}
+
+.noor-panel--hero {
+  padding: clamp(2.25rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem);
+  border-radius: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.noor-panel--hero .noor-panel-title {
+  max-width: 20ch;
+}
+
+.noor-hero-footnote {
+  margin: 0.35rem 0 0;
+  color: #5a6d68;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   Sticky chapter navigation
+   -------------------------------------------------------------------------- */
+
+.noor-anchor-wrap {
+  position: sticky;
+  z-index: 30;
+  top: calc(3.5rem + env(safe-area-inset-top, 0px) + 0.75rem);
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0 1.25rem;
+}
+
+.noor-anchor-nav {
+  display: flex;
+  gap: 0.2rem;
+  max-width: 100%;
+  padding: 0.35rem;
+  overflow-x: auto;
+  border: 1px solid rgba(18, 60, 56, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.94);
+  box-shadow: 0 10px 26px -22px rgba(5, 46, 43, 0.55);
+  scrollbar-width: none;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.noor-anchor-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.noor-anchor-nav a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 38px;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  color: #4f625e;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.noor-anchor-nav a:hover,
+.noor-anchor-nav a:focus-visible {
+  background: #e9f3ef;
+  color: #005c55;
+}
+
+.noor-anchor-nav a:focus-visible {
+  outline: 2px solid rgba(240, 180, 41, 0.7);
+  outline-offset: 1px;
+}
+
+/* Active section highlighting — reflects the currently-in-view chapter */
+.noor-anchor-nav a[aria-current="true"] {
+  background: linear-gradient(135deg, #0f766e 0%, #005c55 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px -4px rgba(15, 118, 110, 0.55);
+}
+
+.noor-anchor-nav a[aria-current="true"]:hover {
+  background: linear-gradient(135deg, #0a5c55 0%, #004540 100%);
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Introduction
+   -------------------------------------------------------------------------- */
+
+.noor-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: stretch;
+  margin: clamp(1rem, 3vw, 2rem) 0 clamp(2rem, 5vw, 3.5rem);
+}
+
+.noor-intro-copy {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(18, 60, 56, 0.12);
+  border-radius: 1.5rem;
+  background: rgba(255, 253, 248, 0.72);
+}
+
+.noor-eyebrow {
+  margin: 0 0 0.55rem;
+  color: #9a6a12;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.noor-intro-copy h2 {
+  max-width: 26ch;
+  margin: 0 0 0.7rem;
+  color: #123c38;
+  font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.noor-intro-copy p {
+  margin: 0;
+  color: #4f625e;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.noor-intro-copy p + p {
+  margin-top: 0.75rem;
+}
+
+.noor-intro-card {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid rgba(183, 121, 31, 0.22);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(ellipse 120% 80% at 100% 0%, rgba(240, 180, 41, 0.13), transparent 60%),
+    #fffdf8;
+}
+
+.noor-intro-card h3 {
+  margin: 0 0 0.75rem;
+  color: #123c38;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+}
+
+.noor-intro-card ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.noor-intro-card li {
+  position: relative;
+  padding-left: 1.2rem;
+  color: #4f625e;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.noor-intro-card li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: #d97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   Chapters
+   -------------------------------------------------------------------------- */
+
+.noor-section {
+  margin-top: clamp(3rem, 7vw, 5rem);
+  /* The shell already contributes 4.25rem of scroll padding for the fixed
+     header. Add the sticky chapter nav's remaining height so an anchor lands
+     just below the pill instead of leaving a 70px gap. */
+  scroll-margin-top: 5.25rem;
+}
+
+.noor-section-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.35rem 1rem;
+  align-items: start;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid rgba(18, 60, 56, 0.14);
+}
+
+.noor-section-num {
+  display: inline-flex;
+  grid-row: span 2;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.6rem;
+  height: 2.6rem;
+  padding: 0 0.6rem;
+  border: 1px solid rgba(183, 121, 31, 0.24);
+  border-radius: 999px;
+  background: rgba(183, 121, 31, 0.09);
+  color: #9a6a12;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.noor-section-title {
+  margin: 0;
+  color: #123c38;
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.noor-section-sub {
+  grid-column: 2;
+  max-width: 46rem;
+  margin: 0.15rem 0 0;
+  color: #5a6d68;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.noor-section-count {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+  color: #7a5a1f;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.noor-verse-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+/* The Light Verse is the anchor of the collection, so it spans the full grid
+   and sets the supplied opening line beside the complete Uthmani ayah. */
+.noor-verse--featured {
+  grid-column: 1 / -1;
+}
+
+.noor-verse-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-rows: auto auto;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: start;
+}
+
+.noor-verse-featured > .noor-verse-quote {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.noor-verse-featured > .noor-verse-full {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.noor-verse-featured > .noor-reflection {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 0;
+  border-top-color: rgba(183, 121, 31, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   Verse cards
+   -------------------------------------------------------------------------- */
+
+.noor-verse {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.1rem, 2.2vw, 1.6rem);
+  border: 1px solid rgba(18, 60, 56, 0.13);
+  border-radius: 1.25rem;
+  background: #fffdf8;
+  box-shadow: 0 16px 36px -32px rgba(5, 46, 43, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.noor-verse::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #0f766e 0%, #f0b429 55%, #c2410c 100%);
+  opacity: 0.55;
+}
+
+.noor-verse:hover {
+  border-color: rgba(15, 118, 110, 0.3);
+  box-shadow: 0 24px 46px -32px rgba(5, 46, 43, 0.55);
+  transform: translateY(-2px);
+}
+
+.noor-verse-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+/* The ayah reference (e.g. 24:35) is the anchor of every card, so it is
+   highlighted as a glowing lamplight-gold badge with a small lamp dot, rather
+   than a quiet teal chip. */
+.noor-ref {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 36px;
+  padding: 0.34rem 0.95rem 0.34rem 0.8rem;
+  border: 1px solid rgba(183, 121, 31, 0.42);
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg, #ffeba9 0%, #f7c948 36%, #f0b429 62%, #d97706 100%);
+  color: #3b2a04;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  box-shadow:
+    0 8px 18px -8px rgba(217, 119, 6, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(120, 70, 10, 0.22);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.noor-ref::before {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff8dc, #f0b429 58%, #b45309 100%);
+  box-shadow: 0 0 7px rgba(255, 240, 180, 0.95);
+}
+
+.noor-surah {
+  color: #4a5c57;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+/* The Light Verse leads with the supplied opening line and pairs it with the
+   complete Uthmani ayah, so neither the exact quote nor the full passage is
+   hidden behind a control. */
+.noor-verse--featured {
+  background:
+    radial-gradient(ellipse 90% 70% at 100% 0%, rgba(240, 180, 41, 0.12), transparent 62%),
+    #fffdf8;
+}
+
+.noor-verse-quote {
+  margin: 0;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid rgba(183, 121, 31, 0.22);
+  border-inline-start: 3px solid #d9a441;
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, rgba(240, 180, 41, 0.1), rgba(15, 118, 110, 0.05));
+}
+
+.noor-verse-quote .noor-arabic {
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border-bottom: 0;
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  line-height: 1.95;
+}
+
+.noor-verse-quote .noor-translation {
+  color: #344b46;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.noor-verse-full {
+  padding: 0.95rem 1rem 1.05rem;
+  border: 1px solid rgba(18, 60, 56, 0.1);
+  border-radius: 0.9rem;
+  background: rgba(255, 253, 248, 0.62);
+}
+
+.noor-verse-full-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.55rem;
+  color: #7a5a1f;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.noor-verse-full-label .material-symbols-outlined {
+  color: #b7791f;
+  font-size: 17px;
+}
+
+.noor-verse-full-meta {
+  margin-left: auto;
+  color: #8a6a2f;
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+}
+
+.noor-verse-full > .noor-arabic {
+  margin-top: 0;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  line-height: 1.95;
+}
+
+.noor-verse-full > .noor-translation {
+  font-size: 0.88rem;
+  line-height: 1.68;
+}
+
+@media (max-width: 1099px) {
+  .noor-verse-featured {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .noor-verse-featured > .noor-verse-quote,
+  .noor-verse-featured > .noor-verse-full,
+  .noor-verse-featured > .noor-reflection {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .noor-verse-featured > .noor-reflection {
+    margin-top: 0;
+  }
+}
+
+.noor-arabic {
+  margin: 0 0 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed rgba(18, 60, 56, 0.14);
+  color: #123c38;
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  line-height: 2.1;
+  text-align: right;
+  word-spacing: 0.08em;
+  /* Better Arabic typography: enable ligatures, contextual forms, and proper numeral rendering */
+  font-variant-ligatures: common-ligatures contextual;
+  font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1;
+  text-wrap: pretty;
+  /* Prevent line breaks in the middle of Arabic words */
+  overflow-wrap: break-word;
+  hyphens: none;
+}
+
+.noor-translation {
+  margin: 0;
+  color: #4f625e;
+  font-size: 0.94rem;
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+
+/* Enhanced focus states for accessibility */
+.noor-verse:focus-visible,
+.noor-anchor-nav a:focus-visible,
+.noor-panel-cta:focus-visible,
+.noor-panel-chips a:focus-visible {
+  outline: 3px solid rgba(240, 180, 41, 0.7);
+  outline-offset: 3px;
+}
+
+/* Ensure verse cards are focusable and show clear focus */
+.noor-verse:focus-visible {
+  border-color: rgba(240, 180, 41, 0.55);
+  box-shadow:
+    0 24px 46px -32px rgba(5, 46, 43, 0.55),
+    0 0 0 3px rgba(240, 180, 41, 0.4);
+}
+
+.noor-translation + .noor-translation {
+  margin-top: 0.65rem;
+}
+
+.noor-verse-divider {
+  height: 1px;
+  margin: 1rem 0;
+  background: linear-gradient(90deg, transparent, rgba(183, 121, 31, 0.4), transparent);
+}
+
+.noor-reflection {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(18, 60, 56, 0.1);
+  color: #6b5a2e;
+  font-size: 0.84rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.noor-reflection .material-symbols-outlined {
+  flex: none;
+  color: #d97706;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.noor-reflection-label {
+  display: inline-block;
+  margin-right: 0.35rem;
+  color: #9a6a12;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Light versus darkness — inverted chapter
+   -------------------------------------------------------------------------- */
+
+.noor-section--dark {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding: clamp(1.25rem, 3vw, 2.75rem);
+  border-radius: clamp(1.5rem, 3vw, 2.25rem);
+  background:
+    radial-gradient(ellipse 70% 60% at 50% -10%, rgba(240, 180, 41, 0.13), transparent 62%),
+    radial-gradient(ellipse 60% 60% at 100% 100%, rgba(15, 118, 110, 0.22), transparent 65%),
+    #062b28;
+  box-shadow: 0 30px 70px -40px rgba(4, 31, 29, 0.8);
+  color: #f7f1e3;
+}
+
+.noor-section--dark::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(247, 241, 227, 0.45) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 78% 16%, rgba(240, 180, 41, 0.45) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 64% 74%, rgba(247, 241, 227, 0.3) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 30% 86%, rgba(240, 180, 41, 0.3) 0 1px, transparent 1.6px);
+  background-size: 140px 140px, 190px 190px, 230px 230px, 260px 260px;
+  opacity: 0.5;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 78%);
+}
+
+.noor-section--dark > * {
+  position: relative;
+  z-index: 1;
+}
+
+.noor-section--dark .noor-section-head {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.noor-section--dark .noor-section-num {
+  border-color: rgba(240, 180, 41, 0.3);
+  background: rgba(240, 180, 41, 0.1);
+  color: #f4c66a;
+}
+
+.noor-section--dark .noor-section-title {
+  color: #fbf7ea;
+}
+
+.noor-section--dark .noor-section-sub {
+  color: rgba(247, 241, 227, 0.72);
+}
+
+.noor-section--dark .noor-section-count {
+  color: rgba(244, 198, 106, 0.9);
+}
+
+.noor-section--dark .noor-verse {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: none;
+}
+
+.noor-section--dark .noor-verse:hover {
+  border-color: rgba(240, 180, 41, 0.34);
+  background: rgba(255, 255, 255, 0.065);
+  box-shadow: 0 20px 40px -30px rgba(0, 0, 0, 0.65);
+}
+
+.noor-section--dark .noor-ref {
+  border-color: rgba(240, 180, 41, 0.55);
+  background: linear-gradient(135deg, #b45309 0%, #d97706 45%, #f0b429 75%, #fff4c4 100%);
+  color: #241a02;
+  box-shadow:
+    0 8px 18px -8px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.noor-section--dark .noor-ref::before {
+  background: radial-gradient(circle at 34% 30%, #ffffff, #fde68a 58%, #f59e0b 100%);
+  box-shadow: 0 0 7px rgba(255, 244, 214, 0.9);
+}
+
+.noor-section--dark .noor-surah {
+  color: rgba(247, 241, 227, 0.58);
+}
+
+.noor-section--dark .noor-arabic {
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f8e7bd;
+}
+
+.noor-section--dark .noor-translation {
+  color: rgba(247, 241, 227, 0.82);
+}
+
+.noor-section--dark .noor-reflection {
+  border-color: rgba(255, 255, 255, 0.12);
+  color: rgba(244, 198, 106, 0.86);
+}
+
+.noor-section--dark .noor-reflection-label {
+  color: #f4c66a;
+}
+
+/* --------------------------------------------------------------------------
+   Vocabulary table
+   -------------------------------------------------------------------------- */
+
+.noor-terms {
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(18, 60, 56, 0.13);
+  border-radius: 1.25rem;
+  background: #fffdf8;
+  box-shadow: 0 18px 40px -34px rgba(5, 46, 43, 0.45);
+}
+
+.noor-terms-hint {
+  display: none;
+  margin: 0;
+  padding: 0.85rem 1rem 0;
+  color: #5a6d68;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.noor-terms-scroll {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 118, 110, 0.38) transparent;
+}
+
+.noor-terms-scroll:focus-visible {
+  outline: 3px solid rgba(240, 180, 41, 0.65);
+  outline-offset: -3px;
+}
+
+@media (max-width: 767px) {
+  .noor-terms-hint {
+    display: block;
+  }
+
+  .noor-terms-scroll {
+    box-shadow: inset -10px 0 12px -12px rgba(5, 46, 43, 0.45);
+  }
+}
+
+.noor-terms table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+.noor-terms caption {
+  padding: 1rem 1.25rem 0.75rem;
+  color: #5a6d68;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.noor-terms th {
+  padding: 0.8rem 1rem;
+  background: #005c55;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.noor-terms td {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid rgba(18, 60, 56, 0.09);
+  color: #4f625e;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  vertical-align: top;
+}
+
+.noor-terms tbody tr:nth-child(even) {
+  background: rgba(15, 118, 110, 0.035);
+}
+
+.noor-term-ar {
+  color: #005c55;
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.noor-term-tr {
+  color: #9a6a12;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.noor-term-refs {
+  color: #005c55;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Closing
+   -------------------------------------------------------------------------- */
+
+.noor-closing {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: clamp(3rem, 7vw, 5rem) 0 1.25rem;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border-radius: clamp(1.5rem, 3vw, 2.25rem);
+  background:
+    radial-gradient(ellipse 80% 70% at 50% -10%, rgba(240, 180, 41, 0.2), transparent 62%),
+    linear-gradient(135deg, #0b3d39 0%, #062b28 58%, #041f1d 100%);
+  box-shadow: 0 32px 70px -40px rgba(4, 31, 29, 0.8);
+  color: #f7f1e3;
+  text-align: center;
+}
+
+.noor-closing::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -40%;
+  left: 50%;
+  width: min(38rem, 90%);
+  aspect-ratio: 2 / 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(240, 180, 41, 0.24), transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.noor-closing > * {
+  position: relative;
+  z-index: 1;
+}
+
+.noor-closing h2 {
+  max-width: 24ch;
+  margin: 0 auto 0.75rem;
+  color: #fbf7ea;
+  font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.noor-closing p {
+  max-width: 44rem;
+  margin: 0 auto;
+  color: rgba(247, 241, 227, 0.78);
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.noor-closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 1.25rem;
+}
+
+.noor-closing .noor-panel-cta {
+  background: #f0b429;
+  color: #123c38;
+  box-shadow: 0 14px 28px -14px rgba(240, 180, 41, 0.55);
+}
+
+.noor-closing .noor-panel-cta:hover {
+  background: #f7c948;
+}
+
+.noor-closing .noor-panel-cta--ghost {
+  background: transparent;
+  color: #f7f1e3;
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow: none;
+}
+
+.noor-closing .noor-panel-cta--ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.noor-credit {
+  margin: 0 0 3rem;
+  color: #5a6d68;
+  font-size: 0.74rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Motion
+   -------------------------------------------------------------------------- */
+
+@keyframes noor-glow-breathe {
+  0% {
+    opacity: 0.65;
+    transform: translateX(-50%) scale(0.96) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.04) translateZ(0);
+  }
+}
+
+@keyframes noor-beam-breathe {
+  0% {
+    opacity: 0.78;
+    transform: scaleX(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1.08);
+  }
+}
+
+@keyframes noor-icon-pulse {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    transform: scale(1.08) rotate(8deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .noor-intro {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .noor-panel {
+    gap: 0.75rem;
+  }
+
+  .noor-panel-title {
+    max-width: 16ch;
+  }
+
+  .noor-panel-meta {
+    gap: 0.35rem 0.6rem;
+  }
+
+  .noor-panel-meta span:not(:last-child)::after {
+    margin-left: 0.6rem;
+  }
+
+  .noor-section-head {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .noor-section-count {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: 0.15rem;
+  }
+
+  .noor-anchor-wrap {
+    /* Sit flush under the fixed header on phones: the old 0.4rem gap let the
+       previous section's text show through while the page was scrolled. */
+    top: calc(3.5rem + env(safe-area-inset-top, 0px));
+    justify-content: flex-start;
+    margin-inline: -0.25rem;
+    padding-top: 0;
+    padding-inline: 0.25rem;
+  }
+
+  .noor-anchor-nav {
+    width: 100%;
+    border-radius: 1rem;
+  }
+
+  .noor-terms table {
+    min-width: 640px;
+  }
+}
+
+@media (max-width: 420px) {
+  .noor-panel-title {
+    font-size: 1.65rem;
+  }
+
+  .noor-panel-cta {
+    width: 100%;
+  }
+
+  .noor-panel-actions {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noor-panel-glow,
+  .noor-panel-beam,
+  .noor-panel-kicker .material-symbols-outlined {
+    animation: none !important;
+  }
+
+  .noor-panel-cta,
+  .noor-panel-chips a,
+  .noor-verse,
+  .noor-panel-cta .material-symbols-outlined {
+    transition: none !important;
+  }
+
+  .noor-verse:hover,
+  .noor-panel-cta:hover,
+  .noor-panel-chips a:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  body.noor-page {
+    background: #ffffff;
+  }
+
+  .noor-anchor-wrap,
+  .noor-panel-actions,
+  .noor-panel-chips,
+  .noor-closing-actions,
+  .noor-panel-glow,
+  .noor-panel-beam {
+    display: none;
+  }
+
+  .noor-panel,
+  .noor-verse,
+  .noor-terms,
+  .noor-section--dark,
+  .noor-closing {
+    box-shadow: none;
+    border-color: #e0e0e0 !important;
+  }
+
+  .noor-section--dark,
+  .noor-closing {
+    color: #123c38;
+    background: #ffffff;
+  }
+
+  .noor-ref {
+    background: #f0b429 !important;
+    color: #123c38 !important;
+    border-color: #b7791f !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .noor-ref::before {
+    background: #d97706 !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .noor-arabic {
+    font-size: 1.4rem;
+    line-height: 2.0;
+    border-color: #e0e0e0;
+  }
+
+  .noor-verse-quote {
+    background: #fffdf8 !important;
+    border-color: #e0e0e0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .noor-verse-full {
+    background: #fafafa !important;
+    border-color: #e0e0e0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .noor-terms {
+    border-color: #e0e0e0 !important;
+  }
+
+  .noor-terms th {
+    background: #123c38 !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .noor-terms td {
+    border-color: #e0e0e0 !important;
+  }
+
+  .noor-terms tbody tr:nth-child(even) {
+    background: #fafafa !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  a[href^="#"] {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  @page {
+    margin: 2cm;
+  }
+}
