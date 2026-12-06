@@ -13,6 +13,7 @@ const sharedLayoutScript = fs.readFileSync(path.join(__dirname, '..', 'js', 'sha
 const globalScript = fs.readFileSync(path.join(__dirname, '..', 'js', 'script.js'), 'utf8');
 const quranPageScript = fs.readFileSync(path.join(__dirname, '..', 'js', 'quran-page.js'), 'utf8');
 const homeHtml = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const endHtml = fs.readFileSync(path.join(__dirname, '..', 'end.html'), 'utf8');
 const quranHtml = fs.readFileSync(path.join(__dirname, '..', 'quran.html'), 'utf8');
 const verseHtml = fs.readFileSync(path.join(__dirname, '..', 'quran-verses.html'), 'utf8');
 const remixHtml = fs.readFileSync(path.join(__dirname, '..', 'Byealtareremix.html'), 'utf8');
@@ -30,6 +31,12 @@ test('the homepage preloads its LCP poster at high priority', () => {
   assert.ok(preload, 'the featured video poster should be preloaded');
   assert.match(preload[0], /\bfetchpriority="high"/);
   assert.match(homeHtml, /poster="assets\/posters\/featured\.jpg\.svg"/);
+});
+
+test('desktop pages leave browser zoom under user control', () => {
+  assert.doesNotMatch(sharedLayoutCss, /zoom\s*:\s*0\.75/);
+  assert.doesNotMatch(sharedLayoutMinCss, /zoom:(?:0)?\.75/);
+  assert.doesNotMatch(endHtml, /width:\s*133\.333333vw/);
 });
 
 test('the Quran reader slash shortcut focuses Surah search instead of opening the global palette', () => {

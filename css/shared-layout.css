@@ -41,13 +41,6 @@
   main > :last-child { margin-bottom: 0 !important; }
 }
 
-/* Match the requested 75% desktop presentation without shrinking touch layouts. */
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  html {
-    zoom: 0.75;
-  }
-}
-
 /* Scrollbar: keep native scrollbars visible for keyboard and assistive-tech
    users. Only suppress them on overflow containers that are intentionally
    decorative or have alternative scroll affordances. */
