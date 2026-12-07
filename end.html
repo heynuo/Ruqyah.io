@@ -64,8 +64,98 @@
   <link rel="stylesheet" href="css/quran-light.css?v=2026-12-06-zoom-fix-1">
   <link rel="stylesheet" href="css/animated-heart.css?v=2026-11-15-bg-1">
   <style>
+    .final-frame {
+      --final-rgb-spectrum: linear-gradient(
+        90deg,
+        #ff3b64 0%,
+        #ff6b3d 8%,
+        #ff9f2e 16%,
+        #f6d54a 27%,
+        #8fdc6a 38%,
+        #35c77b 48%,
+        #20b8d5 59%,
+        #3975e8 70%,
+        #7a63e8 79%,
+        #b45ad8 88%,
+        #ec4b9b 94%,
+        #ff3b64 100%
+      );
+      position: relative;
+      left: 50%;
+      width: 100vw;
+      max-width: 100vw;
+      margin-left: -50vw;
+      overflow-x: clip;
+    }
+
+    #main-content {
+      padding-bottom: 0;
+    }
+
+    .final-edge {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 5;
+      display: block;
+      pointer-events: none;
+    }
+
+    .final-edge--top {
+      top: 0;
+    }
+
+    .final-edge--bottom {
+      bottom: 0;
+    }
+
+    .final-edge::before,
+    .final-edge::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background-image: var(--final-rgb-spectrum);
+      background-size: 200% 100%;
+      animation: final-edge-flow 8s linear infinite;
+    }
+
+    .final-edge::before {
+      z-index: 1;
+    }
+
+    .final-edge::after {
+      z-index: 0;
+      filter: blur(18px);
+      opacity: 0.85;
+      transform: scaleY(8);
+      animation:
+        final-edge-flow 8s linear infinite,
+        final-edge-breathe 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes final-edge-flow {
+      to {
+        background-position: 200% 0;
+      }
+    }
+
+    @keyframes final-edge-breathe {
+      from { opacity: 0.75; }
+      to { opacity: 1; }
+    }
+
     #final-video {
-      min-height: clamp(280px, 26vw, 340px);
+      min-height: clamp(360px, 30vw, 460px);
+    }
+
+    #final-video .end-bye-bye-content {
+      gap: clamp(1rem, 2vw, 1.4rem);
+      padding-block: clamp(3rem, 6vw, 4.5rem);
+    }
+
+    #final-video .end-bye-bye-arabic {
+      font-size: clamp(1.9rem, 3.2vw, 2.8rem);
     }
 
     .disco-page-backdrop {
@@ -155,8 +245,29 @@
 
     #final-video .end-bye-bye-scrim {
       background:
-        linear-gradient(180deg, rgba(3, 8, 7, 0.1) 0%, rgba(3, 8, 7, 0.22) 55%, rgba(3, 8, 7, 0.42) 100%),
-        radial-gradient(ellipse 78% 78% at 50% 46%, rgba(3, 8, 7, 0.22) 0%, rgba(3, 8, 7, 0.08) 100%);
+        linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%),
+        radial-gradient(ellipse 78% 78% at 50% 46%, rgba(3, 8, 7, 0.16) 0%, rgba(3, 8, 7, 0.08) 100%);
+    }
+
+    #final-video .end-bye-bye-secondary {
+      border-color: rgba(255, 255, 255, 0.72);
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    #final-video .end-bye-bye-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 18px rgba(122, 77, 255, 0.45), 0 0 30px rgba(31, 182, 255, 0.25);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .final-edge::before,
+      .final-edge::after {
+        animation: none;
+      }
     }
 
     #end-bye-bye .end-bye-bye-video {
@@ -564,41 +675,33 @@
 
     </div>
 
-    <!-- Upper RGB Color-Changing Stripe Divider (Neon Pulse · Sharp 3px · Slim 16px) -->
-    <div class="rgb-stripe-wrapper stripe-slim stripe-sharp glow-100 speed-6s mode-pulse my-6" role="separator" aria-label="Decorative RGB Stripe Divider - Upper">
-      <div class="rgb-stripe-glow mode-comet radius-sharp height-slim glow-100 speed-6s" aria-hidden="true"></div>
-      <div class="rgb-stripe-bar mode-comet radius-sharp height-slim speed-6s"></div>
-    </div>
-
-    <section id="final-video" class="end-bye-bye" aria-labelledby="final-video-title">
-      <div class="end-bye-bye-video-pair" aria-hidden="true">
-        <video id="final-video-background" class="end-bye-bye-video" muted playsinline preload="none" tabindex="-1">
-          <source data-media-src="assets/videos/final-video-car.mp4" type="video/mp4">
-        </video>
-        <video id="final-video-background-secondary" class="end-bye-bye-video" muted playsinline preload="none" tabindex="-1">
-          <source data-media-src="assets/videos/end-second-loop.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="end-bye-bye-scrim" aria-hidden="true"></div>
-      <div class="end-bye-bye-content">
-        <p class="end-bye-bye-arabic" dir="rtl" lang="ar">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</p>
-        <span class="end-bye-bye-kicker">A Moment of Gratitude</span>
-        <h2 id="final-video-title" class="end-bye-bye-title">Thank You, Allah</h2>
-        <div class="end-bye-bye-divider" aria-hidden="true"><span></span><span>✦</span><span></span></div>
-        <p class="end-bye-bye-copy">Alhamdulillah · Shukriya · Ash-Shukru Lillah</p>
-        <div class="end-bye-bye-actions">
-          <button id="final-video-audio-toggle" type="button" class="end-bye-bye-secondary font-ui-interactive cursor-pointer" aria-label="Listen to this moment" aria-pressed="false">
-            <span id="final-video-audio-icon" class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
-            <span id="final-video-audio-label">Listen to this moment</span>
-          </button>
+    <div class="final-frame">
+      <span class="final-edge final-edge--top" aria-hidden="true"></span>
+      <section id="final-video" class="end-bye-bye" aria-labelledby="final-video-title">
+        <div class="end-bye-bye-video-pair" aria-hidden="true">
+          <video id="final-video-background" class="end-bye-bye-video" muted playsinline preload="none" tabindex="-1">
+            <source data-media-src="assets/videos/final-video-car.mp4" type="video/mp4">
+          </video>
+          <video id="final-video-background-secondary" class="end-bye-bye-video" muted playsinline preload="none" tabindex="-1">
+            <source data-media-src="assets/videos/end-second-loop.mp4" type="video/mp4">
+          </video>
         </div>
-      </div>
-    </section>
-
-    <!-- Lower RGB Color-Changing Stripe Divider (Neon Pulse · Sharp 3px · Slim 16px) -->
-    <div class="rgb-stripe-wrapper stripe-slim stripe-sharp glow-100 speed-6s mode-pulse mt-6 mb-2" role="separator" aria-label="Decorative RGB Stripe Divider - Lower">
-      <div class="rgb-stripe-glow mode-comet radius-sharp height-slim glow-100 speed-6s" aria-hidden="true"></div>
-      <div class="rgb-stripe-bar mode-comet radius-sharp height-slim speed-6s"></div>
+        <div class="end-bye-bye-scrim" aria-hidden="true"></div>
+        <div class="end-bye-bye-content">
+          <p class="end-bye-bye-arabic" dir="rtl" lang="ar">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</p>
+          <span class="end-bye-bye-kicker">A Moment of Gratitude</span>
+          <h2 id="final-video-title" class="end-bye-bye-title">Thank You, Allah</h2>
+          <div class="end-bye-bye-divider" aria-hidden="true"><span></span><span>✦</span><span></span></div>
+          <p class="end-bye-bye-copy">Alhamdulillah · Shukriya · Ash-Shukru Lillah</p>
+          <div class="end-bye-bye-actions">
+            <button id="final-video-audio-toggle" type="button" class="end-bye-bye-secondary font-ui-interactive cursor-pointer" aria-label="Listen to this moment" aria-pressed="false">
+              <span id="final-video-audio-icon" class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+              <span id="final-video-audio-label">Listen to this moment</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <span class="final-edge final-edge--bottom" aria-hidden="true"></span>
     </div>
   </main>
 
