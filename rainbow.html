@@ -24,7 +24,7 @@
   <meta name="twitter:title" content="RGB Stripe Divider — Ruqyah">
   <meta name="twitter:description" content="Interactive showcase of the RGB stripe divider used across Ruqyah — tune colors, speed, height, radius and glow, preview it before the footer, then copy a self-contained snippet.">
   <meta name="twitter:image" content="https://heynuo.github.io/Ruqyah.io/assets/banners/og-banner.jpg">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20x='5'%20y='38'%20width='90'%20height='24'%20rx='12'%20fill='url(%23rgb)'/%3E%3Cdefs%3E%3ClinearGradient%20id='rgb'%20x1='0'%20y1='0'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0%25'%20stop-color='%23ff0055'/%3E%3Cstop%20offset='35%25'%20stop-color='%23ffaa00'/%3E%3Cstop%20offset='70%25'%20stop-color='%2300ffcc'/%3E%3Cstop%20offset='100%25'%20stop-color='%237700ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20x='5'%20y='38'%20width='90'%20height='24'%20rx='12'%20fill='url(%23rgb)'/%3E%3Cdefs%3E%3ClinearGradient%20id='rgb'%20x1='0'%20y1='0'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0%25'%20stop-color='%23ff3b64'/%3E%3Cstop%20offset='35%25'%20stop-color='%23f6d54a'/%3E%3Cstop%20offset='70%25'%20stop-color='%2320b8d5'/%3E%3Cstop%20offset='100%25'%20stop-color='%237a63e8'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -53,15 +53,18 @@
       --rgb-stripe-radius: 9999px;
       --rgb-spectrum: linear-gradient(
         90deg,
-        #FF0055 0%,
-        #FF5500 12%,
-        #FFAA00 24%,
-        #00E676 38%,
-        #00D4FF 52%,
-        #3B82F6 66%,
-        #8B5CF6 80%,
-        #FF00AA 92%,
-        #FF0055 100%
+        #ff3b64 0%,
+        #ff6b3d 8%,
+        #ff9f2e 16%,
+        #f6d54a 27%,
+        #8fdc6a 38%,
+        #35c77b 48%,
+        #20b8d5 59%,
+        #3975e8 70%,
+        #7a63e8 79%,
+        #b45ad8 88%,
+        #ec4b9b 94%,
+        #ff3b64 100%
       );
     }
 
@@ -106,9 +109,9 @@
       height: 76vh;
       pointer-events: none;
       background:
-        radial-gradient(42% 52% at 24% 30%, rgba(255, 0, 85, 0.12) 0%, transparent 70%),
-        radial-gradient(46% 54% at 72% 26%, rgba(0, 212, 255, 0.13) 0%, transparent 70%),
-        radial-gradient(38% 46% at 52% 52%, rgba(139, 92, 246, 0.1) 0%, transparent 72%);
+        radial-gradient(42% 52% at 24% 30%, rgba(255, 59, 100, 0.12) 0%, transparent 70%),
+        radial-gradient(46% 54% at 72% 26%, rgba(32, 184, 213, 0.13) 0%, transparent 70%),
+        radial-gradient(38% 46% at 52% 52%, rgba(122, 99, 232, 0.1) 0%, transparent 72%);
       filter: blur(40px);
       opacity: 0.85;
     }
@@ -524,6 +527,12 @@
        ========================================================================== */
 
     .rgb-stripe-wrapper {
+      --housing-bg: linear-gradient(180deg, #1c272d 0%, #0a1014 100%);
+      --housing-border: rgba(255, 255, 255, 0.1);
+      --housing-shadow:
+        0 12px 30px -16px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.6);
       position: relative;
       display: flex;
       align-items: center;
@@ -532,23 +541,52 @@
       max-width: 1024px;
       margin: 24px auto 18px;
       padding: 0 40px;
+      isolation: isolate;
+    }
+
+    .preview-canvas[data-theme="light"] .rgb-stripe-wrapper {
+      --housing-bg: linear-gradient(180deg, #ffffff 0%, #f4f8f6 46%, #e3ece9 100%);
+      --housing-border: rgba(8, 20, 24, 0.08);
+      --housing-shadow:
+        0 10px 26px -18px rgba(8, 20, 24, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(8, 20, 24, 0.09);
+    }
+
+    /* Recessed anodized bezel, matching the production divider. */
+    .rgb-stripe-wrapper::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 36px;
+      right: 36px;
+      height: calc(var(--rgb-stripe-height, 22px) + 8px);
+      transform: translateY(-50%);
+      border-radius: calc(var(--rgb-stripe-radius, 9999px) + 4px);
+      background: var(--housing-bg);
+      border: 1px solid var(--housing-border);
+      box-shadow: var(--housing-shadow);
+      pointer-events: none;
+      z-index: 0;
     }
 
     .rgb-stripe-glow {
       position: absolute;
       top: 50%;
-      left: 56px;
-      right: 56px;
+      left: 40px;
+      right: 40px;
       height: var(--rgb-stripe-height, 22px);
       border-radius: var(--rgb-stripe-radius, 9999px);
       transform: translateY(-50%);
+      background-image: var(--rgb-spectrum);
+      background-size: 100% 100%;
+      filter: blur(18px);
       opacity: var(--rgb-glow-opacity, 0.65);
       pointer-events: none;
       transition: opacity 0.25s ease;
-      z-index: 0;
+      z-index: 1;
     }
 
-    .rgb-stripe-glow::before,
     .rgb-stripe-bar::before {
       content: "";
       position: absolute;
@@ -563,25 +601,20 @@
       will-change: transform;
     }
 
-    .rgb-stripe-glow::before {
-      --blur: 18px;
-      filter: blur(var(--blur));
-    }
-
     .rgb-stripe-bar {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
       height: var(--rgb-stripe-height, 22px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.34);
       border-radius: var(--rgb-stripe-radius, 9999px);
       overflow: hidden;
       background-image: var(--rgb-spectrum);
       background-size: 100% 100%;
       box-shadow:
-        0 6px 20px -2px rgba(0, 0, 0, 0.5),
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.7),
-        inset 0 -1.5px 2px rgba(0, 0, 0, 0.45);
+        0 1px 2px rgba(8, 20, 24, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 1px rgba(0, 0, 0, 0.24);
       transition: height 0.25s ease, border-radius 0.25s ease, transform 0.25s ease;
     }
 
@@ -592,13 +625,15 @@
     .rgb-stripe-bar::after {
       content: "";
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      inset: 0;
       z-index: 1;
-      height: 42%;
-      border-radius: var(--rgb-stripe-radius, 9999px) var(--rgb-stripe-radius, 9999px) 0 0;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 100%);
+      border-radius: inherit;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.58) 0%,
+        rgba(255, 255, 255, 0.12) 38%,
+        rgba(255, 255, 255, 0) 58%
+      );
       pointer-events: none;
     }
 
@@ -612,45 +647,66 @@
       }
     }
 
-    .rgb-stripe-wrapper.mode-breathe .rgb-stripe-bar::before,
-    .rgb-stripe-wrapper.mode-breathe .rgb-stripe-glow::before {
-      animation: rgbBreatheAnimation calc(var(--rgb-flow-speed, 4s) * 1.6) ease-in-out infinite alternate;
+    .rgb-stripe-wrapper.mode-breathe .rgb-stripe-bar::before {
+      animation:
+        rgbFlowAnimation calc(var(--rgb-flow-speed, 4s) * 2) linear infinite,
+        rgbBreatheAnimation calc(var(--rgb-flow-speed, 4s) * 1.6) ease-in-out infinite alternate;
     }
 
     @keyframes rgbBreatheAnimation {
       from {
-        filter: blur(var(--blur, 0px)) hue-rotate(0deg) saturate(1.15);
+        filter: hue-rotate(0deg) saturate(1.08);
       }
       to {
-        filter: blur(var(--blur, 0px)) hue-rotate(360deg) saturate(1.4);
+        filter: hue-rotate(36deg) saturate(1.22);
       }
     }
 
-    .rgb-stripe-wrapper.mode-comet .rgb-stripe-bar::before,
-    .rgb-stripe-wrapper.mode-comet .rgb-stripe-glow::before {
-      animation:
-        rgbFlowAnimation var(--rgb-flow-speed, 4s) linear infinite,
-        rgbCometAnimation calc(var(--rgb-flow-speed, 4s) / 3) ease-in-out infinite alternate;
+    /* Neon Pulse: pulse the sheen and halo, never the blur filter. */
+    .rgb-stripe-wrapper.mode-comet .rgb-stripe-bar::after {
+      animation: rgbCometSheen calc(var(--rgb-flow-speed, 4s) / 3) ease-in-out infinite alternate;
     }
 
-    @keyframes rgbCometAnimation {
+    @keyframes rgbCometSheen {
       from {
-        filter: blur(var(--blur, 0px)) brightness(1) saturate(1.05);
+        opacity: 0.62;
       }
       to {
-        filter: blur(var(--blur, 0px)) brightness(1.35) saturate(1.4);
+        opacity: 1;
+      }
+    }
+
+    .rgb-stripe-wrapper.mode-comet .rgb-stripe-glow {
+      animation: rgbCometGlow calc(var(--rgb-flow-speed, 4s) / 3) ease-in-out infinite alternate;
+      transform-origin: 50% 50%;
+    }
+
+    @keyframes rgbCometGlow {
+      from {
+        opacity: calc(var(--rgb-glow-opacity, 0.65) * 0.6);
+        transform: translateY(-50%) scaleY(0.88);
+      }
+      to {
+        opacity: var(--rgb-glow-opacity, 0.65);
+        transform: translateY(-50%) scaleY(1.12);
       }
     }
 
     .rgb-stripe-wrapper.is-paused .rgb-stripe-bar::before,
-    .rgb-stripe-wrapper.is-paused .rgb-stripe-glow::before {
+    .rgb-stripe-wrapper.is-paused .rgb-stripe-bar::after,
+    .rgb-stripe-wrapper.is-paused .rgb-stripe-glow {
       animation-play-state: paused;
     }
 
     @media (prefers-reduced-motion: reduce) {
       .rgb-stripe-wrapper:not(.motion-approved) .rgb-stripe-bar::before,
-      .rgb-stripe-wrapper:not(.motion-approved) .rgb-stripe-glow::before {
-        animation-play-state: paused;
+      .rgb-stripe-wrapper:not(.motion-approved) .rgb-stripe-bar::after,
+      .rgb-stripe-wrapper:not(.motion-approved) .rgb-stripe-glow {
+        animation: none;
+      }
+      .rgb-stripe-wrapper:not(.motion-approved) .rgb-stripe-glow {
+        transform: translateY(-50%);
+        opacity: var(--rgb-glow-opacity, 0.65);
       }
     }
 
@@ -1181,9 +1237,14 @@
         padding: 0 18px;
       }
 
+      .rgb-stripe-wrapper::before {
+        left: 14px;
+        right: 14px;
+      }
+
       .rgb-stripe-glow {
-        left: 30px;
-        right: 30px;
+        left: 18px;
+        right: 18px;
       }
 
       .mock-footer-inner {
@@ -1574,8 +1635,6 @@
 
       const state = { ...DEFAULT_STATE };
       let motionApproved = false;
-      let previewTimer = 0;
-      let lastPreviewColor = '';
 
       const wrapper = document.getElementById('stripeWrapper');
       const previewCanvas = document.getElementById('previewCanvas');
@@ -1598,7 +1657,7 @@
       const modeButtons = Array.from(document.querySelectorAll('[data-mode]'));
       const radiusButtons = Array.from(document.querySelectorAll('[data-radius]'));
       const heightButtons = Array.from(document.querySelectorAll('[data-height]'));
-      const themeButtons = Array.from(document.querySelectorAll('[data-theme]'));
+      const themeButtons = Array.from(document.querySelectorAll('.preview-toolbar [data-theme]'));
 
       const MODE_DETAILS = {
         wave: { label: 'Chroma wave', cls: '' },
@@ -1663,6 +1722,8 @@
         wrapper.classList.toggle('motion-approved', motionApproved);
         previewCanvas.dataset.theme = state.theme;
 
+        speedRange.value = String(state.speed);
+        glowRange.value = String(state.glow);
         speedVal.textContent = formatSpeed(state.speed);
         speedRange.setAttribute('aria-valuetext', `${state.speed} second cycle`);
         glowVal.textContent = `${state.glow}%`;
@@ -1689,7 +1750,7 @@
     --glow: ${glow};
     --height: ${state.height};
     --radius: ${state.radius};
-    --spectrum: linear-gradient(90deg, #FF0055 0%, #FF5500 12%, #FFAA00 24%, #00E676 38%, #00D4FF 52%, #3B82F6 66%, #8B5CF6 80%, #FF00AA 92%, #FF0055 100%);
+    --spectrum: linear-gradient(90deg, #ff3b64 0%, #ff6b3d 8%, #ff9f2e 16%, #f6d54a 27%, #8fdc6a 38%, #35c77b 48%, #20b8d5 59%, #3975e8 70%, #7a63e8 79%, #b45ad8 88%, #ec4b9b 94%, #ff3b64 100%);
     position: relative;
     display: flex;
     align-items: center;
@@ -1698,6 +1759,7 @@
     margin: 3.5rem auto 1.5rem;
     padding: 0 1rem;
     box-sizing: border-box;
+    isolation: isolate;
   }
 
   .rgb-divider *,
@@ -1706,19 +1768,56 @@
     box-sizing: border-box;
   }
 
+  /* Recessed anodized bezel. */
+  .rgb-divider::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(1rem - 4px);
+    right: calc(1rem - 4px);
+    height: calc(var(--height) + 8px);
+    transform: translateY(-50%);
+    border-radius: calc(var(--radius) + 4px);
+    background: linear-gradient(180deg, #ffffff 0%, #f4f8f6 46%, #e3ece9 100%);
+    border: 1px solid rgba(8, 20, 24, 0.08);
+    box-shadow:
+      0 10px 26px -18px rgba(8, 20, 24, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1px 2px rgba(8, 20, 24, 0.09);
+    pointer-events: none;
+    z-index: 0;
+  }
+
   .rgb-divider__glow {
     position: absolute;
     top: 50%;
-    left: 2.5rem;
-    right: 2.5rem;
+    left: 1rem;
+    right: 1rem;
     height: var(--height);
     border-radius: var(--radius);
     transform: translateY(-50%);
+    background-image: var(--spectrum);
+    background-size: 100% 100%;
+    filter: blur(16px);
     opacity: var(--glow);
     pointer-events: none;
+    z-index: 1;
   }
 
-  .rgb-divider__glow::before,
+  .rgb-divider__bar {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: var(--height);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow:
+      0 1px 2px rgba(8, 20, 24, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.24);
+  }
+
   .rgb-divider__bar::before {
     content: "";
     position: absolute;
@@ -1731,43 +1830,16 @@
     background-repeat: repeat-x;
     animation: rgb-divider-flow var(--flow) linear infinite;
     will-change: transform;
-  }
-
-  .rgb-divider__glow::before {
-    --blur: 18px;
-    filter: blur(var(--blur));
-  }
-
-  .rgb-divider__bar {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    height: var(--height);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: var(--radius);
-    overflow: hidden;
-    background-image: var(--spectrum);
-    background-size: 100% 100%;
-    box-shadow:
-      0 6px 20px -2px rgba(0, 0, 0, 0.5),
-      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.7),
-      inset 0 -1.5px 2px rgba(0, 0, 0, 0.45);
-  }
-
-  .rgb-divider__bar::before {
     z-index: 0;
   }
 
   .rgb-divider__bar::after {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
+    inset: 0;
     z-index: 1;
-    height: 42%;
-    border-radius: var(--radius) var(--radius) 0 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 100%);
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.12) 38%, rgba(255, 255, 255, 0) 58%);
     pointer-events: none;
   }
 
@@ -1777,45 +1849,61 @@
     }
   }
 
-  .rgb-divider--breathe .rgb-divider__bar::before,
-  .rgb-divider--breathe .rgb-divider__glow::before {
-    animation: rgb-divider-breathe calc(var(--flow) * 1.6) ease-in-out infinite alternate;
+  .rgb-divider--breathe .rgb-divider__bar::before {
+    animation:
+      rgb-divider-flow calc(var(--flow) * 2) linear infinite,
+      rgb-divider-breathe calc(var(--flow) * 1.6) ease-in-out infinite alternate;
   }
 
   @keyframes rgb-divider-breathe {
     from {
-      filter: blur(var(--blur, 0px)) hue-rotate(0deg) saturate(1.15);
+      filter: hue-rotate(0deg) saturate(1.08);
     }
     to {
-      filter: blur(var(--blur, 0px)) hue-rotate(360deg) saturate(1.4);
+      filter: hue-rotate(36deg) saturate(1.22);
     }
   }
 
-  .rgb-divider--pulse .rgb-divider__bar::before,
-  .rgb-divider--pulse .rgb-divider__glow::before {
-    animation:
-      rgb-divider-flow var(--flow) linear infinite,
-      rgb-divider-pulse calc(var(--flow) / 3) ease-in-out infinite alternate;
+  .rgb-divider--pulse .rgb-divider__bar::after {
+    animation: rgb-divider-sheen calc(var(--flow) / 3) ease-in-out infinite alternate;
+  }
+
+  @keyframes rgb-divider-sheen {
+    from {
+      opacity: 0.62;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .rgb-divider--pulse .rgb-divider__glow {
+    animation: rgb-divider-pulse calc(var(--flow) / 3) ease-in-out infinite alternate;
+    transform-origin: 50% 50%;
   }
 
   @keyframes rgb-divider-pulse {
     from {
-      filter: blur(var(--blur, 0px)) brightness(1) saturate(1.05);
+      opacity: calc(var(--glow) * 0.6);
+      transform: translateY(-50%) scaleY(0.88);
     }
     to {
-      filter: blur(var(--blur, 0px)) brightness(1.35) saturate(1.4);
+      opacity: var(--glow);
+      transform: translateY(-50%) scaleY(1.12);
     }
   }
 
   .rgb-divider.is-paused .rgb-divider__bar::before,
-  .rgb-divider.is-paused .rgb-divider__glow::before {
+  .rgb-divider.is-paused .rgb-divider__bar::after,
+  .rgb-divider.is-paused .rgb-divider__glow {
     animation-play-state: paused;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .rgb-divider:not(.is-motion-approved) .rgb-divider__bar::before,
-    .rgb-divider:not(.is-motion-approved) .rgb-divider__glow::before {
-      animation-play-state: paused;
+    .rgb-divider:not(.is-motion-approved) .rgb-divider__bar::after,
+    .rgb-divider:not(.is-motion-approved) .rgb-divider__glow {
+      animation: none;
     }
   }
 </style>
@@ -1827,13 +1915,13 @@
 
       function buildSiteSnippet() {
         const modeClass = state.mode === 'breathe' ? ' mode-breathe' : state.mode === 'pulse' ? ' mode-pulse' : '';
-        const pauseStyle = state.paused ? ' style="animation-play-state: paused;"' : '';
+        const pausedClass = state.paused ? ' is-paused' : '';
         return `<!-- Requires css/shared-layout.css (Ruqyah pages) -->
-<div class="rgb-stripe-wrapper${modeClass}"
+<div class="rgb-stripe-wrapper${modeClass}${pausedClass}"
      style="--rgb-flow-speed: ${state.speed}s; --rgb-glow-opacity: ${(state.glow / 100).toFixed(2)}; --rgb-stripe-height: ${state.height}; --rgb-stripe-radius: ${state.radius}"
      role="separator" aria-label="Decorative RGB stripe divider">
-  <div class="rgb-stripe-glow" aria-hidden="true"${pauseStyle}></div>
-  <div class="rgb-stripe-bar"${pauseStyle}></div>
+  <div class="rgb-stripe-glow" aria-hidden="true"></div>
+  <div class="rgb-stripe-bar"></div>
 </div>`;
       }
 
@@ -1965,20 +2053,7 @@
       wireCopy(copyStandalone, buildStandaloneSnippet, 'Self-contained RGB stripe snippet copied.');
       wireCopy(copySite, buildSiteSnippet, 'Ruqyah page markup copied.');
 
-      // A tiny color probe keeps the caption honest about what is on screen.
-      function samplePreview() {
-        const bar = wrapper.querySelector('.rgb-stripe-bar');
-        if (!bar) return;
-        const styles = window.getComputedStyle(bar);
-        const color = styles.borderTopColor;
-        if (color && color !== lastPreviewColor) {
-          lastPreviewColor = color;
-        }
-        previewTimer = window.setTimeout(samplePreview, 1000);
-      }
-
       applyState();
-      samplePreview();
     })();
   </script>
 </body>

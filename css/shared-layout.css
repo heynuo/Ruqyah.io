@@ -672,6 +672,21 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   --rgb-glow-opacity: 0.65;
   --rgb-stripe-height: 22px;
   --rgb-stripe-radius: 9999px;
+  --rgb-spectrum: linear-gradient(
+    90deg,
+    #ff3b64 0%,
+    #ff6b3d 8%,
+    #ff9f2e 16%,
+    #f6d54a 27%,
+    #8fdc6a 38%,
+    #35c77b 48%,
+    #20b8d5 59%,
+    #3975e8 70%,
+    #7a63e8 79%,
+    #b45ad8 88%,
+    #ec4b9b 94%,
+    #ff3b64 100%
+  );
   position: relative;
   width: 100%;
   max-width: 1024px;
@@ -681,33 +696,44 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
+  isolation: isolate;
+}
+
+/* Recessed anodized bezel: turns the stripe into a physical light bar. */
+.rgb-stripe-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(1rem - 4px);
+  right: calc(1rem - 4px);
+  height: calc(var(--rgb-stripe-height, 22px) + 8px);
+  transform: translateY(-50%);
+  border-radius: calc(var(--rgb-stripe-radius, 9999px) + 4px);
+  background: linear-gradient(180deg, #ffffff 0%, #f4f8f6 46%, #e3ece9 100%);
+  border: 1px solid rgba(8, 20, 24, 0.08);
+  box-shadow:
+    0 10px 26px -18px rgba(8, 20, 24, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px rgba(8, 20, 24, 0.09);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .rgb-stripe-glow {
   position: absolute;
-  left: 1.5rem;
-  right: 1.5rem;
+  top: 50%;
+  left: 1rem;
+  right: 1rem;
   height: var(--rgb-stripe-height, 22px);
+  transform: translateY(-50%);
   border-radius: var(--rgb-stripe-radius, 9999px);
-  background: linear-gradient(
-    90deg,
-    #FF0055 0%,
-    #FF5500 12%,
-    #FFAA00 24%,
-    #00E676 38%,
-    #00D4FF 52%,
-    #3B82F6 66%,
-    #8B5CF6 80%,
-    #FF00AA 92%,
-    #FF0055 100%
-  );
-  background-size: 200% 100%;
-  animation: rgbFlowAnimation var(--rgb-flow-speed, 4s) linear infinite;
-  filter: blur(18px);
+  background-image: var(--rgb-spectrum);
+  background-size: 100% 100%;
+  filter: blur(var(--rgb-glow-blur, 16px));
   opacity: var(--rgb-glow-opacity, 0.65);
   pointer-events: none;
   z-index: 1;
-  transition: opacity 0.3s ease, filter 0.3s ease;
+  transition: opacity 0.3s ease;
 }
 
 .rgb-stripe-bar {
@@ -715,92 +741,109 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   width: 100%;
   height: var(--rgb-stripe-height, 22px);
   border-radius: var(--rgb-stripe-radius, 9999px);
-  background: linear-gradient(
-    90deg,
-    #FF0055 0%,
-    #FF5500 12%,
-    #FFAA00 24%,
-    #00E676 38%,
-    #00D4FF 52%,
-    #3B82F6 66%,
-    #8B5CF6 80%,
-    #FF00AA 92%,
-    #FF0055 100%
-  );
-  background-size: 200% 100%;
-  animation: rgbFlowAnimation var(--rgb-flow-speed, 4s) linear infinite;
   box-shadow:
-    0 6px 20px -2px rgba(0, 0, 0, 0.5),
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.7),
-    inset 0 -1.5px 2px rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+    0 1px 2px rgba(8, 20, 24, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.34);
   overflow: hidden;
   z-index: 2;
   box-sizing: border-box;
   transition: height 0.25s ease, border-radius 0.25s ease;
 }
 
+/* Transform-based spectrum flow, clipped by the bar. */
 .rgb-stripe-bar::before {
   content: "";
   position: absolute;
   top: 0;
+  bottom: 0;
   left: 0;
-  right: 0;
-  height: 40%;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0.08) 100%
-  );
-  border-radius: var(--rgb-stripe-radius, 9999px) var(--rgb-stripe-radius, 9999px) 0 0;
+  width: 200%;
+  background-image: var(--rgb-spectrum);
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+  animation: rgbStripeFlow var(--rgb-flow-speed, 4s) linear infinite;
+  will-change: transform;
   pointer-events: none;
+  z-index: 0;
 }
 
-/* Keyframes: Standard Flow */
+/* Glass sheen above the flowing spectrum. */
+.rgb-stripe-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.12) 38%,
+    rgba(255, 255, 255, 0) 58%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes rgbStripeFlow {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Legacy flow keyframes are still used by the audio-player seam. */
 @keyframes rgbFlowAnimation {
   0% {
     background-position: 0% 50%;
   }
   100% {
-    background-position: 200% 50%;
+    background-position: 100% 50%;
   }
 }
 
-/* Mode: Neon Pulse (Laser Comet) */
-.rgb-stripe-bar.mode-comet,
+/* Mode: Neon Pulse (comet) — pulse the sheen and halo, not the blur filter. */
+.rgb-stripe-wrapper.mode-comet .rgb-stripe-bar::after,
+.rgb-stripe-bar.mode-comet::after,
+.rgb-stripe-wrapper.mode-pulse .rgb-stripe-bar::after,
+.rgb-stripe-bar.mode-pulse::after {
+  animation: rgbCometSheen calc(var(--rgb-flow-speed, 6s) / 3) ease-in-out infinite alternate;
+}
+
+@keyframes rgbCometSheen {
+  from { opacity: 0.62; }
+  to { opacity: 1; }
+}
+
+.rgb-stripe-wrapper.mode-comet .rgb-stripe-glow,
 .rgb-stripe-glow.mode-comet,
-.rgb-stripe-wrapper.mode-pulse .rgb-stripe-bar,
-.rgb-stripe-wrapper.mode-pulse .rgb-stripe-glow {
-  animation: rgbCometAnimation var(--rgb-flow-speed, 6s) ease-in-out infinite alternate !important;
+.rgb-stripe-wrapper.mode-pulse .rgb-stripe-glow,
+.rgb-stripe-glow.mode-pulse {
+  animation: rgbCometGlow calc(var(--rgb-flow-speed, 6s) / 3) ease-in-out infinite alternate;
+  transform-origin: 50% 50%;
 }
 
-@keyframes rgbCometAnimation {
-  0% {
-    background-position: 0% 50%;
-    filter: brightness(1);
+@keyframes rgbCometGlow {
+  from {
+    opacity: calc(var(--rgb-glow-opacity, 0.65) * 0.6);
+    transform: translateY(-50%) scaleY(0.88);
   }
-  50% {
-    filter: brightness(1.35) saturate(1.4);
-  }
-  100% {
-    background-position: 200% 50%;
-    filter: brightness(1);
+  to {
+    opacity: var(--rgb-glow-opacity, 0.65);
+    transform: translateY(-50%) scaleY(1.12);
   }
 }
 
-/* Mode: Hue Breathe */
-.rgb-stripe-bar.mode-breathe,
-.rgb-stripe-glow.mode-breathe,
-.rgb-stripe-wrapper.mode-breathe .rgb-stripe-bar,
-.rgb-stripe-wrapper.mode-breathe .rgb-stripe-glow {
-  animation: rgbBreatheAnimation var(--rgb-flow-speed, 6s) ease-in-out infinite alternate !important;
-  background-size: 100% 100% !important;
+/* Mode: Hue Breathe — a gentle drift, with the glow left unfiltered. */
+.rgb-stripe-wrapper.mode-breathe .rgb-stripe-bar::before,
+.rgb-stripe-bar.mode-breathe::before {
+  animation:
+    rgbStripeFlow calc(var(--rgb-flow-speed, 6s) * 2) linear infinite,
+    rgbBreatheHue calc(var(--rgb-flow-speed, 6s) * 1.6) ease-in-out infinite alternate;
 }
 
-@keyframes rgbBreatheAnimation {
-  0% { filter: hue-rotate(0deg) saturate(1.2); }
-  50% { filter: hue-rotate(180deg) saturate(1.5); }
-  100% { filter: hue-rotate(360deg) saturate(1.2); }
+@keyframes rgbBreatheHue {
+  from { filter: hue-rotate(0deg) saturate(1.08); }
+  to { filter: hue-rotate(36deg) saturate(1.22); }
 }
 
 /* Modifiers: Corner Radius */
@@ -809,9 +852,6 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
 .rgb-stripe-glow.radius-sharp {
   --rgb-stripe-radius: 3px !important;
   border-radius: 3px !important;
-}
-.rgb-stripe-bar.radius-sharp::before {
-  border-radius: 3px 3px 0 0 !important;
 }
 
 /* Modifiers: Heights */
@@ -823,11 +863,13 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
 }
 
 /* Modifiers: Glow Bloom Intensity */
-.rgb-stripe-wrapper.glow-100,
+.rgb-stripe-wrapper.glow-100 {
+  --rgb-glow-opacity: 1 !important;
+  --rgb-glow-blur: 20px !important;
+}
 .rgb-stripe-glow.glow-100 {
   --rgb-glow-opacity: 1 !important;
-  opacity: 1 !important;
-  filter: blur(20px) !important;
+  --rgb-glow-blur: 20px !important;
 }
 
 /* Modifiers: Speed */
@@ -837,12 +879,30 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   --rgb-flow-speed: 6s !important;
 }
 
+/* Pause hook used by the customizer's generated site snippet. */
+.rgb-stripe-wrapper.is-paused .rgb-stripe-bar::before,
+.rgb-stripe-wrapper.is-paused .rgb-stripe-bar::after,
+.rgb-stripe-wrapper.is-paused .rgb-stripe-glow {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .rgb-stripe-bar,
-  .rgb-stripe-glow,
-  .rgb-stripe-bar.mode-comet,
-  .rgb-stripe-glow.mode-comet {
-    animation-duration: 16s !important;
+  .rgb-stripe-wrapper,
+  .rgb-stripe-wrapper *,
+  .rgb-stripe-wrapper *::before,
+  .rgb-stripe-wrapper *::after {
+    animation: none !important;
+    will-change: auto;
+  }
+  .rgb-stripe-glow {
+    transform: translateY(-50%);
+    opacity: var(--rgb-glow-opacity, 0.65);
+  }
+  .rgb-stripe-bar::before {
+    transform: none;
+  }
+  .rgb-stripe-bar::after {
+    opacity: 1;
   }
 }
 
@@ -1038,7 +1098,7 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
 }
 
 .cmd-palette-input::placeholder {
-  color: rgb(var(--color-on-surface-variant) / 0.65);
+  color: rgb(var(--color-on-surface-variant) / 0.85);
 }
 
 .cmd-palette-esc-badge {
@@ -1510,36 +1570,77 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
      Keep it opaque and skip the filter entirely. */
 }
 
-/* Keep a soft RGB bloom at rest; let it flow while the recitation plays. */
-#audio-player-bar::before {
+/* RGB seam above the player: a crisp core line with a soft bloom.
+   The spectrum is written twice across a 200%-wide background so the
+   resting window already shows the full spectrum, and a 0-100% position
+   sweep is one seamless copy-to-copy loop while audio plays. */
+#audio-player-bar::before,
+#audio-player-bar::after {
   content: "";
   position: absolute;
-  top: -3px;
-  right: 0;
   left: 0;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    #FF0055 0%,
-    #FF5500 12%,
-    #FFAA00 24%,
-    #00E676 38%,
-    #00D4FF 52%,
-    #3B82F6 66%,
-    #8B5CF6 80%,
-    #FF00AA 92%,
-    #FF0055 100%
-  );
-  background-size: 100% 100%;
-  filter: blur(9px);
-  opacity: 0.48;
+  right: 0;
   pointer-events: none;
+  background-image: linear-gradient(
+    90deg,
+    #ff3b64 0%,
+    #ff6b3d 4%,
+    #ff9f2e 8%,
+    #f6d54a 13.5%,
+    #8fdc6a 19%,
+    #35c77b 24%,
+    #20b8d5 29.5%,
+    #3975e8 35%,
+    #7a63e8 39.5%,
+    #b45ad8 44%,
+    #ec4b9b 47%,
+    #ff3b64 50%,
+    #ff6b3d 54%,
+    #ff9f2e 58%,
+    #f6d54a 63.5%,
+    #8fdc6a 69%,
+    #35c77b 74%,
+    #20b8d5 79.5%,
+    #3975e8 85%,
+    #7a63e8 89.5%,
+    #b45ad8 94%,
+    #ec4b9b 97%,
+    #ff3b64 100%
+  );
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  transition: opacity 0.3s ease;
+}
+
+/* Soft bloom above the seam. */
+#audio-player-bar::before {
+  top: -6px;
+  height: 8px;
+  filter: blur(7px);
+  opacity: 0.3;
+}
+
+/* Crisp two-pixel core. */
+#audio-player-bar::after {
+  top: -1px;
+  height: 2px;
+  opacity: 0.5;
+  box-shadow: 0 1px 2px rgba(8, 20, 24, 0.12);
 }
 
 body.is-audio-playing #audio-player-bar::before {
-  background-size: 200% 100%;
-  opacity: 0.82;
+  opacity: 0.55;
+}
+
+body.is-audio-playing #audio-player-bar::after {
+  opacity: 0.92;
   animation: rgbFlowAnimation 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.is-audio-playing #audio-player-bar::after {
+    animation: none;
+  }
 }
 
 /* Cover art tile ---------------------------------------------------------- */
@@ -1732,7 +1833,7 @@ body.is-audio-playing #audio-player-bar #player-meta-details > div:first-child >
 }
 
 #audio-player-bar #player-time-total {
-  color: rgb(var(--color-on-surface) / 0.5);
+  color: rgb(var(--color-on-surface) / 0.75);
 }
 
 body.is-audio-playing #audio-player-bar #player-time-curr {
@@ -2040,7 +2141,7 @@ pre {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  opacity: 0.38;
+  opacity: 0.34;
   contain: layout style;
   -webkit-mask-image: radial-gradient(ellipse 86% 56% at 50% 0%, #000 0%, rgba(0, 0, 0, 0.58) 40%, transparent 78%);
   mask-image: radial-gradient(ellipse 86% 56% at 50% 0%, #000 0%, rgba(0, 0, 0, 0.58) 40%, transparent 78%);
@@ -2050,17 +2151,23 @@ pre {
   position: absolute;
   left: -25%;
   width: 150%;
-  height: clamp(150px, 20vw, 260px);
+  height: clamp(160px, 22vw, 300px);
   border-radius: 50%;
   background: linear-gradient(90deg,
-      #ff2d78 0%,
-      #ffb020 18%,
-      #7cff4d 36%,
-      #22d3ee 54%,
-      #8b5cf6 74%,
-      #ff2d78 100%);
-  background-size: 200% 100%;
-  filter: blur(88px) saturate(1.3);
+      #ff3b64 0%,
+      #ff6b3d 8%,
+      #ff9f2e 16%,
+      #f6d54a 27%,
+      #8fdc6a 38%,
+      #35c77b 48%,
+      #20b8d5 59%,
+      #3975e8 70%,
+      #7a63e8 79%,
+      #b45ad8 88%,
+      #ec4b9b 94%,
+      #ff3b64 100%);
+  background-size: 100% 100%;
+  filter: blur(90px) saturate(1.12);
   will-change: transform;
   animation: rgb-ambient-shift 18s ease-in-out infinite alternate;
   --ambient-shift-from: -16%;
@@ -2069,18 +2176,18 @@ pre {
 }
 
 .rgb-ambient__band--one {
-  top: -9%;
-  --ambient-rotation: -5deg;
+  top: -12%;
+  --ambient-rotation: -4deg;
 }
 
 .rgb-ambient__band--two {
-  top: 52%;
-  height: clamp(120px, 15vw, 190px);
-  opacity: 0.5;
-  filter: blur(110px) saturate(1.15);
+  top: 48%;
+  height: clamp(120px, 16vw, 210px);
+  opacity: 0.42;
+  filter: blur(110px) saturate(1.05);
   animation-duration: 26s;
   animation-direction: alternate-reverse;
-  --ambient-rotation: 4deg;
+  --ambient-rotation: 3deg;
 }
 
 /* Thin bright core so the glow still reads as a physical LED strip. */
@@ -2090,15 +2197,21 @@ pre {
   width: 120%;
   height: 2px;
   background: linear-gradient(90deg,
-      #ff2d78 0%,
-      #ffb020 18%,
-      #7cff4d 36%,
-      #22d3ee 54%,
-      #8b5cf6 74%,
-      #ff2d78 100%);
-  background-size: 200% 100%;
-  filter: blur(1.5px);
-  opacity: 0.3;
+      #ff3b64 0%,
+      #ff6b3d 8%,
+      #ff9f2e 16%,
+      #f6d54a 27%,
+      #8fdc6a 38%,
+      #35c77b 48%,
+      #20b8d5 59%,
+      #3975e8 70%,
+      #7a63e8 79%,
+      #b45ad8 88%,
+      #ec4b9b 94%,
+      #ff3b64 100%);
+  background-size: 100% 100%;
+  filter: blur(1.2px);
+  opacity: 0.26;
   will-change: transform;
   animation: rgb-ambient-shift 18s ease-in-out infinite alternate;
   --ambient-shift-from: -8%;
@@ -2107,16 +2220,16 @@ pre {
 }
 
 .rgb-ambient__core--one {
-  top: 6%;
-  --ambient-rotation: -5deg;
+  top: 5%;
+  --ambient-rotation: -4deg;
 }
 
 .rgb-ambient__core--two {
-  top: 47%;
-  opacity: 0.2;
+  top: 44%;
+  opacity: 0.18;
   animation-duration: 26s;
   animation-direction: alternate-reverse;
-  --ambient-rotation: 4deg;
+  --ambient-rotation: 3deg;
 }
 
 @keyframes rgb-ambient-shift {

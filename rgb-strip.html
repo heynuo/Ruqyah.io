@@ -255,8 +255,42 @@
     }
 
     .hex {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
       color: var(--muted);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
       letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .hex::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--hex-color, #22d3ee);
+      box-shadow: 0 0 8px var(--hex-color, #22d3ee);
+      transition: background 0.3s linear;
+    }
+
+    .hex:hover {
+      border-color: rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .hex.is-copied {
+      border-color: rgba(45, 212, 191, 0.6);
+      background: rgba(45, 212, 191, 0.16);
+      color: #d7fff9;
     }
 
     .canvas-wrap {
@@ -270,6 +304,14 @@
       display: block;
       width: 100%;
       height: 100%;
+      touch-action: pan-y;
+      cursor: ew-resize;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    #stripCanvas.is-scrubbing {
+      cursor: grabbing;
     }
 
     .motion-note {
@@ -388,6 +430,14 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 18px;
+    }
+
+    .mode-hint {
+      min-height: 1.5em;
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #8497ab;
     }
 
     .mode-btn {
@@ -670,7 +720,9 @@
       padding: 28px;
       border: 0;
       border-radius: 0;
-      background: #06090e;
+      background:
+        radial-gradient(72% 52% at 50% 52%, var(--stage-glow) 0%, transparent 70%),
+        #06090e;
     }
 
     .stage:fullscreen .canvas-wrap {
@@ -681,6 +733,32 @@
     .stage:fullscreen .stage-footer {
       padding-left: 18px;
       padding-right: 18px;
+    }
+
+    .stage:fullscreen .stage-topline {
+      padding-right: 108px;
+    }
+
+    .stage:fullscreen .stage-footer,
+    .stage:fullscreen .stage-topline,
+    .stage:fullscreen .exit-fs {
+      transition: opacity 0.35s ease;
+    }
+
+    .stage:fullscreen .exit-fs {
+      top: 24px;
+      right: 24px;
+    }
+
+    .stage:fullscreen.is-idle {
+      cursor: none;
+    }
+
+    .stage:fullscreen.is-idle .stage-topline,
+    .stage:fullscreen.is-idle .stage-footer,
+    .stage:fullscreen.is-idle .exit-fs {
+      opacity: 0;
+      pointer-events: none;
     }
 
     @media (max-width: 700px) {
@@ -714,6 +792,10 @@
       .stage-footer {
         flex-wrap: wrap;
         row-gap: 6px;
+      }
+
+      .mode-hint {
+        min-height: 2.9em;
       }
 
       .presets-head {
@@ -765,8 +847,12 @@
       .preset,
       .fs-btn,
       .ghost-btn,
+      .hex,
       .wall-glow,
-      .stage {
+      .stage,
+      .stage:fullscreen .stage-footer,
+      .stage:fullscreen .stage-topline,
+      .stage:fullscreen .exit-fs {
         transition: none;
       }
     }
@@ -788,7 +874,7 @@
     <section class="stage" id="stage" aria-label="RGB strip light preview">
       <div class="stage-topline">
         <span class="live"><span class="live-dot" aria-hidden="true"></span><span id="stageMode">Rainbow Wave</span></span>
-        <span class="hex" id="hexOut">#22D3EE</span>
+        <button class="hex" id="hexOut" type="button" title="Copy the current color" aria-label="Copy current color">#22D3EE</button>
       </div>
 
       <div class="canvas-wrap">
@@ -818,7 +904,7 @@
         </button>
       </div>
 
-      <div class="modes" role="group" aria-label="Lighting mode">
+      <div class="modes" role="group" aria-label="Lighting mode" aria-describedby="modeHint">
         <button class="mode-btn" type="button" data-mode="rainbow" aria-pressed="true">Rainbow Wave</button>
         <button class="mode-btn" type="button" data-mode="chase" aria-pressed="false">Color Chase</button>
         <button class="mode-btn" type="button" data-mode="aurora" aria-pressed="false">Aurora</button>
@@ -826,6 +912,7 @@
         <button class="mode-btn" type="button" data-mode="comet" aria-pressed="false">Comet</button>
         <button class="mode-btn" type="button" data-mode="duo" aria-pressed="false">Duo Blend</button>
       </div>
+      <p class="mode-hint" id="modeHint">A slow spectrum drifting from end to end.</p>
 
       <div class="controls-grid">
         <div class="control">
@@ -874,7 +961,7 @@
       </div>
 
       <div class="panel-foot">
-        <p>Tip: press <strong>Space</strong> to toggle power &middot; <strong>F</strong> for ambient mode</p>
+        <p>Tip: <strong>Space</strong> power &middot; <strong>F</strong> ambient &middot; <strong>1&ndash;6</strong> modes &middot; <strong>&uarr;&darr;</strong> brightness &middot; drag the strip to scrub hue</p>
         <button class="fs-btn" id="fullscreenBtn" type="button" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M8 3H5a2 2 0 0 0-2 2v3"></path>
@@ -910,6 +997,7 @@
       const wallGlow = document.getElementById('wallGlow');
       const stageMode = document.getElementById('stageMode');
       const hexOut = document.getElementById('hexOut');
+      const modeHint = document.getElementById('modeHint');
       const ledMeta = document.getElementById('ledMeta');
       const motionNote = document.getElementById('motionNote');
       const motionBtn = document.getElementById('motionBtn');
@@ -947,6 +1035,28 @@
         royal: { hue: 262, hue2: 212, name: 'Royal' }
       };
 
+      const MODE_ORDER = ['rainbow', 'chase', 'aurora', 'breathe', 'comet', 'duo'];
+
+      const MODE_HINTS = {
+        rainbow: 'A slow spectrum drifting from end to end. Base hue shifts where the spectrum starts.',
+        chase: 'A bright head sweeps the strip, leaving a fading trail behind it.',
+        aurora: 'Layered cyan-blue ribbons fold and breathe like a night sky.',
+        breathe: 'The whole strip swells and dims in one slow, even pulse.',
+        comet: 'Two comets orbit in opposite directions with long, fading tails.',
+        duo: 'Two hues blend and trade places across the strip.'
+      };
+
+      const supportsCanvasFilter = (() => {
+        try {
+          ctx.filter = 'blur(2px)';
+          const supported = ctx.filter !== 'none';
+          ctx.filter = 'none';
+          return supported;
+        } catch (error) {
+          return false;
+        }
+      })();
+
       const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
       const state = {
         on: true,
@@ -969,6 +1079,14 @@
       let lastGlow = 0;
       let clock = 0;
       let frameId = null;
+      let interactiveFrame = 0;
+      let idleTimer = 0;
+      let announceTimer = 0;
+      let copyTimer = 0;
+      let copyFeedbackUntil = 0;
+      let currentHex = '#22D3EE';
+      let scrubbing = false;
+      let scrubPointer = null;
 
       function clamp(value, min, max) {
         return Math.min(max, Math.max(min, value));
@@ -1016,7 +1134,7 @@
 
         switch (state.mode) {
           case 'rainbow': {
-            return hsvToRgb(p * 360 + time * 46, 0.96, level);
+            return hsvToRgb(state.hue + p * 360 + time * 46, 0.96, level);
           }
           case 'chase': {
             const head = (time * 0.22) % 1;
@@ -1026,7 +1144,7 @@
             return hsvToRgb(state.hue + distance * 130, 0.92, level * (0.07 + 0.93 * intensity));
           }
           case 'aurora': {
-            const h = 165 + 58 * Math.sin(p * 6.2 + time * 0.7) + 34 * Math.sin(p * 13.5 - time * 0.42);
+            const h = state.hue + 58 * Math.sin(p * 6.2 + time * 0.7) + 34 * Math.sin(p * 13.5 - time * 0.42);
             const v = 0.52 + 0.4 * Math.sin(p * 8.5 + time * 1.05);
             return hsvToRgb(h, 0.74, level * clamp(v, 0.08, 1));
           }
@@ -1082,19 +1200,6 @@
         const usable = stripW - margin * 2;
         const step = usable / (ledCount - 1);
 
-        ctx.save();
-        roundRect(ctx, x0 - 12, housingY, stripW + 24, housingH, housingH / 2);
-        ctx.fillStyle = '#080b10';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.restore();
-
-        roundRect(ctx, x0, cy - trackH / 2, stripW, trackH, trackH / 2);
-        ctx.fillStyle = '#030507';
-        ctx.fill();
-
         const colors = [];
         let sumR = 0;
         let sumG = 0;
@@ -1111,24 +1216,112 @@
         const avgR = Math.round(sumR / ledCount);
         const avgG = Math.round(sumG / ledCount);
         const avgB = Math.round(sumB / ledCount);
+        const avg = `${avgR}, ${avgG}, ${avgB}`;
+        const lit = state.on ? 1 : 0.16;
 
+        // Light spilling onto the wall above the housing.
+        const spill = ctx.createLinearGradient(0, housingY - 92, 0, housingY);
+        spill.addColorStop(0, `rgba(${avg}, 0)`);
+        spill.addColorStop(0.65, `rgba(${avg}, ${0.035 * state.brightness * lit})`);
+        spill.addColorStop(1, `rgba(${avg}, ${0.11 * state.brightness * lit})`);
+        ctx.fillStyle = spill;
+        ctx.fillRect(x0, housingY - 92, stripW, 92);
+
+        // Brushed-metal housing with a soft drop shadow.
+        const housingGradient = ctx.createLinearGradient(0, housingY, 0, housingY + housingH);
+        housingGradient.addColorStop(0, '#1b2331');
+        housingGradient.addColorStop(0.42, '#0c1119');
+        housingGradient.addColorStop(1, '#04060a');
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+        ctx.shadowBlur = 26;
+        ctx.shadowOffsetY = 14;
+        roundRect(ctx, x0 - 12, housingY, stripW + 24, housingH, housingH / 2);
+        ctx.fillStyle = housingGradient;
+        ctx.fill();
+        ctx.restore();
+
+        roundRect(ctx, x0 - 12, housingY, stripW + 24, housingH, housingH / 2);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // Top edge highlight, clipped to the housing silhouette.
+        ctx.save();
+        roundRect(ctx, x0 - 12, housingY, stripW + 24, housingH, housingH / 2);
+        ctx.clip();
+        const edge = ctx.createLinearGradient(x0, 0, x0 + stripW, 0);
+        edge.addColorStop(0, 'rgba(255, 255, 255, 0)');
+        edge.addColorStop(0.18, 'rgba(255, 255, 255, 0.2)');
+        edge.addColorStop(0.82, 'rgba(255, 255, 255, 0.2)');
+        edge.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = edge;
+        ctx.fillRect(x0, housingY + 1, stripW, 1);
+        ctx.restore();
+
+        // End caps.
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.055)';
+        roundRect(ctx, x0 - 4, housingY + 8, 7, housingH - 16, 3.5);
+        ctx.fill();
+        roundRect(ctx, x0 + stripW - 3, housingY + 8, 7, housingH - 16, 3.5);
+        ctx.fill();
+
+        // Recessed channel.
+        const channelY = cy - trackH / 2 - 5;
+        const channelH = trackH + 10;
+        const channelGradient = ctx.createLinearGradient(0, channelY, 0, channelY + channelH);
+        channelGradient.addColorStop(0, '#010204');
+        channelGradient.addColorStop(0.5, '#04070c');
+        channelGradient.addColorStop(1, '#0a1018');
+        roundRect(ctx, x0 + margin - 10, channelY, usable + 20, channelH, channelH / 2);
+        ctx.fillStyle = channelGradient;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.75)';
+        ctx.stroke();
+
+        // Diffused light bar behind the LEDs.
         const gradient = ctx.createLinearGradient(x0 + margin, 0, x0 + stripW - margin, 0);
-        const stopStep = Math.max(1, Math.floor(ledCount / 12));
+        const stopStep = Math.max(1, Math.floor(ledCount / 16));
         for (let i = 0; i < ledCount; i += stopStep) {
           gradient.addColorStop(i / (ledCount - 1), `rgb(${colors[i].join(',')})`);
         }
         gradient.addColorStop(1, `rgb(${colors[ledCount - 1].join(',')})`);
 
         ctx.save();
-        ctx.shadowColor = `rgba(${avgR}, ${avgG}, ${avgB}, ${0.8 * state.brightness})`;
-        ctx.shadowBlur = 34;
-        roundRect(ctx, x0 + margin, cy - 4, usable, 8, 4);
+        ctx.shadowColor = `rgba(${avg}, ${0.85 * state.brightness * lit})`;
+        ctx.shadowBlur = 36;
+        roundRect(ctx, x0 + margin, cy - 5, usable, 10, 5);
         ctx.fillStyle = gradient;
-        ctx.globalAlpha = state.on ? 1 : 0.22;
+        ctx.globalAlpha = state.on ? 0.92 : 0.2;
         ctx.fill();
         ctx.restore();
 
+        // Bloom pass: one blurred copy of the bar and LEDs, additively blended.
+        if (state.on && supportsCanvasFilter) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = 0.55 * state.brightness;
+          ctx.filter = 'blur(12px)';
+          roundRect(ctx, x0 + margin, cy - 6, usable, 12, 6);
+          ctx.fillStyle = gradient;
+          ctx.fill();
+          for (let i = 0; i < ledCount; i += 1) {
+            const x = x0 + margin + i * step;
+            const color = colors[i];
+            ctx.beginPath();
+            ctx.arc(x, cy, 4, 0, Math.PI * 2);
+            ctx.fillStyle = `rgb(${color[0]}, ${color[1]}, ${color[2]})`;
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // Dark wells keep neighbouring LEDs visually separate.
         const radius = clamp(step * 0.36, 2.6, 7);
+        roundRect(ctx, x0 + margin - 8, cy - radius - 7, usable + 16, (radius + 7) * 2, radius + 7);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+        ctx.fill();
 
         for (let i = 0; i < ledCount; i += 1) {
           const x = x0 + margin + i * step;
@@ -1141,26 +1334,36 @@
           ctx.fill();
 
           ctx.beginPath();
+          ctx.arc(x, cy, radius + 0.75, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(0, 0, 0, ${0.35 + peak * 0.2})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          ctx.beginPath();
           ctx.arc(x - radius * 0.18, cy - radius * 0.22, radius * 0.34, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${0.55 * peak})`;
+          ctx.fillStyle = `rgba(255, 255, 255, ${0.6 * peak})`;
           ctx.fill();
         }
 
-        const reflection = ctx.createLinearGradient(0, housingY + housingH, 0, housingY + housingH + 74);
-        reflection.addColorStop(0, `rgba(${avgR}, ${avgG}, ${avgB}, 0.16)`);
-        reflection.addColorStop(1, `rgba(${avgR}, ${avgG}, ${avgB}, 0)`);
+        // Floor reflection under the housing.
+        const reflection = ctx.createLinearGradient(0, housingY + housingH, 0, housingY + housingH + 86);
+        reflection.addColorStop(0, `rgba(${avg}, ${0.17 * state.glow * lit})`);
+        reflection.addColorStop(0.42, `rgba(${avg}, ${0.055 * state.glow * lit})`);
+        reflection.addColorStop(1, `rgba(${avg}, 0)`);
         ctx.fillStyle = reflection;
-        ctx.fillRect(x0, housingY + housingH, stripW, 74);
+        ctx.fillRect(x0, housingY + housingH, stripW, 86);
 
         const now = performance.now();
         if (now - lastGlow > 120) {
           lastGlow = now;
           const alpha = (state.on ? 0.24 : 0.04) * state.glow * (0.45 + state.brightness * 0.55);
-          wallGlow.style.background = `radial-gradient(58% 48% at 50% 54%, rgba(${avgR}, ${avgG}, ${avgB}, ${alpha}) 0%, rgba(${avgR}, ${avgG}, ${avgB}, ${alpha * 0.34}) 42%, transparent 72%)`;
-          stage.style.setProperty('--stage-glow', `rgba(${avgR}, ${avgG}, ${avgB}, ${state.on ? 0.3 * state.glow : 0.04})`);
+          wallGlow.style.background = `radial-gradient(58% 48% at 50% 54%, rgba(${avg}, ${alpha}) 0%, rgba(${avg}, ${alpha * 0.34}) 42%, transparent 72%)`;
+          stage.style.setProperty('--stage-glow', `rgba(${avg}, ${state.on ? 0.3 * state.glow : 0.04})`);
 
           const middle = colors[Math.floor(ledCount / 2)];
-          hexOut.textContent = `#${middle.map((value) => value.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+          currentHex = `#${middle.map((value) => value.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+          hexOut.style.setProperty('--hex-color', currentHex);
+          if (now > copyFeedbackUntil) hexOut.textContent = currentHex;
         }
       }
 
@@ -1174,6 +1377,7 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ledCount = clamp(Math.floor(width / 13), 36, 110);
         ledMeta.textContent = `${ledCount} LEDs · 24-bit color`;
+        lastGlow = 0;
         draw(clock);
       }
 
@@ -1211,11 +1415,26 @@
         lastTs = 0;
       }
 
+      function redrawNow() {
+        lastGlow = 0;
+        draw(clock);
+      }
+
+      function requestInteractiveDraw() {
+        if (state.motion && state.on && !document.hidden) return;
+        if (interactiveFrame) return;
+        interactiveFrame = window.requestAnimationFrame(() => {
+          interactiveFrame = 0;
+          redrawNow();
+        });
+      }
+
       function announce(message) {
         status.textContent = '';
-        window.setTimeout(() => {
+        window.clearTimeout(announceTimer);
+        announceTimer = window.setTimeout(() => {
           status.textContent = message;
-        }, 30);
+        }, 40);
       }
 
       function syncUI() {
@@ -1233,6 +1452,12 @@
         powerBtn.setAttribute('aria-label', state.on ? 'Turn strip light off' : 'Turn strip light on');
         stage.classList.toggle('is-off', !state.on);
         stageMode.textContent = state.on ? MODE_NAMES[state.mode] : 'Lights off';
+
+        const preset = state.preset ? PRESETS[state.preset] : null;
+        modeHint.textContent = preset
+          ? `${MODE_HINTS[state.mode]} ${preset.name} preset applied.`
+          : MODE_HINTS[state.mode];
+
         canvas.setAttribute(
           'aria-label',
           state.on
@@ -1246,7 +1471,7 @@
         state.mode = mode;
         state.preset = null;
         syncUI();
-        draw(clock);
+        redrawNow();
         announce(`${MODE_NAMES[mode]} mode selected.`);
       }
 
@@ -1260,14 +1485,35 @@
         hue.value = String(preset.hue);
         hueOut.textContent = `${preset.hue}°`;
         syncUI();
-        draw(clock);
+        redrawNow();
         announce(`${preset.name} preset applied with Duo Blend.`);
+      }
+
+      function setHue(value, shouldAnnounce) {
+        const next = ((Math.round(value) % 360) + 360) % 360;
+        state.hue = next;
+        state.hue2 = (next + 90) % 360;
+        state.preset = null;
+        hue.value = String(next);
+        hueOut.textContent = `${next}°`;
+        syncUI();
+        requestInteractiveDraw();
+        if (shouldAnnounce) announce(`Base hue ${next} degrees.`);
+      }
+
+      function setBrightness(value, shouldAnnounce) {
+        const next = clamp(Math.round(value), 10, 100);
+        brightness.value = String(next);
+        brightnessOut.textContent = `${next}%`;
+        state.brightness = next / 100;
+        requestInteractiveDraw();
+        if (shouldAnnounce) announce(`Brightness ${next} percent.`);
       }
 
       function setPower(on) {
         state.on = on;
         syncUI();
-        draw(clock);
+        redrawNow();
         if (on) {
           scheduleFrame();
         } else {
@@ -1289,29 +1535,118 @@
       speed.addEventListener('input', () => {
         state.speed = parseFloat(speed.value);
         speedOut.textContent = `${state.speed.toFixed(1)}×`;
-        draw(clock);
+        requestInteractiveDraw();
       });
 
       brightness.addEventListener('input', () => {
-        state.brightness = parseInt(brightness.value, 10) / 100;
-        brightnessOut.textContent = `${brightness.value}%`;
-        draw(clock);
+        setBrightness(parseInt(brightness.value, 10), false);
       });
 
       hue.addEventListener('input', () => {
-        state.hue = parseInt(hue.value, 10);
-        state.hue2 = (state.hue + 90) % 360;
-        state.preset = null;
-        hueOut.textContent = `${state.hue}°`;
-        syncUI();
-        draw(clock);
+        setHue(parseInt(hue.value, 10), false);
       });
 
       glow.addEventListener('input', () => {
         state.glow = parseInt(glow.value, 10) / 100;
         glowOut.textContent = `${glow.value}%`;
-        draw(clock);
+        requestInteractiveDraw();
       });
+
+      async function copyText(value) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(value);
+            return;
+          } catch (error) {
+            /* fall through to the legacy path */
+          }
+        }
+        return new Promise((resolve, reject) => {
+          const field = document.createElement('textarea');
+          field.value = value;
+          field.setAttribute('readonly', '');
+          field.style.position = 'fixed';
+          field.style.top = '-1000px';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          try {
+            const copied = document.execCommand('copy');
+            document.body.removeChild(field);
+            if (copied) resolve();
+            else reject(new Error('Copy command was rejected'));
+          } catch (error) {
+            document.body.removeChild(field);
+            reject(error);
+          }
+        });
+      }
+
+      hexOut.addEventListener('click', async () => {
+        const value = currentHex;
+        try {
+          await copyText(value);
+          copyFeedbackUntil = performance.now() + 1400;
+          hexOut.classList.add('is-copied');
+          hexOut.textContent = 'Copied';
+          announce(`${value} copied to clipboard.`);
+          window.clearTimeout(copyTimer);
+          copyTimer = window.setTimeout(() => {
+            copyFeedbackUntil = 0;
+            hexOut.classList.remove('is-copied');
+            hexOut.textContent = currentHex;
+          }, 1400);
+        } catch (error) {
+          announce('Copy failed. Please try again.');
+        }
+      });
+
+      function hueFromPointer(event) {
+        const rect = canvas.getBoundingClientRect();
+        const ratio = clamp((event.clientX - rect.left) / Math.max(1, rect.width), 0, 1);
+        return ratio * 360;
+      }
+
+      canvas.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        scrubbing = true;
+        scrubPointer = event.pointerId;
+        canvas.classList.add('is-scrubbing');
+        if (typeof canvas.setPointerCapture === 'function') {
+          try {
+            canvas.setPointerCapture(event.pointerId);
+          } catch (error) {
+            /* ignore */
+          }
+        }
+        setHue(hueFromPointer(event), false);
+      });
+
+      canvas.addEventListener('pointermove', (event) => {
+        if (!scrubbing || event.pointerId !== scrubPointer) return;
+        if (event.pointerType === 'mouse' && event.buttons === 0) {
+          endScrub(event);
+          return;
+        }
+        setHue(hueFromPointer(event), false);
+      });
+
+      function endScrub(event) {
+        if (!scrubbing) return;
+        if (event && event.pointerId !== scrubPointer) return;
+        scrubbing = false;
+        scrubPointer = null;
+        canvas.classList.remove('is-scrubbing');
+        if (interactiveFrame) {
+          window.cancelAnimationFrame(interactiveFrame);
+          interactiveFrame = 0;
+        }
+        redrawNow();
+        announce(`Base hue ${state.hue} degrees.`);
+      }
+
+      canvas.addEventListener('pointerup', endScrub);
+      canvas.addEventListener('pointercancel', endScrub);
 
       motionBtn.addEventListener('click', () => {
         state.motion = true;
@@ -1329,6 +1664,7 @@
           scheduleFrame();
         } else {
           stopFrameLoop();
+          redrawNow();
         }
       };
 
@@ -1344,6 +1680,24 @@
         } else {
           scheduleFrame();
         }
+      });
+
+      function wakeChrome() {
+        if (!document.fullscreenElement) {
+          stage.classList.remove('is-idle');
+          return;
+        }
+        if (!stage.classList.contains('is-idle') && idleTimer) return;
+        stage.classList.remove('is-idle');
+        window.clearTimeout(idleTimer);
+        idleTimer = window.setTimeout(() => {
+          idleTimer = 0;
+          if (document.fullscreenElement) stage.classList.add('is-idle');
+        }, 2800);
+      }
+
+      ['pointermove', 'pointerdown', 'keydown'].forEach((type) => {
+        document.addEventListener(type, wakeChrome, { passive: true });
       });
 
       fullscreenBtn.addEventListener('click', async () => {
@@ -1371,17 +1725,46 @@
         fullscreenBtn.setAttribute('aria-pressed', String(isFullscreen));
         fsLabel.textContent = isFullscreen ? 'Exit ambient mode' : 'Ambient mode';
         exitFs.hidden = !isFullscreen;
+        window.clearTimeout(idleTimer);
+        idleTimer = 0;
+        stage.classList.remove('is-idle');
+        if (isFullscreen) wakeChrome();
         window.setTimeout(resize, 80);
       });
 
       document.addEventListener('keydown', (event) => {
         const target = event.target;
-        if (target && typeof target.closest === 'function' && target.closest('input, button, select, textarea, a')) return;
-        if (event.code === 'Space') {
+        const inField = target && typeof target.closest === 'function'
+          ? target.closest('input, textarea, select, [contenteditable="true"]')
+          : null;
+        if (inField) return;
+
+        const onControl = target && typeof target.closest === 'function'
+          ? target.closest('button, a')
+          : null;
+        const onLink = target && typeof target.closest === 'function'
+          ? target.closest('a')
+          : null;
+        const key = event.key;
+
+        if (event.code === 'Space' && onControl) return;
+        if ((key === 'ArrowUp' || key === 'ArrowDown') && onLink) return;
+
+        if (key === 'ArrowUp' || key === 'ArrowDown') {
+          event.preventDefault();
+          const delta = key === 'ArrowUp' ? 5 : -5;
+          setBrightness(parseInt(brightness.value, 10) + delta, true);
+        } else if (event.code === 'Space') {
+          if (event.repeat) return;
           event.preventDefault();
           setPower(!state.on);
-        } else if (event.key.toLowerCase() === 'f') {
+        } else if (key.toLowerCase() === 'f') {
+          if (event.repeat) return;
           fullscreenBtn.click();
+        } else if (key >= '1' && key <= '6' && !event.metaKey && !event.ctrlKey && !event.altKey) {
+          if (event.repeat) return;
+          event.preventDefault();
+          setMode(MODE_ORDER[Number(key) - 1]);
         }
       });
 

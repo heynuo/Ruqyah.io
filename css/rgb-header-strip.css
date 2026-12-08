@@ -9,22 +9,61 @@ html::before {
   pointer-events: none;
   /* The gradient spans two viewport widths and the element is three, so a
      -66.67% translate lands exactly one repeat later: seamless loop. Moving
-     the element on the compositor avoids repainting the strip every frame,
-     which is what animating background-position used to do. */
-  background: linear-gradient(
-    90deg,
-    #ff3b64 0%,
-    #ff8a24 18%,
-    #f6d54a 34%,
-    #35c77b 50%,
-    #20b8d5 66%,
-    #3975e8 82%,
-    #ec4b9b 100%
-  );
-  background-size: 200vw 100%;
-  background-repeat: repeat-x;
+     the element on the compositor avoids repainting the strip every frame. */
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(
+      90deg,
+      #ff3b64 0%,
+      #ff6b3d 8%,
+      #ff9f2e 16%,
+      #f6d54a 27%,
+      #8fdc6a 38%,
+      #35c77b 48%,
+      #20b8d5 59%,
+      #3975e8 70%,
+      #7a63e8 79%,
+      #b45ad8 88%,
+      #ec4b9b 94%,
+      #ff3b64 100%
+    );
+  background-size: 100% 100%, 200vw 100%;
+  background-repeat: no-repeat, repeat-x;
   animation: rgb-header-strip-flow 24s linear infinite;
   will-change: transform;
+  box-shadow: 0 1px 3px rgba(8, 20, 24, 0.16);
+}
+
+/* A still, soft wash of the same spectrum just below the line. */
+html::after {
+  content: "";
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 2px);
+  left: 0;
+  z-index: 2147483646;
+  width: 100vw;
+  height: 14px;
+  pointer-events: none;
+  background-image: linear-gradient(
+    90deg,
+    #ff3b64 0%,
+    #ff6b3d 8%,
+    #ff9f2e 16%,
+    #f6d54a 27%,
+    #8fdc6a 38%,
+    #35c77b 48%,
+    #20b8d5 59%,
+    #3975e8 70%,
+    #7a63e8 79%,
+    #b45ad8 88%,
+    #ec4b9b 94%,
+    #ff3b64 100%
+  );
+  background-size: 100% 100%;
+  filter: blur(9px);
+  opacity: 0.24;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
 }
 
 @keyframes rgb-header-strip-flow {
@@ -40,8 +79,15 @@ html::before {
   }
 }
 
-@media print {
+@media (prefers-contrast: more) {
   html::before {
+    height: 4px;
+  }
+}
+
+@media print {
+  html::before,
+  html::after {
     display: none;
   }
 }
