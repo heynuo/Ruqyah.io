@@ -1,7 +1,7 @@
 /* =========================================================
    Ruqyah Button Runtime — v7.0 (Drop-In)
    Works with existing buttons.css. No other changes needed.
-   Load:  <script src="buttons.js" defer></script>
+   Load:  <script src="js/buttons.js" defer></script>
    ========================================================= */
 (function () {
   'use strict';

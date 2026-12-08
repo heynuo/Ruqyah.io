@@ -17,7 +17,7 @@ const targets = [
   { input: 'js/quran-verses-page.js', output: 'js/quran-verses-page.min.js', loader: 'js' },
   { input: 'js/script.js', output: 'js/script.min.js', loader: 'js' },
   { input: 'js/shared-layout.js', output: 'js/shared-layout.min.js', loader: 'js' },
-  { input: 'buttons.js', output: 'buttons.min.js', loader: 'js' },
+  { input: 'js/buttons.js', output: 'js/buttons.min.js', loader: 'js' },
   { input: 'css/shared-layout.css', output: 'css/shared-layout.min.css', loader: 'css' }
 ];
 

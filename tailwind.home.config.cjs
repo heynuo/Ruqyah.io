@@ -4,7 +4,7 @@ module.exports = {
   ...siteConfig,
   content: [
     './index.html',
-    './buttons.js',
+    './js/buttons.js',
     './js/audio-reciter-data.js',
     './js/home-page.js',
     './js/r2-config.js',

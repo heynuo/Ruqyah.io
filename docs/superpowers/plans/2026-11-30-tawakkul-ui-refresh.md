@@ -4,7 +4,7 @@
 
 **Goal:** Improve Tawakkul's playback chrome and responsive presentation without changing its cinematic scenes or narration timeline.
 
-**Architecture:** Keep the existing inline scene markup and `tawakkul-upgrade.js` effect layer intact. Consolidate player usability changes in `Tawakkul.html` CSS/HTML and in the existing inline playback script, with no new framework or build step.
+**Architecture:** Keep the existing inline scene markup and `js/tawakkul-upgrade.js` effect layer intact. Consolidate player usability changes in `Tawakkul.html` CSS/HTML and in the existing inline playback script, with no new framework or build step.
 
 **Tech Stack:** Static HTML, CSS, vanilla JavaScript, Web Audio API, existing r2-media loader.
 
@@ -64,7 +64,7 @@ Expected: no horizontal overflow, no control/stage overlap, and both subtitle li
 **Files:**
 - Modify: `Tawakkul.html:2515-2538`
 - Modify: `Tawakkul.html:3050-3949`
-- Modify: `tawakkul-upgrade.js`
+- Modify: `js/tawakkul-upgrade.js`
 
 **Interfaces:**
 - Consumes: existing `audio`, `playBtn`, `audioStatus`, `scrubber`, `captionsBtn`, `ratioBtn`, and `fullscreenBtn`.

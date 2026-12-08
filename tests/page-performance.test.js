@@ -454,7 +454,7 @@ test('Tawakkul includes visible keyboard focus and compact mobile stage sizing',
 test('Tawakkul keeps playback motion out of layout and pauses hidden scene animation', () => {
   const root = path.join(__dirname, '..');
   const tawakkulHtml = fs.readFileSync(path.join(root, 'Tawakkul.html'), 'utf8');
-  const upgradeJs = fs.readFileSync(path.join(root, 'tawakkul-upgrade.js'), 'utf8');
+  const upgradeJs = fs.readFileSync(path.join(root, 'js', 'tawakkul-upgrade.js'), 'utf8');
   const progressFill = tawakkulHtml.match(/\.scene-progress-segment::after\s*\{(?<rules>[^}]+)\}/);
   const drawDust = upgradeJs.match(/function drawDust\(e, n\)\s*\{[\s\S]*?\n  \}/)?.[0];
 

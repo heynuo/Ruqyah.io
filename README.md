@@ -45,57 +45,48 @@
 ## 🛠️ Project Structure
 
 ```text
+├── *.html                       # Public pages at root to preserve GitHub Pages URLs
+├── 404.html                     # GitHub Pages custom not-found page
 ├── index.html                   # Home page & Ayat al-Kursi recitation player
-├── quran.html                   # Complete 114-Surah Qur'an reader
-├── quran-verses.html            # Searchable 108 Master Verses archive
-├── end.html                     # The End (Al-Akhirah) visual reflection
-├── thank-you.html               # Shukriya (Sanctuary of Gratitude)
-├── videos.html                  # Curated media library
-├── HadithQudsi.html             # Kinetic typography experience
-├── Allah.html                   # Divine names tribute
-├── Tawakkul.html                # Reliance on the Creator experience
-├── animated-heart-emoji.html    # Standalone animated movie heart
-├── about.html                   # Scholastic methodology & sanad
-├── contact.html                 # Correspondence & feedback
-├── privacy.html                 # Privacy policy & local storage details
-├── 404.html                     # Custom 404 page
+├── manifest.json                # Web app manifest
+├── sw.js                        # Service worker; must remain at the site root
+├── robots.txt
+├── sitemap.xml
+├── rss.xml
 │
 ├── css/
-│   ├── shared-layout.css        # Unified design system, shell, & theme tokens
-│   ├── tailwind.generated.css   # Minified Tailwind utility classes
-│   ├── tailwind.input.css       # Tailwind source stylesheet
-│   ├── quran-light.css          # Quran light typography & ambient media styles
-│   ├── animated-heart.css       # Keyframes & styles for the movie heart emoji
-│   ├── thank-you.css            # Atmospheric styles for the gratitude sanctuary
-│   └── allah-tribute.css        # Sacred names tribute animations
+│   ├── *.css                    # Source styles, generated Tailwind bundles, and page styles
 │
 ├── js/
-│   ├── shared-layout.js         # Header, footer, and theme injector
-│   ├── script.js                # Search dialog, keyboard shortcuts & site interactions
-│   ├── home-page.js             # Homepage audio player controller
-│   ├── quran-page.js            # Surah reader audio controller & navigation
-│   ├── audio-reciter-data.js    # Verified reciters dataset
+│   ├── *.js                     # Browser source, generated bundles, and runtime scripts
 │   └── data/
-│       └── master-verses-data.js# 108 Master Verses dataset with tafsir citations
+│       └── master-verses-data*.js
 │
 ├── assets/
-│   ├── audio/                   # Master MP3 recitation tracks
-│   ├── videos/                  # HD MP4 media & ambient loops
-│   ├── banners/                 # OG cards & responsive banners
-│   ├── icons/                   # Web app icons & vector assets
-│   └── pdf/                     # Transliteration & master compilation PDFs
+│   ├── audio/ videos/ pdf/      # Media (some folders are locally ignored or externally hosted)
+│   ├── banners/ icons/ posters/
+│   └── fonts/
 │
-├── tools/
-│   ├── validate-site.ps1        # Comprehensive link, attribute, & layout integrity checker
-│   ├── check-css.ps1            # CSS structure verification script
-│   ├── stamp-build.ps1          # Cache-busting stamp utility
-│   ├── optimize-images.ps1      # Asset optimization utility
-│   └── serve.ps1                # Local development server
+├── docs/                        # Design specs and implementation plans
+├── tasks/                       # Project task notes
+├── tests/                       # Node.js tests
+├── tools/                       # Build, validation, media, and development utilities
+├── .github/                     # GitHub issue and pull request templates
+├── .vscode/                     # Workspace settings and tasks
+├── .env.*.example               # Root-level templates used by storage tools
 │
-├── manifest.json                # Web App Manifest (PWA support)
-├── sw.js                        # Offline service worker cache controller
-└── package.json                 # Tailwind CLI build scripts
+├── README.md, CONTRIBUTING.md, SECURITY.md, ...
+├── package.json                 # Build scripts and development dependencies
+├── package-lock.json
+└── tailwind*.config.cjs          # Tailwind build configurations
 ```
+
+The public HTML files stay at the repository root because GitHub Pages serves
+their current root-relative URLs directly. Browser scripts, including the
+button runtime and Tawakkul effects, live under `js/`; styles, assets, tests,
+and utilities are grouped in their respective folders. Build, PWA, and storage
+configuration stays at the root where the hosting platform and project tools
+expect it.
 
 ---
 
