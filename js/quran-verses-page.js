@@ -697,6 +697,9 @@
         tableBody.innerHTML = tableHtml;
         attachTableHandlers();
         refreshBookmarkStates();
+        // The table is rendered lazily, so apply the reader's current font
+        // size to its freshly created Arabic text as well.
+        updateFontSize(currentFontSize);
         tableRendered = true;
       }
 
@@ -918,11 +921,15 @@
       // 6. Auto-Advance Audio Toggle
       const autoAdvanceToggleBtn = document.getElementById('autoAdvanceToggleBtn');
       const autoAdvanceStatusLabel = document.getElementById('autoAdvanceStatusLabel');
-      autoAdvanceToggleBtn?.addEventListener('click', () => {
-        autoAdvance = !autoAdvance;
-        if (autoAdvanceStatusLabel) autoAdvanceStatusLabel.textContent = autoAdvance ? 'Auto-Advance: On' : 'Auto-Advance: Off';
-        autoAdvanceToggleBtn.classList.toggle('bg-secondary-container', autoAdvance);
-      });
+      if (autoAdvanceToggleBtn) {
+        autoAdvanceToggleBtn.setAttribute('aria-pressed', String(autoAdvance));
+        autoAdvanceToggleBtn.addEventListener('click', () => {
+          autoAdvance = !autoAdvance;
+          if (autoAdvanceStatusLabel) autoAdvanceStatusLabel.textContent = autoAdvance ? 'Auto-Advance: On' : 'Auto-Advance: Off';
+          autoAdvanceToggleBtn.classList.toggle('bg-secondary-container', autoAdvance);
+          autoAdvanceToggleBtn.setAttribute('aria-pressed', String(autoAdvance));
+        });
+      }
 
       // 7. Dual View Switcher (Cards Grid vs Canonical Master Table)
       const viewCardsBtn = document.getElementById('viewCardsBtn');
@@ -934,7 +941,10 @@
 
       function setView(view) {
         currentView = view;
-        if (view === 'table') {
+        const isTable = view === 'table';
+        if (viewCardsBtn) viewCardsBtn.setAttribute('aria-pressed', String(!isTable));
+        if (viewTableBtn) viewTableBtn.setAttribute('aria-pressed', String(isTable));
+        if (isTable) {
           renderCanonicalTable();
           if (dynamicVersesFeedEl) dynamicVersesFeedEl.classList.add('hidden');
           if (canonicalVersesTableWrapEl) canonicalVersesTableWrapEl.classList.remove('hidden');
@@ -968,6 +978,8 @@
         setView('table');
         applyFilter();
       });
+      // Reflect the default cards view in the toggle buttons' ARIA state.
+      setView('cards');
 
       function jumpToCanonicalTable() {
         setView('table');

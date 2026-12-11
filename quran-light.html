@@ -7,7 +7,7 @@
   <meta name="shell-type" content="web_standard">
   <meta name="theme-color" content="#005c55">
   <meta name="color-scheme" content="light">
-  <meta name="heynuo-build" content="2026-12-06-zoom-fix-1">
+  <meta name="heynuo-build" content="2026-12-10-js-fixes-1">
 
   <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
   <script>
@@ -64,10 +64,10 @@
   <link rel="preload" href="assets/fonts/amiri-normal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Shared Design System Tokens (Light) -->
-  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-06-zoom-fix-1">
+  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-10-js-fixes-1">
   <link rel="stylesheet" href="css/rgb-header-strip.css">
   <link rel="stylesheet" href="css/quran-light-page.css?v=2026-12-05-noor-7">
-  <script defer src="js/shared-layout.min.js?v=2026-12-06-zoom-fix-1"></script>
+  <script defer src="js/shared-layout.min.js?v=2026-12-10-js-fixes-1"></script>
 </head>
 
 <body class="noor-page">
@@ -864,6 +864,9 @@
       // Smooth scroll offset adjustment for fixed header + sticky nav
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener('click', function (e) {
+          // Keep the browser's native behavior for modified or non-primary
+          // clicks so open-in-new-tab and downloads still work.
+          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
           const targetId = this.getAttribute('href').slice(1);
           const target = document.getElementById(targetId);
           if (target) {
@@ -876,6 +879,11 @@
             const targetPos = target.getBoundingClientRect().top + window.scrollY - offset;
             window.scrollTo({ top: targetPos, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
             history.pushState(null, '', `#${targetId}`);
+            // Skip links must move focus, not just the viewport, or the next
+            // Tab press walks back into the navigation they skipped.
+            if (target.hasAttribute('tabindex')) {
+              target.focus({ preventScroll: true });
+            }
           }
         });
       });

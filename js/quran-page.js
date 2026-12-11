@@ -458,11 +458,18 @@
   let showLatin = true;
   let showTranslation = true;
 
+  // Focus capture/restore/trap lives in js/script.js so every reading dialog
+  // shares one implementation.
+  const dialogFocus = window.__heynuoDialogFocus;
+
   // Bookmarks in localStorage
   function getBookmarks() {
     try {
       const saved = localStorage.getItem('heynuo_surah_bookmarks');
-      return saved ? JSON.parse(saved) : [1];
+      const parsed = saved ? JSON.parse(saved) : [1];
+      // A corrupted or hand-edited value must not crash bookmark toggling.
+      if (!Array.isArray(parsed)) return [1];
+      return parsed.map(Number).filter(id => Number.isInteger(id) && id >= 1 && id <= 114);
     } catch (e) {
       return [1];
     }
@@ -508,9 +515,17 @@
   }
 
   function updateBookmarkIcon() {
+    const saved = isBookmarked(activeSurahId);
     const icon = document.getElementById('hero-bookmark-icon');
     if (icon) {
-      icon.textContent = isBookmarked(activeSurahId) ? 'bookmark' : 'bookmark_border';
+      icon.textContent = saved ? 'bookmark' : 'bookmark_border';
+    }
+    const button = document.getElementById('hero-bookmark-btn');
+    if (button) {
+      const label = saved ? 'Remove Surah from Bookmarks' : 'Bookmark Surah';
+      button.setAttribute('aria-pressed', saved);
+      button.ariaLabel = label;
+      button.title = label;
     }
     const countBadge = document.getElementById('bookmarks-count');
     if (countBadge) {
@@ -991,16 +1006,6 @@
   // =========================================================================
   // 8. DIRECTORY SEARCH & FILTER ENGINE
   // =========================================================================
-  function escapeCardText(value) {
-    return String(value).replace(/[&<>"']/g, (character) => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    })[character]);
-  }
-
   function renderSurahDirectory() {
     const grid = document.getElementById('surahs-grid');
     if (!grid) return;
@@ -1009,10 +1014,10 @@
       const id = Number(surah.id);
       const active = id === activeSurahId;
       const number = String(id).padStart(3, '0');
-      const name = escapeCardText(surah.name);
-      const meaning = escapeCardText(surah.meaning);
-      const arabic = escapeCardText(surah.arabic);
-      const type = escapeCardText(surah.type);
+      const name = escapeHTML(surah.name);
+      const meaning = escapeHTML(surah.meaning);
+      const arabic = escapeHTML(surah.arabic);
+      const type = escapeHTML(surah.type);
       const typeClass = type === 'Makki'
         ? 'bg-[#e6f7f3] text-[#0f766e] border-[#bbf0e4]'
         : 'bg-[#f1ecff] text-[#6546a5] border-[#ddd0ff]';
@@ -1023,7 +1028,7 @@
         ? 'bg-[#005c55] text-white'
         : 'bg-[#e6f4f1] text-[#0f766e] hover:bg-[#005c55] hover:text-white';
 
-      return `<div class="surah-card group p-3.5 rounded-xl bg-surface border border-border-subtle shadow-sm hover:border-primary/50 hover:shadow-md transition-all flex flex-col justify-between cursor-pointer${active ? ' active-surah' : ''}" data-id="${id}" data-type="${type}" data-rev="${Number(surah.revOrder)}" data-juz="${Number(surah.juz)}" data-name="${escapeCardText(surah.name.toLowerCase())}" data-meaning="${escapeCardText(surah.meaning.toLowerCase())}" data-arabic="${arabic}" role="group">
+      return `<div class="surah-card group p-3.5 rounded-xl bg-surface border border-border-subtle shadow-sm hover:border-primary/50 hover:shadow-md transition-all flex flex-col justify-between cursor-pointer${active ? ' active-surah' : ''}" data-id="${id}" data-type="${type}" data-rev="${Number(surah.revOrder)}" data-juz="${Number(surah.juz)}" data-name="${escapeHTML(surah.name.toLowerCase())}" data-meaning="${escapeHTML(surah.meaning.toLowerCase())}" data-arabic="${arabic}" role="group">
         <div class="flex items-start justify-between gap-2 mb-2">
           <div class="flex items-start gap-2.5">
             <span class="w-[34px] h-[34px] rounded-lg ${badgeClass} font-mono text-[12px] font-bold tracking-wider flex items-center justify-center shrink-0 surah-num-badge">${number}</span>
@@ -1427,6 +1432,7 @@
     const modal = document.getElementById('readerModal');
     const surah = SURAHS.find(item => item.id === Number(surahId)) || SURAHS[0];
     if (!modal) return;
+    dialogFocus?.capture(modal);
 
     activeSurahId = surah.id;
     updateHeroSpotlight(surah);
@@ -1500,6 +1506,7 @@
     const modal = document.getElementById('tafsirModal');
     const surah = SURAHS.find(s => s.id === Number(surahId)) || SURAHS[0];
     if (!modal) return;
+    dialogFocus?.capture(modal);
     document.body.classList.add('is-modal-open');
 
     document.getElementById('tafsirModalTitle').textContent = `Surah Overview: ${surah.name}`;
@@ -1610,6 +1617,7 @@
     const surah = SURAHS.find(item => item.id === Number(surahId)) || SURAHS[0];
     const modal = document.getElementById('mushafModal');
     if (!modal) return;
+    dialogFocus?.capture(modal);
     modal.querySelector('.py-2.font-arabic-sacred')?.remove();
     modal.classList.remove('hidden');
     document.getElementById('mushafCloseBtn')?.focus({ preventScroll: true });
@@ -1623,6 +1631,7 @@
     const modal = document.getElementById('recitersModal');
     const list = document.getElementById('recitersList');
     if (!modal || !list) return;
+    dialogFocus?.capture(modal);
     document.body.classList.add('is-modal-open');
 
     list.innerHTML = '';
@@ -1649,7 +1658,7 @@
         showToast(`Reciter switched to ${rec.name}`);
         const selectedSurah = SURAHS.find(surah => surah.id === activeSurahId);
         if (selectedSurah) updateDockedTrack(selectedSurah);
-        modal.classList.add('hidden');
+        document.getElementById('recitersCloseBtn')?.click();
         if (isPlaying) playSurah(activeSurahId);
       });
       list.appendChild(item);
@@ -1666,6 +1675,7 @@
     const modal = document.getElementById('pdfModal');
     const list = document.getElementById('pdfCatalogList');
     if (!modal || !list) return;
+    dialogFocus?.capture(modal);
     document.body.classList.add('is-modal-open');
 
     list.innerHTML = '';
@@ -1709,11 +1719,6 @@
   function initErgonomicControls() {
     // Mode tabs: every tab has a visible active state and a concrete action.
     const modeTabs = document.querySelectorAll('#mode-tabs .mode-tab');
-    const closeAllModals = () => {
-      ['readerModal', 'tafsirModal', 'mushafModal', 'recitersModal', 'pdfModal']
-        .forEach(id => document.getElementById(id)?.classList.add('hidden'));
-      document.body.classList.remove('is-modal-open');
-    };
     const setActiveMode = (mode) => {
       modeTabs.forEach(tab => {
         const active = tab.dataset.mode === mode;
@@ -1726,10 +1731,28 @@
       });
     };
 
+    // One dismissal path for the five reading dialogs.
+    const MODAL_SELECTOR = '[data-dialog-group="quran"]';
+    const anyModalOpen = () => !!document.querySelector(`${MODAL_SELECTOR}:not(.hidden)`);
+
+    const closeModal = (modalId) => {
+      document.getElementById(modalId)?.classList.add('hidden');
+      if (!anyModalOpen()) {
+        document.body.classList.remove('is-modal-open');
+        setActiveMode('directory');
+        dialogFocus?.restore();
+      }
+    };
+
+    const dismissAllModals = () => {
+      document.querySelectorAll(`${MODAL_SELECTOR}:not(.hidden)`)
+        .forEach(modal => closeModal(modal.id));
+    };
+
     modeTabs.forEach(tab => {
       tab.addEventListener('click', () => {
         const mode = tab.dataset.mode;
-        closeAllModals();
+        dismissAllModals();
         setActiveMode(mode);
         if (mode === 'directory') {
           document.getElementById('surahs-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2021,40 +2044,20 @@
       });
     }
 
-    // Modal Close buttons & unified dismissal
-    const closeBtns = [
-      { id: 'readerCloseBtn', modalId: 'readerModal' },
-      { id: 'tafsirCloseBtn', modalId: 'tafsirModal' },
-      { id: 'mushafCloseBtn', modalId: 'mushafModal' },
-      { id: 'recitersCloseBtn', modalId: 'recitersModal' },
-      { id: 'pdfCloseBtn', modalId: 'pdfModal' }
-    ];
-
-    const anyModalOpen = () => closeBtns.some(item => {
-      const modal = document.getElementById(item.modalId);
-      return modal && !modal.classList.contains('hidden');
-    });
-
-    const closeModal = (modalId) => {
-      const modal = document.getElementById(modalId);
-      if (modal) modal.classList.add('hidden');
-      if (!anyModalOpen()) {
-        document.body.classList.remove('is-modal-open');
-        setActiveMode('directory');
+    // Close buttons and backdrop clicks share one delegated handler.
+    document.addEventListener('click', (e) => {
+      const modal = e.target.closest?.(MODAL_SELECTOR);
+      if (modal && (e.target === modal || e.target.closest('[id$="CloseBtn"]'))) {
+        closeModal(modal.id);
       }
-    };
-
-    const dismissAllModals = () => {
-      if (anyModalOpen()) closeBtns.forEach(item => closeModal(item.modalId));
-    };
-
-    closeBtns.forEach(item => {
-      const btn = document.getElementById(item.id);
-      if (btn) btn.addEventListener('click', () => closeModal(item.modalId));
     });
 
     // Close on Escape or click outside
     window.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        dialogFocus?.trap(e);
+        return;
+      }
       if (e.key === 'Escape') {
         dismissAllModals();
         return;
@@ -2072,16 +2075,6 @@
       }
     });
 
-    [
-      'readerModal', 'tafsirModal', 'mushafModal', 'recitersModal', 'pdfModal'
-    ].forEach(mId => {
-      const m = document.getElementById(mId);
-      if (m) {
-        m.addEventListener('click', (e) => {
-          if (e.target === m) closeModal(mId);
-        });
-      }
-    });
   }
 
   // =========================================================================

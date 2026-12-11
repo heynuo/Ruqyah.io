@@ -37,7 +37,7 @@
   <meta name="theme-color" content="#0F766E">
   <meta name="color-scheme" content="light">
   <!-- Build stamp for service-worker cache busting. Maintained by tools/stamp-build.ps1. -->
-  <meta name="heynuo-build" content="2026-12-06-zoom-fix-1">
+  <meta name="heynuo-build" content="2026-12-10-js-fixes-1">
 
   <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
   <script>
@@ -77,9 +77,9 @@
   <link rel="preload" href="assets/fonts/material-symbols-outlined-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Shared Design System Tokens (Light) -->
-  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-06-zoom-fix-1">
+  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-10-js-fixes-1">
 
-  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-06-zoom-fix-1">
+  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-10-js-fixes-1">
 
   <!-- Page-specific: 404 error hero styles -->
   <style>
@@ -136,7 +136,7 @@
     }
   </style>
   <link rel="stylesheet" href="css/rgb-header-strip.css">
-<script defer src="js/shared-layout.min.js?v=2026-12-06-zoom-fix-1"></script>
+<script defer src="js/shared-layout.min.js?v=2026-12-10-js-fixes-1"></script>
 </head>
 <body class="bg-bg-canvas font-body-article text-on-surface antialiased min-h-screen flex flex-col pb-32 transition-colors duration-200">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-on-primary focus:rounded-md focus:shadow-lg focus:outline-none">Skip to main content</a>
@@ -183,7 +183,7 @@
     <div class="w-full max-w-xl bg-surface rounded-xl border border-border-strong/30 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
       <div class="flex items-center px-4 border-b border-border-subtle bg-bg-canvas/50">
         <svg class="w-4 h-4 stroke-current text-primary mr-3" fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20L16 16"></path></svg>
-        <input id="searchModalInput" type="text" placeholder="Search documentation, articles, surahs..." class="w-full py-3.5 bg-transparent border-0 focus:outline-none focus:ring-0 text-on-surface text-sm font-ui-interactive" autocomplete="off" spellcheck="false" aria-label="Search documentation, articles, surahs">
+        <input id="searchModalInput" type="text" placeholder="Search documentation, articles, surahs..." class="w-full py-3.5 bg-transparent border-0 text-on-surface text-sm font-ui-interactive" autocomplete="off" spellcheck="false" aria-label="Search documentation, articles, surahs">
         <kbd class="px-2 py-0.5 rounded text-[10px] font-code-mono bg-surface border border-border-subtle text-on-surface-variant">Esc</kbd>
       </div>
 

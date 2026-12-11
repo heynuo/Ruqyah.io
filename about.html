@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
   <!-- Build stamp for service-worker cache busting. Maintained by tools/stamp-build.ps1. -->
-  <meta name="heynuo-build" content="2026-12-06-zoom-fix-1">
+  <meta name="heynuo-build" content="2026-12-10-js-fixes-1">
   <meta content="web_standard" name="shell-type">
   <meta name="theme-color" content="#005c55">
   <meta name="color-scheme" content="light">
@@ -108,11 +108,11 @@
   <link rel="preload" href="assets/fonts/material-symbols-outlined-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Shared Design System Tokens (Light) -->
-  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-06-zoom-fix-1">
+  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-10-js-fixes-1">
 
-  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-06-zoom-fix-1">
+  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-10-js-fixes-1">
   <link rel="stylesheet" href="css/rgb-header-strip.css">
-<script defer src="js/shared-layout.min.js?v=2026-12-06-zoom-fix-1"></script>
+<script defer src="js/shared-layout.min.js?v=2026-12-10-js-fixes-1"></script>
 </head>
 
 <body class="bg-bg-canvas font-body-article text-on-surface antialiased min-h-screen flex flex-col pb-32 transition-colors duration-200">
@@ -719,7 +719,7 @@
     <div class="w-full max-w-xl bg-surface rounded-xl border border-border-strong/30 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
       <div class="flex items-center px-4 border-b border-border-subtle bg-bg-canvas/50">
         <svg class="w-4 h-4 stroke-current text-primary mr-3" fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20L16 16"></path></svg>
-        <input id="searchModalInput" type="text" placeholder="Search documentation, articles, surahs..." class="w-full py-3.5 bg-transparent border-0 focus:outline-none focus:ring-0 text-on-surface text-sm font-ui-interactive" autocomplete="off" spellcheck="false" aria-label="Search documentation, articles, surahs">
+        <input id="searchModalInput" type="text" placeholder="Search documentation, articles, surahs..." class="w-full py-3.5 bg-transparent border-0 text-on-surface text-sm font-ui-interactive" autocomplete="off" spellcheck="false" aria-label="Search documentation, articles, surahs">
         <kbd class="px-2 py-0.5 rounded text-[10px] font-code-mono bg-surface border border-border-subtle text-on-surface-variant">Esc</kbd>
       </div>
 
@@ -806,6 +806,7 @@
     // Clipboard access can be denied or unavailable; fall back to a temporary
     // textarea so the copy actions still work and never throw unhandled errors.
     function legacyCopy(text) {
+      const previousFocus = document.activeElement;
       const textarea = document.createElement('textarea');
       textarea.value = text;
       textarea.setAttribute('readonly', '');
@@ -820,6 +821,9 @@
         copied = false;
       }
       textarea.remove();
+      if (previousFocus && typeof previousFocus.focus === 'function') {
+        previousFocus.focus({ preventScroll: true });
+      }
       return copied;
     }
 
@@ -834,14 +838,16 @@
     function copyCuratorEmail() {
       const email = document.getElementById('curator-email').textContent.trim();
       writeClipboard(email).then((copied) => {
-        if (copied === false) return;
         const btn = document.getElementById('btn-copy-email');
+        if (!btn || btn.dataset.copying === 'true') return;
+        btn.dataset.copying = 'true';
         const orig = btn.textContent;
-        btn.textContent = 'Copied!';
-        btn.classList.add('text-primary', 'font-bold');
+        btn.textContent = copied === false ? 'Copy failed' : 'Copied!';
+        if (copied !== false) btn.classList.add('text-primary', 'font-bold');
         setTimeout(() => {
           btn.textContent = orig;
           btn.classList.remove('text-primary', 'font-bold');
+          delete btn.dataset.copying;
         }, 2200);
       });
     }
@@ -850,12 +856,14 @@
     function copyColophonSnippet() {
       const snippet = `public record ScriptureAyah(int surahNumber, int ayahNumber, String arabicUthmaniText, String englishSaheehTranslation, URI verifiedAudioUri) {}`;
       writeClipboard(snippet).then((copied) => {
-        if (copied === false) return;
         const btn = document.getElementById('btn-copy-colophon');
+        if (!btn || btn.dataset.copying === 'true') return;
+        btn.dataset.copying = 'true';
         const orig = btn.textContent;
-        btn.textContent = 'Copied Code!';
+        btn.textContent = copied === false ? 'Copy failed' : 'Copied Code!';
         setTimeout(() => {
           btn.textContent = orig;
+          delete btn.dataset.copying;
         }, 2000);
       });
     }

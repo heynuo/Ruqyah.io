@@ -170,3 +170,25 @@ test('the search suggestions are numbered sequentially', () => {
   const suggestions = indexHtml.slice(start, end).match(/>0[1-3]<\/span>/g) || [];
   assert.deepEqual(suggestions, ['>01</span>', '>02</span>', '>03</span>']);
 });
+
+test('search inputs keep a visible keyboard focus indicator', () => {
+  const pages = fs.readdirSync(root).filter((file) => file.endsWith('.html'));
+  for (const page of pages) {
+    const html = read(page);
+    for (const [, input] of html.matchAll(/<input\b[^>]*>/g)) {
+      if (/search/.test(input)) {
+        assert.ok(
+          !/focus:outline-none focus:ring-0/.test(input),
+          `${page} search input strips focus without a visible replacement`
+        );
+      }
+    }
+  }
+});
+
+test('llms.txt exists for agentic browsing discovery', () => {
+  assert.ok(fs.existsSync(path.join(root, 'llms.txt')), 'llms.txt should exist at the site root');
+  const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
+  assert.ok(llms.includes('# Ruqyah'), 'llms.txt should name the site');
+  assert.ok(llms.includes('https://heynuo.github.io/Ruqyah.io/'), 'llms.txt should link the homepage');
+});

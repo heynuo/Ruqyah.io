@@ -59,7 +59,22 @@
     'privacy.html': 'privacy',
     '404.html': '404'
   };
-  const activePage = pageMap[currentFile] || 'home';
+  // Unknown pages (a new article, a redirect target) must not masquerade as
+  // Home; otherwise the Home link scrolls to the top instead of navigating.
+  const activePage = pageMap[currentFile] || null;
+
+  // Smooth scrolling is disorienting for visitors who ask the OS for reduced
+  // motion, so those clicks jump instantly instead.
+  const reduceMotionQuery = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null;
+
+  function scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotionQuery && reduceMotionQuery.matches ? 'auto' : 'smooth'
+    });
+  }
 
   // ── Build Navigation Links ──────────────────────────────────────────────
   const navItems = [
@@ -208,9 +223,12 @@
     // ── Wire up Navigation Clicks ──────────────────────────────────────────
     document.querySelectorAll('#heynuo-header a[data-path], #heynuo-mobile-nav a[data-path]').forEach(function (link) {
       link.addEventListener('click', function (e) {
+        // Leave modified clicks alone so open-in-new-tab and downloads still
+        // behave the way the browser (and the visitor) expects.
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         if (link.getAttribute('data-path') === activePage) {
           e.preventDefault();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          scrollToTop();
         } else if (link.getAttribute('data-path') === 'home' && window.location.hostname.endsWith('github.io')) {
           e.preventDefault();
           window.location.assign(basePath);
@@ -222,11 +240,12 @@
     var brandLink = document.querySelector('.header-brand-link');
     if (brandLink) {
       brandLink.addEventListener('click', function (e) {
-        e.preventDefault();
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        // On Home the brand is a scroll-to-top control; everywhere else let
+        // its real href navigate (including pages not listed in pageMap).
         if (activePage === 'home') {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-          window.location.assign(brandHref);
+          e.preventDefault();
+          scrollToTop();
         }
       });
     }
@@ -234,6 +253,7 @@
     // ── Intercept any clicks to index.html on GitHub Pages ─────────────────
     if (window.location.hostname.endsWith('github.io')) {
       document.addEventListener('click', function (e) {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         var link = e.target && e.target.closest ? e.target.closest('a') : null;
         if (!link) return;
         var rawHref = link.getAttribute('href');
@@ -283,6 +303,17 @@
           setMobileNavOpen(false);
         }
       });
+
+      // The drawer is hidden by CSS at the desktop breakpoint but its open
+      // state survives; reset it so resizing back to mobile starts closed.
+      var desktopQuery = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : null;
+      if (desktopQuery) {
+        var closeOnDesktop = function (event) {
+          if (event.matches) setMobileNavOpen(false);
+        };
+        if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', closeOnDesktop);
+        else if (desktopQuery.addListener) desktopQuery.addListener(closeOnDesktop);
+      }
 
       var mobileSearchBtn = document.getElementById('mobileNavSearchBtn');
       if (mobileSearchBtn) {

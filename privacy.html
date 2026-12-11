@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0F766E">
   <meta name="color-scheme" content="light">
   <!-- Build stamp for service-worker cache busting. Maintained by tools/stamp-build.ps1. -->
-  <meta name="heynuo-build" content="2026-12-06-zoom-fix-1">
+  <meta name="heynuo-build" content="2026-12-10-js-fixes-1">
 
   <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
   <script>
@@ -121,9 +121,9 @@
   </script>
 
   <!-- Shared Design System Tokens (Light) -->
-  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-06-zoom-fix-1">
+  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-10-js-fixes-1">
 
-  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-06-zoom-fix-1">
+  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-10-js-fixes-1">
 
   <style>
     /* Mobile responsive storage table styling */
@@ -219,7 +219,7 @@
     }
   </style>
   <link rel="stylesheet" href="css/rgb-header-strip.css">
-<script defer src="js/shared-layout.min.js?v=2026-12-06-zoom-fix-1"></script>
+<script defer src="js/shared-layout.min.js?v=2026-12-10-js-fixes-1"></script>
 </head>
 
 <body class="bg-bg-canvas font-body-article text-on-surface antialiased min-h-screen flex flex-col pb-32 transition-colors duration-200">
@@ -615,11 +615,11 @@
 
                   <!-- Category Filter Pills -->
                   <div class="flex flex-wrap gap-1.5 mb-3" role="group" aria-label="Storage table categories" id="storageCategoryPills">
-                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-primary text-on-primary cursor-pointer transition-colors" data-category="all">All Entries (8)</button>
-                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors" data-category="aesthetic">Appearance &amp; Reading (2)</button>
-                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors" data-category="study">Study &amp; Bookmarks (2)</button>
-                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors" data-category="audio">Audio Engine (1)</button>
-                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors" data-category="forms">Drafts &amp; Session (3)</button>
+                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-primary text-on-primary cursor-pointer transition-colors" data-category="all" aria-pressed="true">All Entries (8)</button>
+                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors" data-category="aesthetic" aria-pressed="false">Appearance &amp; Reading (2)</button>
+                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors" data-category="study" aria-pressed="false">Study &amp; Bookmarks (2)</button>
+                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors" data-category="audio" aria-pressed="false">Audio Engine (1)</button>
+                    <button type="button" class="storage-filter-pill px-2.5 py-1 rounded text-xs font-medium bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors" data-category="forms" aria-pressed="false">Drafts &amp; Session (3)</button>
                   </div>
 
                   <div class="verses-table-wrapper" id="privacy-storage-table-wrapper">
@@ -1042,7 +1042,7 @@
     <div class="w-full max-w-xl bg-surface rounded-xl border border-border-strong/30 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
       <div class="flex items-center px-4 border-b border-border-subtle bg-bg-canvas/50">
         <svg class="w-4 h-4 stroke-current text-primary mr-3" fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20L16 16"></path></svg>
-        <input id="searchModalInput" type="text" placeholder="Search documentation, articles, surahs..." class="w-full py-3.5 bg-transparent border-0 focus:outline-none focus:ring-0 text-on-surface text-sm font-ui-interactive" autocomplete="off" spellcheck="false" aria-label="Search documentation, articles, surahs">
+        <input id="searchModalInput" type="text" placeholder="Search documentation, articles, surahs..." class="w-full py-3.5 bg-transparent border-0 text-on-surface text-sm font-ui-interactive" autocomplete="off" spellcheck="false" aria-label="Search documentation, articles, surahs">
         <kbd class="px-2 py-0.5 rounded text-[10px] font-code-mono bg-surface border border-border-subtle text-on-surface-variant">Esc</kbd>
       </div>
 
@@ -1156,6 +1156,7 @@
         try {
           for (var i = 0; i < localStorage.length; i++) {
             var key = localStorage.key(i);
+            if (key === null) continue;
             var val = localStorage.getItem(key) || '';
             var size = (key.length + val.length) * 2;
             totalBytes += size;
@@ -1168,6 +1169,7 @@
         try {
           for (var j = 0; j < sessionStorage.length; j++) {
             var sKey = sessionStorage.key(j);
+            if (sKey === null) continue;
             var sVal = sessionStorage.getItem(sKey) || '';
             var sSize = (sKey.length + sVal.length) * 2;
             totalBytes += sSize;
@@ -1270,6 +1272,36 @@
         }
       }
 
+      function legacyCopy(text) {
+        var previousFocus = document.activeElement;
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        var copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (e) {
+          copied = false;
+        }
+        area.remove();
+        if (previousFocus && typeof previousFocus.focus === 'function') {
+          previousFocus.focus({ preventScroll: true });
+        }
+        return copied;
+      }
+
+      function reportAuditCopy(copied) {
+        if (typeof window.showToast !== 'function') return;
+        window.showToast(
+          copied ? 'Storage audit summary copied to clipboard' : 'Unable to copy the audit summary',
+          copied ? '📋' : '⚠️'
+        );
+      }
+
       // Copy audit summary
       function copyAudit() {
         var res = scanStorage();
@@ -1287,12 +1319,13 @@
         });
 
         var text = lines.join('\n');
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            if (typeof window.showToast === 'function') {
-              window.showToast('Storage audit summary copied to clipboard', '📋');
-            }
-          });
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(
+            function () { reportAuditCopy(true); },
+            function () { reportAuditCopy(legacyCopy(text)); }
+          );
+        } else {
+          reportAuditCopy(legacyCopy(text));
         }
       }
 
@@ -1346,9 +1379,11 @@
             pills.forEach(function (p) {
               p.classList.remove('bg-primary', 'text-on-primary');
               p.classList.add('bg-surface-container', 'text-on-surface-variant');
+              p.setAttribute('aria-pressed', 'false');
             });
             pill.classList.remove('bg-surface-container', 'text-on-surface-variant');
             pill.classList.add('bg-primary', 'text-on-primary');
+            pill.setAttribute('aria-pressed', 'true');
 
             activeCategory = pill.getAttribute('data-category') || 'all';
             applyFilter();

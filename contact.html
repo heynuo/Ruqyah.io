@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0F766E">
   <meta name="color-scheme" content="light">
   <!-- Build stamp for service-worker cache busting. Maintained by tools/stamp-build.ps1. -->
-  <meta name="heynuo-build" content="2026-12-06-zoom-fix-1">
+  <meta name="heynuo-build" content="2026-12-10-js-fixes-1">
 
   <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
   <script>
@@ -58,12 +58,12 @@
   <link rel="preload" href="assets/fonts/material-symbols-outlined-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Shared Design System Tokens (Light) -->
-  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-06-zoom-fix-1">
+  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-10-js-fixes-1">
 
-  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-06-zoom-fix-1">
+  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-10-js-fixes-1">
 
   <link rel="stylesheet" href="css/rgb-header-strip.css">
-<script defer src="js/shared-layout.min.js?v=2026-12-06-zoom-fix-1"></script>
+<script defer src="js/shared-layout.min.js?v=2026-12-10-js-fixes-1"></script>
 </head>
 
 <body class="bg-bg-canvas font-body-article text-body-article text-on-surface antialiased selection:bg-primary-container selection:text-on-primary min-h-screen flex flex-col transition-colors duration-200">
@@ -565,7 +565,7 @@
     <div class="w-full max-w-xl bg-surface rounded-xl border border-border-strong/30 shadow-2xl overflow-hidden">
       <div class="flex items-center px-4 border-b border-border-subtle bg-bg-canvas/50">
         <span class="material-symbols-outlined text-primary text-[20px] mr-3">search</span>
-        <input id="searchModalInput" type="text" placeholder="Search documentation, articles, surahs..." class="w-full py-3.5 bg-transparent border-0 focus:outline-none focus:ring-0 text-on-surface text-sm font-ui-interactive" autocomplete="off" spellcheck="false" aria-label="Search documentation, articles, surahs">
+        <input id="searchModalInput" type="text" placeholder="Search documentation, articles, surahs..." class="w-full py-3.5 bg-transparent border-0 text-on-surface text-sm font-ui-interactive" autocomplete="off" spellcheck="false" aria-label="Search documentation, articles, surahs">
         <kbd class="px-2 py-0.5 rounded text-[10px] font-code-mono bg-surface border border-border-subtle text-on-surface-variant">Esc</kbd>
       </div>
 
@@ -666,6 +666,8 @@
       const quickCopyEmailBtn = document.getElementById('quickCopyEmailBtn');
       const quickCopyText = document.getElementById('quickCopyText');
       const copyEmailIcon = document.getElementById('copyEmailIcon');
+      let feedbackTimer = 0;
+      let copyAddressTimer = 0;
 
       // 1. Draft Persistence via LocalStorage
       function loadDraft() {
@@ -767,7 +769,8 @@
         liveNotice.textContent = msg;
         liveNotice.classList.toggle('text-error', isErr);
         liveNotice.classList.toggle('text-primary', !isErr);
-        setTimeout(() => {
+        if (feedbackTimer) clearTimeout(feedbackTimer);
+        feedbackTimer = setTimeout(() => {
           if (liveNotice) liveNotice.textContent = '';
         }, 5000);
       }
@@ -827,43 +830,67 @@
           const formattedText = `To: zahiruddin44044@gmail.com\nSubject: ${subject}\nFrom: ${name} <${email}>\n\nMessage:\n${message}`;
 
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(formattedText).then(() => {
-              setFeedback('✓ Formatted email copied! Paste into your webmail.');
-            }).catch(() => fallbackCopy(formattedText));
+            navigator.clipboard.writeText(formattedText)
+              .then(() => reportFormattedCopy(true))
+              .catch(() => reportFormattedCopy(fallbackCopy(formattedText)));
           } else {
-            fallbackCopy(formattedText);
+            reportFormattedCopy(fallbackCopy(formattedText));
           }
         });
       }
 
       function fallbackCopy(text) {
+        const previousFocus = document.activeElement;
         const temp = document.createElement('textarea');
         temp.value = text;
         temp.style.position = 'fixed';
         temp.style.opacity = '0';
         document.body.appendChild(temp);
         temp.select();
+        let copied = false;
         try {
-          document.execCommand('copy');
-          setFeedback('✓ Formatted email copied! Paste into your webmail.');
+          copied = document.execCommand('copy');
         } catch (e) {
-          setFeedback('Unable to copy automatically.', true);
+          copied = false;
         }
-        document.body.removeChild(temp);
+        temp.remove();
+        if (previousFocus && typeof previousFocus.focus === 'function') {
+          previousFocus.focus({ preventScroll: true });
+        }
+        return copied;
+      }
+
+      function reportFormattedCopy(copied) {
+        setFeedback(
+          copied ? '✓ Formatted email copied! Paste into your webmail.' : 'Unable to copy automatically.',
+          !copied
+        );
       }
 
       // 6. Direct Email Address Copy
+      function showAddressCopyResult(copied) {
+        if (quickCopyText) quickCopyText.textContent = copied ? 'Copied!' : 'Copy failed';
+        if (copyEmailIcon) copyEmailIcon.textContent = copied ? 'check' : 'error';
+        setFeedback(
+          copied ? 'Email address copied to the clipboard.' : 'Unable to copy the email address.',
+          !copied
+        );
+        if (copyAddressTimer) clearTimeout(copyAddressTimer);
+        copyAddressTimer = setTimeout(() => {
+          if (quickCopyText) quickCopyText.textContent = 'Copy Address';
+          if (copyEmailIcon) copyEmailIcon.textContent = 'content_copy';
+        }, 2500);
+      }
+
       function copyAddressOnly() {
         const address = 'zahiruddin44044@gmail.com';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(address).then(() => {
-            if (quickCopyText) quickCopyText.textContent = 'Copied!';
-            if (copyEmailIcon) copyEmailIcon.textContent = 'check';
-            setTimeout(() => {
-              if (quickCopyText) quickCopyText.textContent = 'Copy Address';
-              if (copyEmailIcon) copyEmailIcon.textContent = 'content_copy';
-            }, 2500);
-          });
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(address).then(
+            () => showAddressCopyResult(true),
+            () => showAddressCopyResult(fallbackCopy(address))
+          );
+        } else {
+          showAddressCopyResult(fallbackCopy(address));
         }
       }
 

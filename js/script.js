@@ -4,7 +4,7 @@
 
 // Build stamp injected by tools/stamp-build.ps1 before each release. Declared
 // here so the service-worker registration can reference it without a guard.
-var __HEYNUO_BUILD__ = '2026-12-06-zoom-fix-1';
+var __HEYNUO_BUILD__ = '2026-12-10-js-fixes-1';
 
 const CONFIG = Object.freeze({
   smoothScrollBehavior: 'smooth',
@@ -504,10 +504,16 @@ const CommandPalette = {
             return;
           }
           // No page ships #shortcutHelpBtn, so this fallback is the live path.
-          // Mirror openModal() in initShortcutsModal: an inert modal would be
-          // visible but completely non-interactive.
+          if (window.__heynuoShortcutsModal?.open) {
+            window.__heynuoShortcutsModal.open();
+            return;
+          }
+          // Last-resort fallback: an inert modal would be visible but
+          // completely non-interactive, so clear those flags directly.
           const modal = $.get('#shortcutsModal');
           if (modal) {
+            modal.classList.remove('hidden');
+            modal.hidden = false;
             modal.classList.add('active');
             modal.setAttribute('aria-hidden', 'false');
             modal.removeAttribute('inert');
@@ -897,6 +903,59 @@ const CommandPalette = {
 };
 window.CommandPalette = CommandPalette;
 
+// ---------- Shared Reading Dialog Focus Management ----------
+// The Qur'an reading dialogs share one focus contract: remember the opener,
+// return focus on close, and keep Tab inside the open dialog (WCAG 2.4.3).
+(() => {
+  const DIALOG_SELECTOR = '[data-dialog-group="quran"]:not(.hidden)';
+  let returnFocus = null;
+
+  function capture(modal) {
+    if (!modal || !modal.classList.contains('hidden')) return;
+    const active = document.activeElement;
+    if (active && active !== document.body && active.getClientRects().length > 0) {
+      returnFocus = active;
+    }
+  }
+
+  function restore() {
+    const target = returnFocus;
+    returnFocus = null;
+    if (target && target.isConnected && target.getClientRects().length > 0) {
+      target.focus({ preventScroll: true });
+    } else {
+      // Never leave focus on a control inside the dialog we just hid.
+      document.activeElement?.blur();
+    }
+  }
+
+  function trap(event) {
+    const dialog = document.querySelector(DIALOG_SELECTOR);
+    if (!dialog) return;
+    // Another dialog (shortcuts, command palette) may be stacked above the reader.
+    const focusedDialog = document.activeElement?.closest?.('[role="dialog"]');
+    if (focusedDialog && focusedDialog !== dialog) return;
+    const focusable = Array.from(dialog.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(el => el.getClientRects().length > 0);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    } else if (!dialog.contains(document.activeElement)) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  window.__heynuoDialogFocus = { capture, restore, trap };
+})();
+
 // ---------- Keyboard Shortcuts Modal & Global Hotkeys ----------
 function initShortcutsModal() {
   let backdrop = $.get('#shortcutsModal');
@@ -940,7 +999,22 @@ function initShortcutsModal() {
   // the dynamically created fallback uses #shortcutsClose. Wire both.
   const closeBtn = $.get('#shortcutsClose', backdrop) || $.get('#closeShortcutsBtn', backdrop);
 
+  // Remember what had focus so keyboard users are returned to it on close,
+  // and preserve the page's scroll lock exactly as the command palette does.
+  let returnFocus = null;
+  let previousBodyOverflow = '';
+
+  function focusableInModal() {
+    return Array.from(backdrop.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(el => el.getClientRects().length > 0);
+  }
+
   function openModal() {
+    if (!backdrop.classList.contains('active')) {
+      returnFocus = document.activeElement;
+      previousBodyOverflow = document.body.style.overflow;
+    }
     // Static markup ships the modal with the `hidden` class/attribute, so
     // clear them before showing it rather than relying on CSS overrides.
     backdrop.classList.remove('hidden');
@@ -948,6 +1022,7 @@ function initShortcutsModal() {
     backdrop.classList.add('active');
     backdrop.setAttribute('aria-hidden', 'false');
     backdrop.removeAttribute('inert');
+    document.body.style.overflow = 'hidden';
     closeBtn?.focus();
   }
 
@@ -957,7 +1032,33 @@ function initShortcutsModal() {
     backdrop.hidden = true;
     backdrop.setAttribute('aria-hidden', 'true');
     backdrop.setAttribute('inert', '');
+    document.body.style.overflow = previousBodyOverflow || '';
+    const target = returnFocus;
+    returnFocus = null;
+    if (target && target.isConnected && target !== document.body && target.getClientRects().length > 0) {
+      target.focus({ preventScroll: true });
+    }
   }
+
+  // Keep Tab inside the dialog while it is open (WCAG 2.4.3).
+  $.on(backdrop, 'keydown', (e) => {
+    if (e.key !== 'Tab' || !backdrop.classList.contains('active')) return;
+    const focusable = focusableInModal();
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  // Shared entry point so the command palette opens the same accessible
+  // dialog instead of duplicating the markup handling.
+  window.__heynuoShortcutsModal = { open: openModal, close: closeModal };
 
   openBtns.forEach(btn => $.on(btn, 'click', openModal));
   if (closeBtn) $.on(closeBtn, 'click', closeModal);

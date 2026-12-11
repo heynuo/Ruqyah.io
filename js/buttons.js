@@ -110,7 +110,7 @@
   const runControllers = new WeakMap();
   const runOriginalLabels = new WeakMap();
   const runQueues = new WeakMap();
-  const tabLocks = new Map();
+  const tabLockHolds = new Map();
   const plugins = new Map();
 
   /* =========================================================
@@ -202,26 +202,78 @@
     }
 
     /* --- cross-tab lock --- */
+    // Deterministic mutex: localStorage serializes the writes, so when two
+    // tabs race the last writer wins and the other reads a different owner
+    // and backs off. A BroadcastChannel alone cannot break the tie — two tabs
+    // clicking together would each see the other's claim and both abort.
+    // The TTL keeps a crashed tab from blocking the control forever.
     let releaseLock = () => { };
-    if (tabLock && typeof BroadcastChannel !== 'undefined') {
-      if (!tabLocks.has(tabLock)) tabLocks.set(tabLock, new BroadcastChannel(tabLock));
-      const ch = tabLocks.get(tabLock);
-      const claim = `claim:${typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : Date.now()}`;
-      let lost = false;
-      const onMsg = (e) => {
-        if (typeof e.data === 'string' && e.data.startsWith('claim:') && e.data !== claim) {
-          lost = true;
+    if (tabLock) {
+      const lockKey = `hn-button-lock:${tabLock}`;
+
+      const readLock = () => {
+        try {
+          const value = JSON.parse(window.localStorage.getItem(lockKey) || 'null');
+          return value && typeof value.owner === 'string' ? value : null;
+        } catch (_) {
+          return null;
         }
       };
-      ch.addEventListener('message', onMsg);
-      ch.postMessage(claim);
-      await env.sleep(30);
-      if (lost) {
-        ch.removeEventListener('message', onMsg);
-        await showTransientError(btn, 'btn:tab-locked', { tabLock }, errorDelay);
-        return;
+
+      const releaseHeldLock = (held) => {
+        held.count -= 1;
+        if (held.count > 0) return;
+        tabLockHolds.delete(lockKey);
+        try {
+          const currentLock = readLock();
+          if (!currentLock || currentLock.owner === held.owner) {
+            window.localStorage.removeItem(lockKey);
+          }
+        } catch (_) {
+          // Storage became unavailable; the TTL will expire the lock.
+        }
+      };
+
+      const held = tabLockHolds.get(lockKey);
+      if (held) {
+        // The same tab is already running this action (replace/queue
+        // concurrency), so share its claim instead of fighting it. Keep the
+        // lock alive until the last overlapping run finishes.
+        held.count += 1;
+        releaseLock = () => releaseHeldLock(held);
+      } else {
+        const owner = `${Date.now()}:${Math.random().toString(36).slice(2)}`;
+        const ttl = 30000;
+        const existing = readLock();
+        const now = Date.now();
+        if (existing && existing.owner !== owner && Number(existing.expires) > now) {
+          await showTransientError(btn, 'btn:tab-locked', { tabLock }, errorDelay);
+          return;
+        }
+
+        let stored = false;
+        try {
+          window.localStorage.setItem(lockKey, JSON.stringify({ owner, expires: now + ttl }));
+          stored = true;
+        } catch (_) {
+          // Storage can be unavailable (private modes, embedded WebViews). In
+          // that case the lock is best-effort and the action still proceeds.
+        }
+
+        if (stored) {
+          // Give a racing tab time to finish its write, then confirm we still
+          // own the lock. Exactly one tab survives this check.
+          await env.sleep(30);
+          const current = readLock();
+          if (!current || current.owner !== owner) {
+            await showTransientError(btn, 'btn:tab-locked', { tabLock }, errorDelay);
+            return;
+          }
+          const record = { owner, count: 1 };
+          tabLockHolds.set(lockKey, record);
+          releaseLock = () => releaseHeldLock(record);
+        }
       }
-      releaseLock = () => ch.removeEventListener('message', onMsg);
     }
 
     /* --- abort + a11y label --- */
@@ -516,17 +568,29 @@
         }
       }
 
+      // HTML authors naturally write kebab-case names; the runtime reads
+      // camelCase, so normalize the keys once at wiring time.
+      if (!opts || typeof opts !== 'object' || Array.isArray(opts)) opts = {};
+      opts = Object.fromEntries(
+        Object.entries(opts).map(([key, value]) => [
+          key.replace(/-([a-z])/g, (_, chr) => chr.toUpperCase()),
+          value,
+        ])
+      );
+      btn.__hnAsyncOptions = opts;
+
       btn.addEventListener('click', (e) => {
         const handler = btn.__hnAsyncHandler;
         if (!handler) return;
         e.preventDefault();
-        runButton(btn, handler, opts).catch(() => { });
+        runButton(btn, handler, btn.__hnAsyncOptions || {}).catch(() => { });
       });
     });
   }
 
   function bindAsync(btn, task, opts) {
     btn.__hnAsyncHandler = task;
+    if (opts) btn.__hnAsyncOptions = opts;
     if (opts) btn.setAttribute('data-async-options', JSON.stringify(opts));
     initAsyncButtons(btn.parentNode ?? document);
   }

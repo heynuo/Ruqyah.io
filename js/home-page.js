@@ -780,11 +780,16 @@
       const bookmarkVerseBtn = document.getElementById('bookmark-verse-btn');
       function updateBookmarkDisplay() {
         try {
-          const bookmarks = JSON.parse(localStorage.getItem('heynuo-bookmarks') || '[]');
+          const saved = JSON.parse(localStorage.getItem('heynuo-bookmarks') || '[]');
+          const bookmarks = Array.isArray(saved) ? saved : [];
           const isSaved = bookmarks.includes('2:255');
           if (bookmarkVerseBtn) {
             bookmarkVerseBtn.classList.toggle('text-primary', isSaved);
             bookmarkVerseBtn.classList.toggle('bg-surface-container-low', isSaved);
+            const label = isSaved ? 'Remove Ayat al-Kursi bookmark' : 'Bookmark this Ayah';
+            bookmarkVerseBtn.setAttribute('aria-pressed', isSaved);
+            bookmarkVerseBtn.ariaLabel = label;
+            bookmarkVerseBtn.title = label;
             bookmarkVerseBtn.innerHTML = isSaved
               ? '<svg class="w-4 h-4 fill-current text-primary" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>'
               : '<svg class="w-4 h-4 stroke-current" fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>';
@@ -794,7 +799,8 @@
 
       bookmarkVerseBtn?.addEventListener('click', () => {
         try {
-          let bookmarks = JSON.parse(localStorage.getItem('heynuo-bookmarks') || '[]');
+          const saved = JSON.parse(localStorage.getItem('heynuo-bookmarks') || '[]');
+          let bookmarks = Array.isArray(saved) ? saved : [];
           if (bookmarks.includes('2:255')) {
             bookmarks = bookmarks.filter(b => b !== '2:255');
           } else {
