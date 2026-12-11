@@ -96,7 +96,7 @@
       const activeClass = isActive
         ? ' bg-primary/10 text-primary font-semibold'
         : ' text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low';
-      return `<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg font-ui-interactive text-ui-interactive min-h-[44px] transition-colors${activeClass}" href="${href}" data-path="${item.path}"${currentAttr}>${item.label}</a>`;
+      return `<a class="heynuo-mobile-link flex items-center gap-space-sm px-space-md py-2.5 rounded-lg font-ui-interactive text-ui-interactive min-h-[44px] transition-colors${activeClass}" href="${href}" data-path="${item.path}"${currentAttr}>${item.label}</a>`;
     }
 
     const activeClass = isActive
@@ -149,7 +149,7 @@
         <kbd class="px-1.5 py-0.5 rounded text-[10px] bg-surface border border-border-subtle font-code-mono">${searchShortcutLabel}</kbd>
       </button>
     </div>
-    <div class="flex flex-col gap-1">
+    <div class="heynuo-mobile-links flex flex-col gap-1">
       ${mobileNav}
     </div>
   </nav>
@@ -220,6 +220,38 @@
       }
     }
 
+    // A body-level scrim keeps the mobile drawer visually separated from the
+    // page. It cannot live inside the header: the header's backdrop filter
+    // would become the containing block for a fixed child.
+    var oldScrim = document.getElementById('heynuo-mobile-scrim');
+    if (oldScrim) oldScrim.remove();
+    var navScrim = document.createElement('div');
+    navScrim.id = 'heynuo-mobile-scrim';
+    navScrim.className = 'heynuo-nav-scrim';
+    navScrim.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(navScrim);
+
+    // ── Scroll-Responsive Header ───────────────────────────────────────────
+    // A stronger shadow and a slightly denser surface mark the header as
+    // floating over content. Height stays fixed because page padding and the
+    // sticky subheaders are calculated from 3.5rem.
+    var headerBar = document.getElementById('heynuo-header');
+    if (headerBar) {
+      var headerScrollTicking = false;
+      var syncHeaderScrollState = function () {
+        headerScrollTicking = false;
+        headerBar.classList.toggle('is-scrolled', window.scrollY > 8);
+      };
+      var onHeaderScroll = function () {
+        if (headerScrollTicking) return;
+        headerScrollTicking = true;
+        if (window.requestAnimationFrame) window.requestAnimationFrame(syncHeaderScrollState);
+        else window.setTimeout(syncHeaderScrollState, 16);
+      };
+      window.addEventListener('scroll', onHeaderScroll, { passive: true });
+      syncHeaderScrollState();
+    }
+
     // ── Wire up Navigation Clicks ──────────────────────────────────────────
     document.querySelectorAll('#heynuo-header a[data-path], #heynuo-mobile-nav a[data-path]').forEach(function (link) {
       link.addEventListener('click', function (e) {
@@ -271,8 +303,10 @@
     var menuBtn = document.getElementById('heynuo-mobile-menu-btn');
     var mobileNav = document.getElementById('heynuo-mobile-nav');
     if (menuBtn && mobileNav) {
+      var navScrimEl = document.getElementById('heynuo-mobile-scrim');
       var setMobileNavOpen = function (isOpen) {
         mobileNav.classList.toggle('is-open', isOpen);
+        if (navScrimEl) navScrimEl.classList.toggle('is-open', isOpen);
         mobileNav.setAttribute('aria-hidden', String(!isOpen));
         mobileNav.toggleAttribute('inert', !isOpen);
         menuBtn.setAttribute('aria-expanded', String(isOpen));
@@ -285,6 +319,10 @@
         var isOpen = mobileNav.classList.contains('is-open');
         setMobileNavOpen(!isOpen);
       });
+
+      if (navScrimEl) {
+        navScrimEl.addEventListener('click', function () { setMobileNavOpen(false); });
+      }
 
       mobileNav.querySelectorAll('a').forEach(function (link) {
         link.addEventListener('click', function () { setMobileNavOpen(false); });
@@ -304,9 +342,16 @@
         }
       });
 
-      // The drawer is hidden by CSS at the desktop breakpoint but its open
-      // state survives; reset it so resizing back to mobile starts closed.
-      var desktopQuery = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : null;
+      // The drawer hands over to the inline desktop nav at 900px. Close it at
+      // that same breakpoint so the two navigation surfaces never overlap.
+      var desktopQuery = window.matchMedia ? window.matchMedia('(min-width: 900px)') : null;
+      var closeDrawerOnDesktop = function () {
+        if (mobileNav.classList.contains('is-open') &&
+            window.matchMedia &&
+            window.matchMedia('(min-width: 900px)').matches) {
+          setMobileNavOpen(false);
+        }
+      };
       if (desktopQuery) {
         var closeOnDesktop = function (event) {
           if (event.matches) setMobileNavOpen(false);
@@ -314,6 +359,9 @@
         if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', closeOnDesktop);
         else if (desktopQuery.addListener) desktopQuery.addListener(closeOnDesktop);
       }
+      // Some embedded webviews do not deliver MediaQueryList change events
+      // during a resize; this direct resize check keeps state in sync.
+      window.addEventListener('resize', closeDrawerOnDesktop, { passive: true });
 
       var mobileSearchBtn = document.getElementById('mobileNavSearchBtn');
       if (mobileSearchBtn) {

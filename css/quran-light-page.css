@@ -283,9 +283,13 @@ body.noor-page {
 /* This page does not ship a Tailwind bundle, so give the injected shell the
    layout and surface colours its utility classes would normally provide. */
 body.noor-page #heynuo-header {
-  background: rgb(var(--color-surface));
+  background-color: rgb(var(--color-surface) / 0.88);
   color: rgb(var(--color-on-surface));
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+body.noor-page #heynuo-header.is-scrolled {
+  background-color: rgb(var(--color-surface) / 0.95);
 }
 
 body.noor-page #heynuo-header > div {
