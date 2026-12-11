@@ -138,6 +138,10 @@
       </button>
     </div>
   </div>
+  <!-- Reading progress: a decorative hairline that fills as the page scrolls -->
+  <span id="headerProgress" class="heynuo-header-progress" aria-hidden="true">
+    <span id="headerProgressBar" class="heynuo-header-progress__bar"></span>
+  </span>
   <!-- Mobile Navigation Drawer -->
   <nav id="heynuo-mobile-nav" class="lg:hidden absolute top-14 left-0 right-0 bg-surface shadow-xl border-t border-b border-border-subtle px-4 py-3 z-50" aria-label="Mobile Navigation" aria-hidden="true" inert>
     <div class="mb-3 pt-1">
@@ -237,10 +241,22 @@
     // sticky subheaders are calculated from 3.5rem.
     var headerBar = document.getElementById('heynuo-header');
     if (headerBar) {
+      var headerProgress = document.getElementById('headerProgress');
+      var headerProgressBar = document.getElementById('headerProgressBar');
       var headerScrollTicking = false;
       var syncHeaderScrollState = function () {
         headerScrollTicking = false;
         headerBar.classList.toggle('is-scrolled', window.scrollY > 8);
+
+        if (headerProgress && headerProgressBar) {
+          var doc = document.documentElement;
+          var scrollable = doc.scrollHeight - window.innerHeight;
+          var progress = scrollable > 0
+            ? Math.min(1, Math.max(0, window.scrollY / scrollable))
+            : 0;
+          headerProgressBar.style.transform = 'scaleX(' + progress + ')';
+          headerProgress.classList.toggle('is-active', progress > 0);
+        }
       };
       var onHeaderScroll = function () {
         if (headerScrollTicking) return;
@@ -249,6 +265,9 @@
         else window.setTimeout(syncHeaderScrollState, 16);
       };
       window.addEventListener('scroll', onHeaderScroll, { passive: true });
+      // Lazy images and font swaps change the scrollable height after load;
+      // a resize recomputes the ratio so the bar cannot sit mid-way.
+      window.addEventListener('resize', onHeaderScroll, { passive: true });
       syncHeaderScrollState();
     }
 
@@ -304,7 +323,20 @@
     var mobileNav = document.getElementById('heynuo-mobile-nav');
     if (menuBtn && mobileNav) {
       var navScrimEl = document.getElementById('heynuo-mobile-scrim');
-      var setMobileNavOpen = function (isOpen) {
+      var focusBeforeDrawer = null;
+
+      var drawerFocusables = function () {
+        return Array.prototype.filter.call(
+          mobileNav.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+          function (el) { return el.getClientRects().length > 0; }
+        );
+      };
+
+      var setMobileNavOpen = function (isOpen, restoreFocus) {
+        if (isOpen && !mobileNav.classList.contains('is-open')) {
+          focusBeforeDrawer = document.activeElement;
+        }
+
         mobileNav.classList.toggle('is-open', isOpen);
         if (navScrimEl) navScrimEl.classList.toggle('is-open', isOpen);
         mobileNav.setAttribute('aria-hidden', String(!isOpen));
@@ -313,6 +345,23 @@
         menuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
         var icon = menuBtn.querySelector('.material-symbols-outlined');
         if (icon) icon.textContent = isOpen ? 'close' : 'menu';
+
+        if (isOpen) {
+          // Move focus into the drawer so keyboard visitors land inside it.
+          var items = drawerFocusables();
+          if (items.length) {
+            window.setTimeout(function () {
+              if (mobileNav.classList.contains('is-open')) items[0].focus();
+            }, 0);
+          }
+        } else if (restoreFocus !== false) {
+          var target = focusBeforeDrawer;
+          focusBeforeDrawer = null;
+          if (target && target.isConnected && target.getClientRects().length) target.focus();
+          else menuBtn.focus();
+        } else {
+          focusBeforeDrawer = null;
+        }
       };
 
       menuBtn.addEventListener('click', function () {
@@ -325,13 +374,36 @@
       }
 
       mobileNav.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () { setMobileNavOpen(false); });
+        // The page is about to navigate: do not pull focus back to the toggle.
+        link.addEventListener('click', function () { setMobileNavOpen(false, false); });
       });
 
       document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && mobileNav.classList.contains('is-open')) {
+        if (!mobileNav.classList.contains('is-open')) return;
+
+        if (event.key === 'Escape') {
           setMobileNavOpen(false);
           menuBtn.focus();
+          return;
+        }
+
+        // Keep Tab inside the open drawer, like a modal menu.
+        if (event.key !== 'Tab') return;
+        var items = drawerFocusables();
+        if (!items.length) return;
+        var first = items[0];
+        var last = items[items.length - 1];
+        var active = document.activeElement;
+
+        if (!mobileNav.contains(active)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        } else if (event.shiftKey && active === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && active === last) {
+          event.preventDefault();
+          first.focus();
         }
       });
 
@@ -349,12 +421,13 @@
         if (mobileNav.classList.contains('is-open') &&
             window.matchMedia &&
             window.matchMedia('(min-width: 900px)').matches) {
-          setMobileNavOpen(false);
+          // The drawer disappears with the breakpoint; do not steal focus.
+          setMobileNavOpen(false, false);
         }
       };
       if (desktopQuery) {
         var closeOnDesktop = function (event) {
-          if (event.matches) setMobileNavOpen(false);
+          if (event.matches) setMobileNavOpen(false, false);
         };
         if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', closeOnDesktop);
         else if (desktopQuery.addListener) desktopQuery.addListener(closeOnDesktop);
@@ -366,7 +439,8 @@
       var mobileSearchBtn = document.getElementById('mobileNavSearchBtn');
       if (mobileSearchBtn) {
         mobileSearchBtn.addEventListener('click', function () {
-          setMobileNavOpen(false);
+          // The search dialog owns focus from here.
+          setMobileNavOpen(false, false);
           var navSearch = document.getElementById('navSearchBtn');
           if (navSearch) navSearch.click();
         });
