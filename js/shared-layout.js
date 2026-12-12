@@ -163,20 +163,32 @@
   // ── Footer HTML ─────────────────────────────────────────────────────────
   function buildFooter() {
     return `<footer id="heynuo-footer">
-  <div class="footer-main"><div class="footer-content">
+  <div class="footer-main">
+    <div class="footer-masthead">
+      <a class="footer-brand" href="${brandHref}" aria-label="RQ Ruqyah home">
+        <span class="footer-brand-mark" aria-hidden="true">RQ</span>
+        <span class="footer-brand-text">
+          <span class="footer-brand-name">Ruqyah</span>
+          <span class="footer-brand-tagline">Qur'anic archive &middot; independent study &amp; engineering</span>
+        </span>
+      </a>
+      <a class="footer-top-link" href="#main-content" data-back-to-top>Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+    <div class="footer-content">
     <nav class="footer-columns" aria-label="Footer navigation">
-      <section class="footer-column"><h2>EXPLORE</h2><a href="index.html#articles-section">Latest Articles</a><a href="index.html#systems-section">Systems Engineering</a><a href="index.html#quran-section">Qur'an Studies</a><a href="quran.html">Qur'an Reader</a><a href="quran-verses.html">Verse Archive</a><a href="videos.html">Videos</a><a href="end.html">The End</a></section>
-      <section class="footer-column"><h2>REFLECTIONS</h2><a href="Allah.html">Names of Allah</a><a href="HadithQudsi.html">Hadith Qudsi</a><a href="Tawakkul.html">Tawakkul</a><a href="thank-you.html">Thank You, Allah</a></section>
-      <section class="footer-column"><h2>RESOURCES</h2><a href="about.html">About the Archive</a><a href="rss.xml">RSS Feed</a><a href="manifest.json">Install the App</a><a href="privacy.html">Privacy</a><a href="sitemap.xml">Sitemap</a></section>
-      <section class="footer-column footer-contact"><h2>SUPPORT &amp; CONTACT</h2><a href="contact.html">Contact</a><a href="contact.html#faq-section">Frequently Asked Questions</a><a href="contact.html#contactForm">Report an Issue</a><a href="about.html#accessibility">Accessibility</a><a href="mailto:zahiruddin44044@gmail.com">zahiruddin44044@gmail.com</a><p>Ruqyah Scholastic Archive</p><p>Independent study &amp; engineering</p></section>
+      <section class="footer-column"><h2>Explore</h2><a href="index.html#articles-section">Latest Articles</a><a href="index.html#systems-section">Systems Engineering</a><a href="index.html#quran-section">Qur'an Studies</a><a href="quran.html">Qur'an Reader</a><a href="quran-verses.html">Verse Archive</a><a href="videos.html">Videos</a><a href="end.html">The End</a></section>
+      <section class="footer-column"><h2>Reflections</h2><a href="Allah.html">Names of Allah</a><a href="HadithQudsi.html">Hadith Qudsi</a><a href="Tawakkul.html">Tawakkul</a><a href="thank-you.html">Thank You, Allah</a></section>
+      <section class="footer-column"><h2>Resources</h2><a href="about.html">About the Archive</a><a href="rss.xml">RSS Feed</a><a href="manifest.json">Install the App</a><a href="privacy.html">Privacy</a><a href="sitemap.xml">Sitemap</a></section>
+      <section class="footer-column footer-contact"><h2>Support &amp; contact</h2><a href="contact.html">Contact</a><a href="contact.html#faq-section">Frequently Asked Questions</a><a href="contact.html#contactForm">Report an Issue</a><a href="about.html#accessibility">Accessibility</a><a href="mailto:zahiruddin44044@gmail.com">zahiruddin44044@<wbr>gmail.com</a><p>Ruqyah Scholastic Archive</p><p>Independent study &amp; engineering</p></section>
     </nav>
     <aside class="footer-aside">
       <section class="footer-feed"><h2>Follow the archive</h2><p>New posts are available through RSS. Follow in any feed reader—no email signup or account required.</p><a class="footer-feed-link" href="rss.xml"><span class="material-symbols-outlined" aria-hidden="true">rss_feed</span><span>Follow via RSS</span><span aria-hidden="true">→</span></a></section>
       <section class="footer-social"><h2>Follow &amp; connect</h2><div class="footer-social-links"><a href="https://github.com/heynuo/Ruqyah.io" target="_blank" rel="noopener noreferrer">GitHub</a><a href="rss.xml">RSS</a><a href="mailto:zahiruddin44044@gmail.com">Email</a></div></section>
       <section class="footer-topics"><h2>Explore topics</h2><div class="footer-topic-list"><a href="index.html#systems-section">Systems</a><a href="index.html#quran-section">Qur'an</a><a href="quran.html">Reader</a><a href="quran-verses.html">Verses</a><a href="Tawakkul.html">Tawakkul</a></div></section>
     </aside>
-  </div></div>
-  <div class="footer-bottom"><div class="footer-bottom-inner"><span>&#169; <span data-footer-year></span> RUQYAH.</span><nav aria-label="Legal and contact links"><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="about.html#accessibility">Accessibility</a></nav><a class="footer-back-top" href="#main-content" aria-label="Back to top"><span aria-hidden="true">&#8593;</span></a></div></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="footer-bottom-inner"><span>&#169; <span data-footer-year></span> RUQYAH.</span><nav aria-label="Legal and contact links"><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="about.html#accessibility">Accessibility</a></nav><a class="footer-back-top" href="#main-content" data-back-to-top aria-label="Back to top"><span aria-hidden="true">&#8593;</span></a></div></div>
 </footer>`;
   }
 
@@ -317,6 +329,29 @@
 
     var footerYear = document.querySelector('[data-footer-year]');
     if (footerYear) footerYear.textContent = String(new Date().getFullYear());
+
+    // ── Footer Back-to-Top ─────────────────────────────────────────────────
+    // Reuses the header's reduced-motion-aware scroll helper. Focusing the main
+    // landmark keeps keyboard users at the top of the content instead of
+    // leaving focus stranded on the footer link.
+    var backToTopLinks = document.querySelectorAll('[data-back-to-top]');
+    if (backToTopLinks.length) {
+      var mainLandmark = document.getElementById('main-content');
+      if (mainLandmark && !mainLandmark.hasAttribute('tabindex')) {
+        mainLandmark.setAttribute('tabindex', '-1');
+      }
+      backToTopLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          if (mainLandmark) {
+            try { mainLandmark.focus({ preventScroll: true }); }
+            catch (err) { mainLandmark.focus(); }
+          }
+          scrollToTop();
+        });
+      });
+    }
 
     // ── Wire up Mobile Menu ─────────────────────────────────────────────────
     var menuBtn = document.getElementById('heynuo-mobile-menu-btn');

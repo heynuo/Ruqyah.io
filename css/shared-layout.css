@@ -585,8 +585,8 @@ main#main-content {
   background: #0d3430;
   color: #f5fbf9;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.8125rem;
-  line-height: 1.45;
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 @media (max-width: 768px) {
@@ -733,34 +733,156 @@ main#main-content {
    leaving a canvas-colored strip after it at the end of the page. */
 body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
 
-#heynuo-footer .footer-main { border-radius: 0 0 1.5rem 1.5rem; }
+#heynuo-footer .footer-main {
+  position: relative;
+  border-radius: 0 0 1.5rem 1.5rem;
+}
+
+/* A faint highlight marks the transition from the page into the footer. */
+#heynuo-footer .footer-main::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(156 242 232 / 0.45) 22%,
+    rgb(156 242 232 / 0.45) 78%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Masthead: identity above the sitemap so the footer opens with the archive
+   rather than a bare link grid. */
+#heynuo-footer .footer-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 2.6rem 3rem 1.9rem;
+  border-bottom: 1px solid #315853;
+}
+
+#heynuo-footer .footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+#heynuo-footer .footer-brand-mark {
+  display: grid;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 0.7rem;
+  background: #e2f1ed;
+  color: #063b36;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow:
+    inset 0 -1px 0 rgb(6 59 54 / 0.18),
+    0 6px 16px rgb(0 0 0 / 0.18);
+}
+
+#heynuo-footer .footer-brand-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+#heynuo-footer .footer-brand-name {
+  color: #f5fbf9;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+#heynuo-footer .footer-brand-tagline {
+  color: #a9cfc9;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+#heynuo-footer .footer-top-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid #41645e;
+  border-radius: 9999px;
+  color: #c8eee8;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+#heynuo-footer .footer-top-link:hover {
+  border-color: #6d968e;
+  background: #134943;
+  color: #f5fbf9;
+}
+
+#heynuo-footer .footer-top-link span {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
 #heynuo-footer .footer-content {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
   max-width: 1560px;
-  min-height: 27rem;
+  min-height: 24rem;
   margin: 0 auto;
 }
 #heynuo-footer .footer-columns {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2rem;
-  padding: 3.1rem 3rem 2.5rem;
+  padding: 2.6rem 3rem 2.5rem;
 }
 #heynuo-footer .footer-column,
 #heynuo-footer .footer-aside section { display: flex; flex-direction: column; align-items: flex-start; }
 #heynuo-footer h2 {
-  margin: 0 0 1.25rem;
-  color: #c8eee8;
-  font-size: 0.875rem;
+  margin: 0 0 1.05rem;
+  color: #a9d8d1;
+  font-size: 0.72rem;
   font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.3;
+  text-transform: uppercase;
 }
 #heynuo-footer .footer-column a,
-#heynuo-footer .footer-column p { margin: 0 0 0.58rem; color: #e1efed; text-decoration: none; }
+#heynuo-footer .footer-column p {
+  margin: 0 0 0.58rem;
+  color: #e1efed;
+  line-height: 1.5;
+  text-decoration: none;
+}
+#heynuo-footer .footer-column a:hover {
+  color: #9cf2e8;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+#heynuo-footer .footer-contact p { color: #b7d6d0; }
 #heynuo-footer .footer-contact a[href^="mailto:"] {
   max-width: 100%;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  font-size: 0.8125rem;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 #heynuo-footer a { transition: color 160ms ease, opacity 160ms ease; }
 #heynuo-footer a:hover { color: #9cf2e8; }
@@ -769,11 +891,11 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   flex-direction: column;
   align-items: flex-start;
   gap: 2.2rem;
-  padding: 3.1rem 3rem 2.5rem;
+  padding: 2.6rem 3rem 2.5rem;
   border-left: 1px solid #315853;
 }
-#heynuo-footer .footer-aside h2 { margin-bottom: 1.2rem; }
-#heynuo-footer .footer-aside p { margin: 0 0 0.8rem; }
+#heynuo-footer .footer-aside h2 { margin-bottom: 1rem; }
+#heynuo-footer .footer-aside p { margin: 0 0 0.8rem; color: #c7e0db; }
 #heynuo-footer .footer-feed p { margin: 0 0 0.9rem; }
 #heynuo-footer .footer-feed-link {
   display: flex;
@@ -788,24 +910,40 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   color: #063b36;
   font-weight: 600;
   text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
 }
 #heynuo-footer .footer-feed-link:hover {
   background: #cce8e2;
   color: #063b36;
+  transform: translateY(-1px);
 }
 #heynuo-footer .footer-feed-link span:last-child {
   margin-left: auto;
   font-size: 1.15rem;
+  transition: transform 160ms ease;
 }
+#heynuo-footer .footer-feed-link:hover span:last-child { transform: translateX(3px); }
 #heynuo-footer .footer-social-links,
-#heynuo-footer .footer-topic-list { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+#heynuo-footer .footer-topic-list { display: flex; flex-wrap: wrap; gap: 0.55rem; }
 #heynuo-footer .footer-social-links a,
 #heynuo-footer .footer-topic-list a {
-  color: #e1efed; text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid #41645e;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.03);
+  color: #e1efed;
+  font-size: 0.78rem;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
-#heynuo-footer .footer-topic-list a {
-  padding: 0.28rem 0.55rem; border: 1px solid #41645e; border-radius: 0.2rem;
-  font-size: 0.7rem;
+#heynuo-footer .footer-social-links a:hover,
+#heynuo-footer .footer-topic-list a:hover {
+  border-color: #6d968e;
+  background: #134943;
+  color: #f5fbf9;
 }
 #heynuo-footer .footer-bottom { border-top: 1px solid #315853; background: #082824; }
 #heynuo-footer .footer-bottom-inner {
@@ -816,19 +954,23 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
 #heynuo-footer .footer-bottom nav { display: flex; flex-wrap: wrap; gap: 1rem; }
 #heynuo-footer .footer-bottom a { color: #e1efed; text-decoration: none; }
 #heynuo-footer .footer-back-top {
-  display: grid; width: 2rem; height: 2rem; margin-left: auto; place-items: center;
-  border-radius: 50%; background: #005c55; font-size: 1.4rem;
+  display: grid; width: 2.75rem; height: 2.75rem; margin-left: auto; place-items: center;
+  border-radius: 50%; background: #005c55; color: #f5fbf9; font-size: 1.35rem; line-height: 1;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 4px 12px rgb(0 0 0 / 0.22);
+  transition: background-color 160ms ease, transform 160ms ease;
 }
+#heynuo-footer .footer-back-top:hover { background: #0f766e; color: #f5fbf9; transform: translateY(-2px); }
 #heynuo-footer a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 @media (max-width: 1100px) {
-  #heynuo-footer .footer-content { grid-template-columns: 1fr; }
-  #heynuo-footer .footer-columns { padding-inline: 2rem; }
+  #heynuo-footer .footer-masthead { padding: 2rem 2rem 1.7rem; }
+  #heynuo-footer .footer-content { grid-template-columns: 1fr; min-height: 0; }
+  #heynuo-footer .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; padding: 2.2rem 2rem; }
   #heynuo-footer .footer-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #315853; border-left: 0; padding: 2rem; }
 }
 @media (max-width: 600px) {
-  #heynuo-footer .footer-content { min-height: 0; }
-  #heynuo-footer .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; padding: 2rem 1.25rem; }
+  #heynuo-footer .footer-masthead { flex-direction: column; align-items: flex-start; gap: 1.1rem; padding: 1.9rem 1.25rem 1.5rem; }
+  #heynuo-footer .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; padding: 1.8rem 1.25rem 2rem; }
   #heynuo-footer .footer-aside { grid-template-columns: 1fr; gap: 1.8rem; padding: 2rem 1.25rem; }
   #heynuo-footer .footer-bottom-inner { align-items: flex-start; flex-wrap: wrap; padding: 1.25rem; }
   #heynuo-footer .footer-bottom nav { order: 3; width: 100%; gap: 0.8rem; }
@@ -841,13 +983,23 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
     min-height: 44px;
     align-items: center;
   }
+  #heynuo-footer .footer-social-links > a,
+  #heynuo-footer .footer-topic-list > a { padding-inline: 0.9rem; }
+  /* The address wraps at the @ instead of clipping in the narrow column. */
+  #heynuo-footer .footer-contact a[href^="mailto:"] { display: block; width: 100%; }
+  #heynuo-footer .footer-top-link { min-height: 44px; }
   #heynuo-footer .footer-feed-link { min-height: 44px; }
   #heynuo-footer .footer-back-top { width: 44px; height: 44px; }
 }
 @media (max-width: 440px) {
-  #heynuo-footer .footer-columns { grid-template-columns: 1fr; gap: 1.5rem; }
+  #heynuo-footer .footer-columns { gap: 1.5rem 0.9rem; }
 }
-@media (prefers-reduced-motion: reduce) { #heynuo-footer a { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #heynuo-footer a { transition: none; }
+  #heynuo-footer .footer-feed-link:hover,
+  #heynuo-footer .footer-feed-link:hover span:last-child,
+  #heynuo-footer .footer-back-top:hover { transform: none; }
+}
 
 /* ==========================================================================
    Pre-Footer RGB Color-Changing Stripe Divider (1024x25)

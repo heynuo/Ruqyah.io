@@ -4,7 +4,7 @@
 
 // Build stamp injected by tools/stamp-build.ps1 before each release. Declared
 // here so the service-worker registration can reference it without a guard.
-var __HEYNUO_BUILD__ = '2026-12-11-header-polish-1';
+var __HEYNUO_BUILD__ = '2026-12-12-footer-polish-1';
 
 const CONFIG = Object.freeze({
   smoothScrollBehavior: 'smooth',
