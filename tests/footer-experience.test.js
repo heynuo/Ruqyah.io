@@ -35,8 +35,9 @@ test('both back-to-top controls scroll up and return focus to the content', () =
 test('footer labels share one uppercase treatment', () => {
   assert.match(
     sharedLayoutCss,
-    /#heynuo-footer h2 \{[\s\S]*?letter-spacing:\s*0\.09em;[\s\S]*?text-transform:\s*uppercase;/
+    /#heynuo-footer h2 \{[\s\S]*?font-family:\s*"JetBrains Mono"[\s\S]*?letter-spacing:\s*0\.1em;[\s\S]*?text-transform:\s*uppercase;/
   );
+  assert.match(sharedLayoutCss, /--footer-accent:\s*#9cf2e8;/);
 });
 
 test('the sitemap collapses to two columns on narrow layouts', () => {

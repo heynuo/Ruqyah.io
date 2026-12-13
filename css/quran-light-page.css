@@ -125,11 +125,14 @@
 }
 
 .noor-panel-lead {
-  max-width: 52rem;
+  /* Cap the measure at roughly 68 characters even when the panel is wide;
+     a full 52rem line at this size runs past 90 characters. */
+  max-width: min(52rem, 68ch);
   margin: 0.25rem auto 0;
   color: #4f625e;
   font-size: clamp(0.98rem, 1.3vw, 1.12rem);
   line-height: 1.75;
+  text-wrap: pretty;
 }
 
 .noor-panel-meta {
@@ -197,7 +200,9 @@
 }
 
 .noor-panel-cta:focus-visible {
-  outline: 3px solid rgba(240, 180, 41, 0.6);
+  /* Dark teal instead of translucent gold: gold on cream is only ~1.5:1,
+     below the 3:1 that WCAG 2.2 requires for a focus indicator. */
+  outline: 3px solid #005c55;
   outline-offset: 3px;
 }
 
@@ -250,7 +255,7 @@
 }
 
 .noor-panel-chips a:focus-visible {
-  outline: 2px solid rgba(240, 180, 41, 0.7);
+  outline: 2px solid #005c55;
   outline-offset: 2px;
 }
 
@@ -678,6 +683,7 @@ body.noor-page #heynuo-mobile-nav a[aria-current="page"] {
   max-width: 100%;
   padding: 0.35rem;
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
   border: 1px solid rgba(18, 60, 56, 0.12);
   border-radius: 999px;
   background: rgba(255, 253, 248, 0.94);
@@ -716,8 +722,8 @@ body.noor-page #heynuo-mobile-nav a[aria-current="page"] {
 }
 
 .noor-anchor-nav a:focus-visible {
-  outline: 2px solid rgba(240, 180, 41, 0.7);
-  outline-offset: 1px;
+  outline: 2px solid #005c55;
+  outline-offset: 2px;
 }
 
 /* Active section highlighting — reflects the currently-in-view chapter */
@@ -769,6 +775,7 @@ body.noor-page #heynuo-mobile-nav a[aria-current="page"] {
   font-size: clamp(1.3rem, 2.4vw, 1.85rem);
   letter-spacing: -0.025em;
   line-height: 1.15;
+  text-wrap: balance;
 }
 
 .noor-intro-copy p {
@@ -776,6 +783,7 @@ body.noor-page #heynuo-mobile-nav a[aria-current="page"] {
   color: #4f625e;
   font-size: 0.95rem;
   line-height: 1.75;
+  text-wrap: pretty;
 }
 
 .noor-intro-copy p + p {
@@ -877,7 +885,7 @@ body.noor-page #heynuo-mobile-nav a[aria-current="page"] {
 
 .noor-section-sub {
   grid-column: 2;
-  max-width: 46rem;
+  max-width: min(46rem, 64ch);
   margin: 0.15rem 0 0;
   color: #5a6d68;
   font-size: 0.94rem;
@@ -891,7 +899,7 @@ body.noor-page #heynuo-mobile-nav a[aria-current="page"] {
   align-self: center;
   color: #7a5a1f;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.64rem;
+  font-size: 0.68rem;
   letter-spacing: 0.1em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -1071,7 +1079,7 @@ body.noor-page #heynuo-mobile-nav a[aria-current="page"] {
   margin: 0 0 0.55rem;
   color: #7a5a1f;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   line-height: 1.4;
@@ -1086,7 +1094,8 @@ body.noor-page #heynuo-mobile-nav a[aria-current="page"] {
 .noor-verse-full-meta {
   margin-left: auto;
   color: #8a6a2f;
-  font-size: 0.56rem;
+  /* The edition note was 9px; it is information, not decoration. */
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
 }
 
@@ -1146,12 +1155,14 @@ body.noor-page #heynuo-mobile-nav a[aria-current="page"] {
   text-wrap: pretty;
 }
 
-/* Enhanced focus states for accessibility */
+/* Enhanced focus states for accessibility. The ring is dark teal on the
+   paper chapters (7.7:1) and switches to lamp gold inside the dark chapters,
+   where teal would vanish; the dark override sits with the dark section. */
 .noor-verse:focus-visible,
 .noor-anchor-nav a:focus-visible,
 .noor-panel-cta:focus-visible,
 .noor-panel-chips a:focus-visible {
-  outline: 3px solid rgba(240, 180, 41, 0.7);
+  outline: 3px solid #005c55;
   outline-offset: 3px;
 }
 
@@ -1198,7 +1209,7 @@ body.noor-page #heynuo-mobile-nav a[aria-current="page"] {
   margin-right: 0.35rem;
   color: #9a6a12;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6rem;
+  font-size: 0.68rem;
   font-style: normal;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -1316,6 +1327,15 @@ body.noor-page #heynuo-mobile-nav a[aria-current="page"] {
   color: #f4c66a;
 }
 
+/* Gold is the only ring colour that survives on the dark chapters; dark teal
+   on #062b28 is 2:1, while lamp gold is 8.3:1. */
+.noor-section--dark .noor-verse:focus-visible,
+.noor-section--dark .noor-panel-cta:focus-visible,
+.noor-section--dark .noor-panel-chips a:focus-visible,
+.noor-closing .noor-panel-cta:focus-visible {
+  outline-color: #f0b429;
+}
+
 /* --------------------------------------------------------------------------
    Vocabulary table
    -------------------------------------------------------------------------- */
@@ -1350,7 +1370,7 @@ body.noor-page #heynuo-mobile-nav a[aria-current="page"] {
 }
 
 .noor-terms-scroll:focus-visible {
-  outline: 3px solid rgba(240, 180, 41, 0.65);
+  outline: 3px solid #005c55;
   outline-offset: -3px;
 }
 
@@ -1475,14 +1495,16 @@ body.noor-page #heynuo-mobile-nav a[aria-current="page"] {
   font-size: clamp(1.5rem, 3.4vw, 2.5rem);
   letter-spacing: -0.03em;
   line-height: 1.1;
+  text-wrap: balance;
 }
 
 .noor-closing p {
-  max-width: 44rem;
+  max-width: min(44rem, 64ch);
   margin: 0 auto;
   color: rgba(247, 241, 227, 0.78);
   font-size: 0.96rem;
   line-height: 1.75;
+  text-wrap: pretty;
 }
 
 .noor-closing-actions {
@@ -1651,6 +1673,177 @@ body.noor-page #heynuo-mobile-nav a[aria-current="page"] {
   }
 }
 
+/* Phones already paint the pill at 94% opacity, so the backdrop blur buys
+   almost nothing and costs a repaint on every scroll frame. */
+@media (max-width: 767px) {
+  .noor-anchor-nav {
+    background: #fffdf8;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .noor-anchor-nav {
+    background: #fffdf8;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Touch ergonomics: chapter pills and topic chips become 44px rows, and the
+   breadcrumb links get the same finger-height hit area. */
+@media (pointer: coarse) {
+  .noor-anchor-nav a,
+  .noor-panel-chips a {
+    min-height: 44px;
+  }
+
+  .noor-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .noor-panel,
+  .noor-intro-copy,
+  .noor-verse,
+  .noor-terms,
+  .noor-anchor-nav {
+    border-color: rgba(18, 60, 56, 0.42);
+  }
+
+  .noor-translation,
+  .noor-intro-copy p,
+  .noor-panel-lead,
+  .noor-section-sub,
+  .noor-hero-footnote,
+  .noor-credit {
+    color: #354743;
+  }
+
+  .noor-section--dark .noor-verse {
+    border-color: rgba(255, 255, 255, 0.36);
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .noor-section--dark .noor-section-sub,
+  .noor-section--dark .noor-surah {
+    color: rgba(247, 241, 227, 0.92);
+  }
+
+  .noor-section--dark .noor-translation,
+  .noor-section--dark .noor-reflection {
+    color: #fdf8ec;
+  }
+
+  .noor-anchor-nav a[aria-current="true"] {
+    box-shadow: inset 0 0 0 2px #ffffff;
+  }
+
+  .noor-verse:focus-visible,
+  .noor-panel-cta:focus-visible,
+  .noor-panel-chips a:focus-visible,
+  .noor-anchor-nav a:focus-visible,
+  .noor-terms-scroll:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+@media (forced-colors: active) {
+  /* Gradients are not recoloured by the system palette, so the decorative
+     washes and the lamp gradients are removed and every boundary redrawn. */
+  .noor-panel-glow,
+  .noor-panel-beam,
+  .noor-panel::after,
+  .noor-section--dark::before,
+  .noor-verse::before {
+    display: none;
+  }
+
+  .noor-panel,
+  .noor-intro-copy,
+  .noor-verse,
+  .noor-verse-quote,
+  .noor-verse-full,
+  .noor-terms,
+  .noor-anchor-nav {
+    border: 1px solid CanvasText;
+  }
+
+  .noor-ref,
+  .noor-section--dark .noor-ref {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+    text-shadow: none;
+    box-shadow: none;
+  }
+
+  .noor-ref::before,
+  .noor-section--dark .noor-ref::before {
+    border: 0;
+    background: ButtonText;
+    box-shadow: none;
+  }
+
+  .noor-panel-cta,
+  .noor-panel-cta--ghost {
+    border: 1px solid ButtonText;
+    box-shadow: none;
+  }
+
+  .noor-section--dark,
+  .noor-closing {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .noor-section--dark .noor-verse {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .noor-section--dark .noor-section-title,
+  .noor-section--dark .noor-section-sub,
+  .noor-section--dark .noor-section-count,
+  .noor-section--dark .noor-surah,
+  .noor-section--dark .noor-arabic,
+  .noor-section--dark .noor-translation,
+  .noor-section--dark .noor-reflection,
+  .noor-section--dark .noor-reflection-label,
+  .noor-closing h2,
+  .noor-closing p {
+    color: CanvasText;
+  }
+
+  .noor-anchor-nav a[aria-current="true"],
+  .noor-anchor-nav a[aria-current="true"]:hover {
+    background: Highlight;
+    color: HighlightText;
+    box-shadow: none;
+  }
+
+  .noor-terms th {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .noor-verse:focus-visible,
+  .noor-panel-cta:focus-visible,
+  .noor-panel-chips a:focus-visible,
+  .noor-anchor-nav a:focus-visible,
+  .noor-terms-scroll:focus-visible,
+  .noor-skip:focus {
+    outline-color: Highlight;
+  }
+}
+
 @media print {
   body.noor-page {
     background: #ffffff;
@@ -1735,6 +1928,25 @@ body.noor-page #heynuo-mobile-nav a[aria-current="page"] {
     background: #fafafa !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+
+  /* The touch-only hint has no meaning on paper, and the minimum table width
+     that drives horizontal scrolling would overflow the sheet. */
+  .noor-terms-hint {
+    display: none !important;
+  }
+
+  .noor-terms table {
+    min-width: 0;
+  }
+
+  .noor-verse,
+  .noor-terms tr {
+    break-inside: avoid;
+  }
+
+  .noor-section-head {
+    break-after: avoid;
   }
 
   a[href^="#"] {

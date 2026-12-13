@@ -85,6 +85,13 @@ html::after {
   }
 }
 
+@media (forced-colors: active) {
+  html::before,
+  html::after {
+    display: none;
+  }
+}
+
 @media print {
   html::before,
   html::after {

@@ -37,6 +37,13 @@
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
   }
+  /* A solid brand selection keeps the selected text legible on both the light
+     pages and the dark story sections. The footer overrides it with its own
+     bright palette below. */
+  ::selection {
+    background-color: rgb(var(--color-primary));
+    color: rgb(var(--color-on-primary));
+  }
   main > :first-child { margin-top: 0 !important; }
   main > :last-child { margin-bottom: 0 !important; }
 }
@@ -145,6 +152,18 @@ html {
   scroll-padding-top: calc(4.25rem + env(safe-area-inset-top, 0px));
   scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
 
+  /* The site is light-only; keep native controls, scrollbars and form widgets
+     in the same palette even when the operating system prefers dark mode. */
+  color-scheme: light;
+  accent-color: rgb(var(--color-primary));
+
+  /* One shared ease-out curve, one standard curve and one spring-like curve
+     for interactive state changes, so header, drawer, palette, player and
+     footer move as one system. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
   --color-bg-canvas: 250 250 247;            /* #FAFAF7 */
   --color-surface: 255 255 255;              /* #FFFFFF */
   --color-surface-container: 226 241 237;    /* #E2F1ED */
@@ -226,9 +245,9 @@ html {
   -webkit-backdrop-filter: blur(16px) saturate(170%);
   backdrop-filter: blur(16px) saturate(170%);
   transition:
-    background-color 240ms cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 240ms cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 240ms cubic-bezier(0.4, 0, 0.2, 1);
+    background-color 240ms var(--ease-standard),
+    border-color 240ms var(--ease-standard),
+    box-shadow 240ms var(--ease-standard);
 }
 
 #heynuo-header.is-scrolled {
@@ -244,6 +263,53 @@ html {
   #heynuo-header,
   #heynuo-header.is-scrolled {
     background-color: rgb(var(--color-surface));
+  }
+}
+
+/* Respect explicit contrast and transparency preferences: the glass header
+   becomes a solid, high-contrast bar and the decorative wash steps aside. */
+@media (prefers-contrast: more) {
+  #heynuo-header,
+  #heynuo-header.is-scrolled {
+    background-color: rgb(var(--color-surface));
+    border-bottom-color: rgb(var(--color-border-strong));
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  #heynuo-header nav[aria-label="Primary Navigation"] a[aria-current="page"] {
+    box-shadow: inset 0 0 0 2px rgb(var(--color-primary));
+  }
+
+  .rgb-ambient {
+    display: none;
+  }
+}
+
+/* Blurring a fixed bar repaints on every scroll frame; on phones the surface
+   is nearly opaque anyway, so a solid bar keeps scrolling smooth. */
+@media (max-width: 767px) {
+  #heynuo-header,
+  #heynuo-header.is-scrolled {
+    background-color: rgb(var(--color-surface) / 0.98);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #heynuo-header,
+  #heynuo-header.is-scrolled {
+    background-color: rgb(var(--color-surface));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .cmd-palette-backdrop {
+    background-color: rgb(15 23 42 / 0.85);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
@@ -267,10 +333,10 @@ html {
   border-radius: 0.5rem;
   text-decoration: none;
   transition:
-    color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    transform 220ms var(--ease-out);
 }
 
 #heynuo-header nav[aria-label="Primary Navigation"] a:hover {
@@ -369,9 +435,9 @@ html {
 
 #heynuo-header #heynuo-mobile-menu-btn {
   transition:
-    color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    transform 220ms var(--ease-out);
 }
 
 #heynuo-header #heynuo-mobile-menu-btn:active {
@@ -379,7 +445,7 @@ html {
 }
 
 #heynuo-header #heynuo-mobile-menu-btn .material-symbols-outlined {
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 220ms var(--ease-out);
 }
 
 #heynuo-header #heynuo-mobile-menu-btn[aria-expanded="true"] .material-symbols-outlined {
@@ -399,7 +465,7 @@ html {
   color: rgb(var(--color-on-surface-variant));
   box-shadow: 0 1px 1px rgb(15 23 42 / 0.03);
   transition:
-    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 220ms var(--ease-out),
     color 180ms ease,
     background-color 180ms ease,
     border-color 180ms ease,
@@ -453,9 +519,9 @@ html {
 
 @media (min-width: 361px) and (max-width: 899px) {
   #heynuo-header .header-search-trigger {
-    min-width: 2.5rem;
-    width: 2.5rem;
-    height: 2.5rem;
+    min-width: 2.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
     justify-content: center;
     padding: 0;
   }
@@ -578,15 +644,44 @@ main#main-content {
   display: none;
 }
 
-/* Deep teal footer carries the archive palette through the page's final region. */
+/* Deep teal footer carries the archive palette through the page's final region.
+   All footer colors and measures live here as custom properties so individual
+   rules below stay declarative instead of repeating raw hex values. */
 #heynuo-footer {
+  --footer-bg: #0d3430;
+  --footer-bg-deep: #082824;
+  --footer-bg-raised: #134943;
+  --footer-line: #315853;
+  --footer-line-strong: #41645e;
+  --footer-line-hover: #6d968e;
+  --footer-text: #e1efed;
+  --footer-link: #c8eee8;
+  --footer-muted: #b7d6d0;
+  --footer-bright: #f5fbf9;
+  --footer-heading: #b9e2db;
+  --footer-accent: #9cf2e8;
+  --footer-mark-bg: #e2f1ed;
+  --footer-mark-bg-hover: #cce8e2;
+  --footer-mark-ink: #063b36;
+  --footer-button: #005c55;
+  --footer-button-hover: #0f766e;
+  --footer-max: 1560px;
+  --footer-gutter: 3rem;
+
   margin-top: 3rem;
   padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)) !important;
-  background: #0d3430;
-  color: #f5fbf9;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgb(156 242 232 / 0.045), transparent 62%),
+    linear-gradient(180deg, #0e3733 0%, var(--footer-bg) 58%, #0b302c 100%);
+  color: var(--footer-bright);
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 0.875rem;
   line-height: 1.5;
+}
+
+#heynuo-footer ::selection {
+  background: var(--footer-accent);
+  color: var(--footer-mark-ink);
 }
 
 @media (max-width: 768px) {
@@ -762,10 +857,10 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  max-width: 1560px;
+  max-width: var(--footer-max);
   margin: 0 auto;
-  padding: 2.6rem 3rem 1.9rem;
-  border-bottom: 1px solid #315853;
+  padding: 2.6rem var(--footer-gutter) 1.9rem;
+  border-bottom: 1px solid var(--footer-line);
 }
 
 #heynuo-footer .footer-brand {
@@ -773,6 +868,7 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   align-items: center;
   gap: 0.85rem;
   min-width: 0;
+  border-radius: 0.75rem;
   color: inherit;
   text-decoration: none;
 }
@@ -780,39 +876,45 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
 #heynuo-footer .footer-brand-mark {
   display: grid;
   flex: none;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   place-items: center;
-  border-radius: 0.7rem;
-  background: #e2f1ed;
-  color: #063b36;
+  border-radius: 0.75rem;
+  background: var(--footer-mark-bg);
+  color: var(--footer-mark-ink);
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   box-shadow:
     inset 0 -1px 0 rgb(6 59 54 / 0.18),
     0 6px 16px rgb(0 0 0 / 0.18);
+  transition: transform 220ms var(--ease-out);
+}
+
+#heynuo-footer .footer-brand:hover .footer-brand-mark {
+  transform: translateY(-2px);
 }
 
 #heynuo-footer .footer-brand-text {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.15rem;
 }
 
 #heynuo-footer .footer-brand-name {
-  color: #f5fbf9;
-  font-size: 1.05rem;
+  color: var(--footer-bright);
+  font-size: 1.125rem;
   font-weight: 700;
   letter-spacing: -0.01em;
+  line-height: 1.25;
 }
 
 #heynuo-footer .footer-brand-tagline {
-  color: #a9cfc9;
+  color: var(--footer-heading);
   font-size: 0.78rem;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 #heynuo-footer .footer-top-link {
@@ -821,63 +923,73 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   align-items: center;
   gap: 0.45rem;
   min-height: 2.75rem;
-  padding: 0.45rem 0.95rem;
-  border: 1px solid #41645e;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--footer-line-strong);
   border-radius: 9999px;
-  color: #c8eee8;
+  color: var(--footer-link);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  transition:
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
 }
 
 #heynuo-footer .footer-top-link:hover {
-  border-color: #6d968e;
-  background: #134943;
-  color: #f5fbf9;
+  border-color: var(--footer-line-hover);
+  background: var(--footer-bg-raised);
+  color: var(--footer-bright);
 }
 
 #heynuo-footer .footer-top-link span {
   font-size: 1.05rem;
   line-height: 1;
+  transition: transform 180ms var(--ease-out);
+}
+
+#heynuo-footer .footer-top-link:hover span {
+  transform: translateY(-2px);
 }
 
 #heynuo-footer .footer-content {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
-  max-width: 1560px;
-  min-height: 24rem;
+  max-width: var(--footer-max);
+  min-height: 23.5rem;
   margin: 0 auto;
 }
 #heynuo-footer .footer-columns {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2rem;
-  padding: 2.6rem 3rem 2.5rem;
+  padding: 2.6rem var(--footer-gutter) 2.5rem;
 }
 #heynuo-footer .footer-column,
 #heynuo-footer .footer-aside section { display: flex; flex-direction: column; align-items: flex-start; }
 #heynuo-footer h2 {
   margin: 0 0 1.05rem;
-  color: #a9d8d1;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  line-height: 1.3;
+  color: var(--footer-heading);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 #heynuo-footer .footer-column a,
 #heynuo-footer .footer-column p {
   margin: 0 0 0.58rem;
-  color: #e1efed;
-  line-height: 1.5;
+  color: var(--footer-text);
+  line-height: 1.55;
   text-decoration: none;
 }
 #heynuo-footer .footer-column a:hover {
-  color: #9cf2e8;
+  color: var(--footer-accent);
   text-decoration: underline;
-  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
-#heynuo-footer .footer-contact p { color: #b7d6d0; }
+#heynuo-footer .footer-contact p { color: var(--footer-muted); }
 #heynuo-footer .footer-contact a[href^="mailto:"] {
   max-width: 100%;
   font-size: 0.8125rem;
@@ -885,17 +997,21 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   word-break: normal;
 }
 #heynuo-footer a { transition: color 160ms ease, opacity 160ms ease; }
-#heynuo-footer a:hover { color: #9cf2e8; }
+#heynuo-footer a:hover { color: var(--footer-accent); }
 #heynuo-footer .footer-aside {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2.2rem;
-  padding: 2.6rem 3rem 2.5rem;
-  border-left: 1px solid #315853;
+  padding: 2.6rem var(--footer-gutter) 2.5rem;
+  border-left: 1px solid var(--footer-line);
 }
 #heynuo-footer .footer-aside h2 { margin-bottom: 1rem; }
-#heynuo-footer .footer-aside p { margin: 0 0 0.8rem; color: #c7e0db; }
+#heynuo-footer .footer-aside p {
+  margin: 0 0 0.8rem;
+  color: var(--footer-muted);
+  line-height: 1.6;
+}
 #heynuo-footer .footer-feed p { margin: 0 0 0.9rem; }
 #heynuo-footer .footer-feed-link {
   display: flex;
@@ -905,22 +1021,30 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   min-height: 2.65rem;
   box-sizing: border-box;
   padding: 0.55rem 0.8rem;
+  border: 1px solid rgb(6 59 54 / 0.14);
   border-radius: 0.6rem;
-  background: #e2f1ed;
-  color: #063b36;
+  background: var(--footer-mark-bg);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 2px 8px rgb(0 0 0 / 0.14);
+  color: var(--footer-mark-ink);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+  transition:
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
 }
 #heynuo-footer .footer-feed-link:hover {
-  background: #cce8e2;
-  color: #063b36;
+  border-color: rgb(6 59 54 / 0.3);
+  background: var(--footer-mark-bg-hover);
+  color: var(--footer-mark-ink);
   transform: translateY(-1px);
 }
 #heynuo-footer .footer-feed-link span:last-child {
   margin-left: auto;
   font-size: 1.15rem;
-  transition: transform 160ms ease;
+  transition: transform 180ms var(--ease-out);
 }
 #heynuo-footer .footer-feed-link:hover span:last-child { transform: translateX(3px); }
 #heynuo-footer .footer-social-links,
@@ -931,48 +1055,73 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   align-items: center;
   min-height: 2rem;
   padding: 0.3rem 0.7rem;
-  border: 1px solid #41645e;
+  border: 1px solid var(--footer-line-strong);
   border-radius: 9999px;
   background: rgb(255 255 255 / 0.03);
-  color: #e1efed;
+  color: var(--footer-text);
   font-size: 0.78rem;
   text-decoration: none;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 #heynuo-footer .footer-social-links a:hover,
 #heynuo-footer .footer-topic-list a:hover {
-  border-color: #6d968e;
-  background: #134943;
-  color: #f5fbf9;
+  border-color: var(--footer-line-hover);
+  background: var(--footer-bg-raised);
+  color: var(--footer-bright);
 }
-#heynuo-footer .footer-bottom { border-top: 1px solid #315853; background: #082824; }
+#heynuo-footer .footer-bottom { border-top: 1px solid var(--footer-line); background: var(--footer-bg-deep); }
 #heynuo-footer .footer-bottom-inner {
-  display: flex; align-items: center; gap: 1rem; min-height: 5.8rem;
-  max-width: 1560px; margin: 0 auto; padding: 1rem 2.5rem;
+  display: flex; align-items: center; gap: 1rem; min-height: 5.5rem;
+  max-width: var(--footer-max); margin: 0 auto; padding: 1rem var(--footer-gutter);
 }
-#heynuo-footer .footer-bottom-inner > span { font-size: 0.95rem; white-space: nowrap; }
+#heynuo-footer .footer-bottom-inner > span {
+  color: var(--footer-link);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
 #heynuo-footer .footer-bottom nav { display: flex; flex-wrap: wrap; gap: 1rem; }
-#heynuo-footer .footer-bottom a { color: #e1efed; text-decoration: none; }
-#heynuo-footer .footer-back-top {
-  display: grid; width: 2.75rem; height: 2.75rem; margin-left: auto; place-items: center;
-  border-radius: 50%; background: #005c55; color: #f5fbf9; font-size: 1.35rem; line-height: 1;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 4px 12px rgb(0 0 0 / 0.22);
-  transition: background-color 160ms ease, transform 160ms ease;
+#heynuo-footer .footer-bottom a { color: var(--footer-text); text-decoration: none; }
+#heynuo-footer .footer-bottom nav a:hover {
+  color: var(--footer-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
-#heynuo-footer .footer-back-top:hover { background: #0f766e; color: #f5fbf9; transform: translateY(-2px); }
-#heynuo-footer a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#heynuo-footer .footer-back-top {
+  display: grid; flex: none; width: 2.75rem; height: 2.75rem; margin-left: auto; place-items: center;
+  border-radius: 50%; background: var(--footer-button); color: var(--footer-bright); font-size: 1.35rem; line-height: 1;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 4px 12px rgb(0 0 0 / 0.22);
+  transition:
+    background-color 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+#heynuo-footer .footer-back-top:hover {
+  background: var(--footer-button-hover);
+  color: var(--footer-bright);
+  transform: translateY(-2px);
+}
+#heynuo-footer a:focus-visible {
+  outline: 2px solid var(--footer-accent);
+  outline-offset: 3px;
+}
 
 @media (max-width: 1100px) {
-  #heynuo-footer .footer-masthead { padding: 2rem 2rem 1.7rem; }
+  #heynuo-footer { --footer-gutter: 2rem; }
+  #heynuo-footer .footer-masthead { padding: 2rem var(--footer-gutter) 1.7rem; }
   #heynuo-footer .footer-content { grid-template-columns: 1fr; min-height: 0; }
-  #heynuo-footer .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; padding: 2.2rem 2rem; }
-  #heynuo-footer .footer-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #315853; border-left: 0; padding: 2rem; }
+  #heynuo-footer .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; padding: 2.2rem var(--footer-gutter); }
+  #heynuo-footer .footer-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--footer-line); border-left: 0; padding: 2rem var(--footer-gutter); }
 }
 @media (max-width: 600px) {
-  #heynuo-footer .footer-masthead { flex-direction: column; align-items: flex-start; gap: 1.1rem; padding: 1.9rem 1.25rem 1.5rem; }
-  #heynuo-footer .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; padding: 1.8rem 1.25rem 2rem; }
-  #heynuo-footer .footer-aside { grid-template-columns: 1fr; gap: 1.8rem; padding: 2rem 1.25rem; }
-  #heynuo-footer .footer-bottom-inner { align-items: flex-start; flex-wrap: wrap; padding: 1.25rem; }
+  #heynuo-footer { --footer-gutter: 1.25rem; }
+  #heynuo-footer .footer-masthead { flex-direction: column; align-items: flex-start; gap: 1.1rem; padding: 1.9rem var(--footer-gutter) 1.5rem; }
+  #heynuo-footer .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; padding: 1.8rem var(--footer-gutter) 2rem; }
+  #heynuo-footer .footer-aside { grid-template-columns: 1fr; gap: 1.8rem; padding: 2rem var(--footer-gutter); }
+  #heynuo-footer .footer-bottom-inner { align-items: flex-start; flex-wrap: wrap; padding: 1.25rem var(--footer-gutter); }
   #heynuo-footer .footer-bottom nav { order: 3; width: 100%; gap: 0.8rem; }
   #heynuo-footer .footer-column > a,
   #heynuo-footer .footer-social-links > a,
@@ -995,10 +1144,37 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   #heynuo-footer .footer-columns { gap: 1.5rem 0.9rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #heynuo-footer a { transition: none; }
+  #heynuo-footer a,
+  #heynuo-footer .footer-top-link span,
+  #heynuo-footer .footer-brand-mark,
+  #heynuo-footer .footer-back-top { transition: none; }
   #heynuo-footer .footer-feed-link:hover,
   #heynuo-footer .footer-feed-link:hover span:last-child,
-  #heynuo-footer .footer-back-top:hover { transform: none; }
+  #heynuo-footer .footer-back-top:hover,
+  #heynuo-footer .footer-brand:hover .footer-brand-mark,
+  #heynuo-footer .footer-top-link:hover span { transform: none; }
+}
+
+/* High-contrast preference: lift the deep footer palette and underline links
+   so meaning never depends on colour alone. */
+@media (prefers-contrast: more) {
+  #heynuo-footer {
+    --footer-text: #f5fbf9;
+    --footer-link: #ffffff;
+    --footer-muted: #e1efed;
+    --footer-heading: #ffffff;
+    --footer-line: #6d968e;
+    --footer-line-strong: #8fb5ad;
+    --footer-line-hover: #b7d6d0;
+  }
+
+  #heynuo-footer .footer-column a,
+  #heynuo-footer .footer-bottom a,
+  #heynuo-footer .footer-contact a[href^="mailto:"] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
 }
 
 /* ==========================================================================
@@ -1265,8 +1441,8 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   pointer-events: none;
   transform-origin: top center;
   transition:
-    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms var(--ease-out),
+    transform 260ms var(--ease-out),
     visibility 0s linear 260ms;
 }
 
@@ -1281,6 +1457,7 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
 #heynuo-mobile-nav a {
   display: flex;
   align-items: center;
+  min-height: 44px;
   padding: 0.65rem 0.85rem;
   border-radius: 0.5rem;
   font-size: 0.95rem;
@@ -1347,7 +1524,7 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   visibility: hidden;
   pointer-events: none;
   transition:
-    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms var(--ease-out),
     visibility 0s linear 200ms;
 }
 
@@ -1414,6 +1591,12 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
 
 .cmd-palette-backdrop.open {
   display: flex !important;
+  animation: cmdBackdropIn 160ms ease-out both;
+}
+
+@keyframes cmdBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .cmd-palette-modal {
@@ -1428,7 +1611,7 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   flex-direction: column;
   max-height: min(80vh, 48rem);
   max-height: min(80dvh, 48rem);
-  animation: cmdModalIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: cmdModalIn 0.18s var(--ease-spring);
 }
 
 @keyframes cmdModalIn {
@@ -1554,6 +1737,15 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
 .cmd-palette-item.is-selected {
   background: rgb(var(--color-surface-container-low));
   color: rgb(var(--color-primary));
+}
+
+/* Draw the keyboard ring inside the row so the modal's rounded, clipped frame
+   never cuts it off. */
+.cmd-palette-item:focus-visible {
+  background: rgb(var(--color-surface-container-low));
+  color: rgb(var(--color-primary));
+  outline: 2px solid rgb(var(--color-primary));
+  outline-offset: -2px;
 }
 
 .cmd-palette-item-left {
@@ -1738,6 +1930,18 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   max-width: calc(100vw - 3rem);
 }
 
+/* The phone player dock is two rows tall, so lift snackbars clear of it and
+   let them span the width instead of squeezing into a narrow right column. */
+@media (max-width: 767px) {
+  .toast-container,
+  #toastContainer {
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    bottom: calc(8rem + env(safe-area-inset-bottom, 0px));
+    left: max(1rem, env(safe-area-inset-left, 0px));
+    max-width: none;
+  }
+}
+
 .toast {
   pointer-events: auto;
   display: inline-flex;
@@ -1751,7 +1955,7 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.18);
   font-size: 0.85rem;
   font-weight: 500;
-  animation: toastIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: toastIn 0.2s var(--ease-spring);
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
@@ -1771,6 +1975,34 @@ body:has(> #heynuo-footer) { padding-bottom: 0 !important; }
 :focus-visible {
   outline: 3px solid rgb(var(--color-primary));
   outline-offset: 3px;
+}
+
+/* Typographic finishing. `balance` evens out display lines, `pretty` avoids
+   single-word orphans, and tabular numerals keep counters from jittering.
+   Browsers that do not understand the values simply ignore them. */
+h1,
+h2,
+h3,
+.font-title-page,
+.font-title-page-mobile {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+.cmd-palette-item-desc {
+  text-wrap: pretty;
+}
+
+time,
+[data-count] {
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: from-font;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2358,6 +2590,35 @@ body.is-audio-playing #audio-player-bar #player-time-curr {
 /* ==========================================================================
    iOS & Mobile Touch Ergonomics & Form Accessibility
    ========================================================================== */
+/* The drawer replaces the inline nav below 900px; keep its trigger at the
+   44px touch target across the full range, not only at phone widths. */
+@media (min-width: 769px) and (max-width: 899px) {
+  #heynuo-header #heynuo-mobile-menu-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* On touch screens the desktop navigation and footer links still need
+   finger-sized rows, even when the viewport is tablet- or laptop-wide. */
+@media (pointer: coarse) {
+  #heynuo-header nav[aria-label="Primary Navigation"] a,
+  #heynuo-header .header-search-trigger {
+    min-height: 44px;
+  }
+
+  #heynuo-footer .footer-column > a,
+  #heynuo-footer .footer-social-links > a,
+  #heynuo-footer .footer-topic-list > a,
+  #heynuo-footer .footer-bottom nav > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 768px) {
   /* Prevent iOS Safari auto-zoom on input focus (minimum 16px font-size) */
   input[type="text"],
@@ -2439,7 +2700,7 @@ body.is-modal-open {
    Surah Cards Ergonomics & Theme Synchronization
    ========================================================================== */
 .surah-card {
-  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease, border-color 160ms ease;
+  transition: transform 160ms var(--ease-spring), box-shadow 160ms ease, border-color 160ms ease;
   /* No `content-visibility` here. These are 114 short tiles in one grid; letting
      them lay out once keeps scrolling smooth. Skipping them made each newly
      revealed row trigger a grid relayout, which produced 100-1000ms frames. */
@@ -2647,6 +2908,143 @@ pre {
   .rgb-ambient__core {
     animation: none;
     will-change: auto;
+  }
+}
+
+/* Component-level preference refinements that must follow the player and
+   palette base rules to win the cascade. */
+@media (prefers-contrast: more) {
+  #audio-player-bar,
+  .cmd-palette-modal {
+    border-color: rgb(var(--color-border-strong)) !important;
+  }
+
+  .cmd-palette-item.is-selected {
+    box-shadow: inset 0 0 0 2px rgb(var(--color-primary));
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #audio-player-bar {
+    background-color: rgb(var(--color-surface)) !important;
+  }
+}
+
+/* Windows High Contrast / forced-colors: the tinted surfaces flatten, so
+   redraw boundaries and progress with the user's system palette. */
+@media (forced-colors: active) {
+  #heynuo-header,
+  #heynuo-footer,
+  #audio-player-bar,
+  .cmd-palette-modal {
+    border: 1px solid CanvasText;
+  }
+
+  #heynuo-header .heynuo-header-progress,
+  #audio-player-bar #player-progress {
+    background: Highlight;
+  }
+
+  #audio-player-bar #player-thumb {
+    background: CanvasText;
+  }
+
+  #heynuo-footer .footer-back-top,
+  #heynuo-footer .footer-feed-link {
+    border: 1px solid ButtonText;
+  }
+
+  .cmd-palette-item.is-selected,
+  .cmd-palette-item:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .rgb-ambient {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Print
+   --------------------------------------------------------------------------
+   Printed pages should read as documents: no fixed chrome, no decorative
+   light, no shadows, and no dark footer swallowing ink. Screen-only controls
+   disappear so the content starts at the top of the sheet.
+   ========================================================================== */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  #heynuo-header,
+  #heynuo-footer,
+  #audio-player-bar,
+  #dockedQuranPlayer,
+  #restore-audio-player-btn,
+  #toastContainer,
+  .toast-container,
+  .cmd-palette-backdrop,
+  .heynuo-nav-scrim,
+  .rgb-ambient,
+  .rgb-stripe-wrapper,
+  .no-print {
+    display: none !important;
+  }
+
+  main#main-content {
+    padding-top: 0 !important;
+  }
+
+  .sticky.top-14,
+  [class*="top-14"].sticky {
+    position: static !important;
+    top: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: underline;
+  }
+
+  p,
+  blockquote,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  img,
+  svg,
+  table,
+  figure,
+  blockquote,
+  tr {
+    break-inside: avoid;
+  }
+
+  thead {
+    display: table-header-group;
   }
 }
 
