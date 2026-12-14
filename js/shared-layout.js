@@ -165,7 +165,7 @@
     return `<footer id="heynuo-footer">
   <div class="footer-main">
     <div class="footer-masthead">
-      <a class="footer-brand" href="${brandHref}" aria-label="RQ Ruqyah home">
+      <a class="footer-brand" href="${brandHref}">
         <span class="footer-brand-mark" aria-hidden="true">RQ</span>
         <span class="footer-brand-text">
           <span class="footer-brand-name">Ruqyah</span>
