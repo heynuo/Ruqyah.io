@@ -1,0 +1,504 @@
+/* Home-page art direction: a quieter, more intentional first impression. */
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(1rem, 2.4vw, 2rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: clamp(2rem, 5vw, 4rem);
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+  overflow: hidden;
+  border: 1px solid rgb(var(--color-border-subtle, 212 226 222) / 0.8);
+  border-radius: clamp(1.25rem, 3vw, 2rem);
+  background:
+    radial-gradient(ellipse at 88% 8%, rgb(var(--color-primary) / 0.09), transparent 36%),
+    linear-gradient(138deg, rgb(var(--color-surface)) 4%, rgb(var(--color-surface-container-low)) 100%);
+}
+
+.home-hero__grid {
+  align-items: stretch;
+  column-gap: clamp(2rem, 4vw, 4rem);
+  row-gap: 2.5rem;
+}
+
+.home-hero__copy {
+  justify-content: center;
+  padding-block: clamp(0rem, 1.8vw, 1.5rem);
+}
+
+.home-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+  color: rgb(var(--color-primary));
+  font-family: var(--font-code-mono, "JetBrains Mono", monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+}
+
+.home-hero__eyebrow::before {
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.home-hero__copy h1 {
+  max-width: 100%;
+  margin-bottom: 1.2rem;
+  font-size: clamp(2.6rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.home-hero__copy > div > p:not(.home-hero__eyebrow) {
+  max-width: 36rem;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.75;
+}
+
+.home-hero__copy > div > p:last-child {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+}
+
+.home-hero__copy > div > p:last-child::before {
+  width: 0.45rem;
+  height: 0.45rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: rgb(var(--color-primary));
+  box-shadow: 0 0 0 4px rgb(var(--color-primary) / 0.1);
+  content: "";
+}
+
+.home-hero__feature {
+  min-width: 0;
+  border-color: rgb(var(--color-primary) / 0.14);
+  border-radius: 1.35rem;
+  background: rgb(var(--color-surface) / 0.88);
+  box-shadow: 0 16px 36px -28px rgb(var(--shadow-deep-rgb) / 0.38);
+}
+
+.home-hero__feature > div:first-child > .flex.items-center.justify-between {
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.25rem;
+}
+
+.home-hero__feature > div:first-child > .flex.items-baseline {
+  margin-bottom: 1rem;
+}
+
+.home-hero__feature > div:first-child > [class~="xl:flex-row"] {
+  margin-bottom: 1rem;
+}
+
+.home-hero__feature > div:first-child > .reflection-quote {
+  margin-bottom: 1rem;
+}
+
+/* Keep the reflection visible in its existing compact feature-card slot. */
+.reflection-quote {
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.reflection-quote::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    #ff3b64 0%,
+    #ff6b3d 8%,
+    #ff9f2e 16%,
+    #f6d54a 27%,
+    #8fdc6a 38%,
+    #35c77b 48%,
+    #20b8d5 59%,
+    #3975e8 70%,
+    #7a63e8 79%,
+    #b45ad8 88%,
+    #ec4b9b 94%,
+    #ff3b64 100%
+  );
+  background-size: 240% 240%;
+  background-position: 0% 0%;
+  content: "";
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: reflection-rgb-border 12s linear infinite, reflection-rgb-glow 5s ease-in-out infinite alternate;
+}
+
+.reflection-quote__line,
+.reflection-quote__line.not-italic {
+  position: relative;
+  z-index: 2;
+  opacity: 1;
+  color: rgb(var(--color-tertiary));
+  text-shadow: 0 0 0 rgb(var(--color-primary) / 0);
+  animation: reflection-color-cycle 12s ease-in-out infinite, reflection-text-glow 5s ease-in-out infinite alternate;
+}
+
+.reflection-quote .reflection-quote__line:nth-child(2) {
+  animation-delay: 0s, 0.35s;
+}
+
+.reflection-star {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  width: 9px;
+  aspect-ratio: 1;
+  border-radius: 1px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 7px currentColor);
+  opacity: 0.9;
+  pointer-events: none;
+  animation: reflection-star-twinkle 3.6s ease-in-out infinite alternate;
+}
+
+.reflection-star--teal {
+  inset-block-start: 13px;
+  inset-inline-end: 14px;
+  color: rgb(var(--color-primary));
+}
+
+.reflection-star--gold {
+  inset-block-end: 13px;
+  inset-inline-end: 20px;
+  width: 6px;
+  color: rgb(var(--color-tertiary));
+  animation-delay: -1.8s;
+}
+
+.reflection-starry-rain {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.reflection-rain-star,
+.reflection-snow {
+  position: absolute;
+  inset-block-start: -12px;
+  display: block;
+  background: rgb(var(--color-surface));
+  filter:
+    drop-shadow(0 0 2px rgb(var(--color-surface)))
+    drop-shadow(0 0 5px rgb(var(--color-surface)))
+    drop-shadow(0 0 8px rgb(var(--color-primary) / 0.72));
+  opacity: 0;
+  animation: reflection-rain-fall 4.8s linear infinite;
+}
+
+.reflection-rain-star {
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.reflection-rain-star--one {
+  inset-inline-end: 14px;
+  width: 8px;
+  aspect-ratio: 1;
+  animation-delay: -2.6s;
+}
+
+.reflection-rain-star--two {
+  inset-inline-end: 23px;
+  width: 6px;
+  aspect-ratio: 1;
+  animation-delay: -0.9s;
+}
+
+.reflection-rain-star--three {
+  inset-inline-end: 30px;
+  width: 4px;
+  aspect-ratio: 1;
+  animation-delay: -3.8s;
+}
+
+.reflection-snow {
+  width: 2px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  animation-name: reflection-snow-fall;
+  animation-duration: 5.6s;
+}
+
+.reflection-snow--one {
+  inset-inline-end: 18px;
+  animation-delay: -1.8s;
+}
+
+.reflection-snow--two {
+  inset-inline-end: 27px;
+  animation-delay: -4.2s;
+}
+
+.reflection-snow--three {
+  inset-inline-end: 12px;
+  animation-delay: -3.1s;
+}
+
+@keyframes reflection-rain-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) rotate(0deg);
+  }
+
+  12%,
+  76% {
+    opacity: 0.92;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(4px, 176px, 0) rotate(160deg);
+  }
+}
+
+@keyframes reflection-snow-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -5px, 0);
+  }
+
+  18%,
+  78% {
+    opacity: 0.72;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(-3px, 176px, 0);
+  }
+}
+
+@keyframes reflection-star-twinkle {
+  from {
+    opacity: 0.48;
+    scale: 0.82;
+    filter: drop-shadow(0 0 2px currentColor) drop-shadow(0 0 4px currentColor);
+  }
+
+  to {
+    opacity: 1;
+    scale: 1.12;
+    filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 10px currentColor);
+  }
+}
+
+@keyframes reflection-rgb-border {
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes reflection-rgb-glow {
+  from {
+    filter: drop-shadow(0 0 3px rgb(var(--color-primary) / 0.28));
+  }
+
+  to {
+    filter: drop-shadow(0 0 8px rgb(var(--color-tertiary) / 0.48));
+  }
+}
+
+@keyframes reflection-color-cycle {
+  0%,
+  100% {
+    color: rgb(var(--color-tertiary));
+  }
+
+  50% {
+    color: rgb(var(--color-primary));
+  }
+}
+
+@keyframes reflection-text-glow {
+  from {
+    text-shadow: 0 0 0 rgb(var(--color-primary) / 0);
+  }
+
+  to {
+    text-shadow:
+      0 0 12px rgb(var(--color-primary) / 0.34),
+      0 0 26px rgb(var(--color-tertiary) / 0.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reflection-quote::after,
+  .reflection-starry-rain,
+  .reflection-quote__line,
+  .reflection-quote .reflection-quote__line:nth-child(2) {
+    animation: none;
+  }
+
+  .reflection-quote::after {
+    filter: none;
+    background-position: 50% 50%;
+  }
+
+  .reflection-quote__line,
+  .reflection-quote__line.not-italic {
+    opacity: 1;
+    color: rgb(var(--color-tertiary));
+    text-shadow: none;
+  }
+
+  .reflection-star {
+    animation: none;
+    opacity: 0.85;
+    filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 6px currentColor);
+  }
+
+  .reflection-starry-rain {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .reflection-quote {
+    border: 1px solid CanvasText;
+  }
+
+  .reflection-quote::after {
+    display: none;
+  }
+
+  .reflection-star {
+    color: CanvasText;
+    filter: none;
+  }
+
+  .reflection-starry-rain {
+    display: none;
+  }
+}
+
+.home-hero__feature > div:first-child > section[aria-labelledby="hadith-qudsi-title"] {
+  margin-bottom: 1rem;
+}
+
+.home-hero__feature .hero-video-shell {
+  border-radius: 0.9rem;
+  box-shadow: 0 15px 34px -22px rgb(0 0 0 / 0.75);
+}
+
+.home-hero__feature .hero-video-facade__button {
+  width: 4.5rem;
+  height: 4.5rem;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.home-hero a:focus-visible {
+  outline: 3px solid rgb(var(--color-primary));
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-hero__feature .hero-video-facade:hover .hero-video-facade__button {
+    transform: scale(1.04);
+    box-shadow: 0 12px 30px rgb(var(--shadow-deep-rgb) / 0.35);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-hero__copy {
+    grid-column: span 5 / span 5;
+  }
+
+  .home-hero__feature {
+    grid-column: span 7 / span 7;
+    padding: clamp(1.5rem, 2.4vw, 2.5rem);
+  }
+}
+
+@media (min-width: 1280px) {
+  .home-hero__feature > div:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .home-hero__feature > div:first-child > .flex.items-center.justify-between,
+  .home-hero__feature > div:first-child > .flex.items-baseline,
+  .home-hero__feature > div:first-child > [class~="xl:flex-row"] {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  .home-hero__feature > div:first-child > .flex.items-center.justify-between {
+    padding-bottom: 0.65rem;
+  }
+
+  .home-hero__feature > div:first-child > .reflection-quote {
+    grid-column: 1;
+    margin-bottom: 0;
+  }
+
+  .home-hero__feature > div:first-child > section[aria-labelledby="hadith-qudsi-title"] {
+    grid-column: 2;
+    grid-row: 4 / span 1;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .home-hero {
+    border-radius: 1.15rem;
+  }
+
+  .home-hero__eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+
+  .home-hero__copy h1 {
+    max-width: 100%;
+  }
+
+  .home-hero__feature {
+    padding: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__feature .hero-video-facade__button {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .home-hero,
+  .home-hero__feature {
+    border: 1px solid CanvasText;
+  }
+
+  .home-hero {
+    background: Canvas;
+  }
+
+  .home-hero__feature {
+    background: Canvas;
+    box-shadow: none;
+  }
+}

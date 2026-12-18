@@ -95,6 +95,10 @@
       let playRequestId = 0;
       let isScrubbing = false;
       let isDraggingVolume = false;
+      let reciterMenuOpen = false;
+      let activeReciterIndex = 0;
+      let reciterTypeahead = '';
+      let reciterTypeaheadTimer = null;
 
       const flagshipPlayBtn = document.getElementById('flagship-play-btn');
       const flagshipPlayIcon = document.getElementById('flagship-play-icon');
@@ -105,6 +109,11 @@
       const playerVerseBadge = document.getElementById('player-verse-badge');
       const playerReciterName = document.getElementById('player-reciter-name');
       const playerReciterSelect = document.getElementById('player-reciter-select');
+      const playerReciterControl = document.getElementById('player-reciter-control');
+      const playerReciterTrigger = document.getElementById('player-reciter-trigger');
+      const playerReciterCurrent = document.getElementById('player-reciter-current');
+      const playerReciterPopover = document.getElementById('player-reciter-popover');
+      const playerReciterList = document.getElementById('player-reciter-list');
       const playerTimeCurr = document.getElementById('player-time-curr');
       const playerTimeTotal = document.getElementById('player-time-total');
       const playerProgress = document.getElementById('player-progress');
@@ -128,6 +137,140 @@
       const playerAudioSettings = document.getElementById('player-audio-settings');
       const playerSettingsToggle = document.getElementById('player-settings-toggle');
       const playerAudioUtilities = document.getElementById('player-audio-utilities');
+
+      function syncReciterMenuState() {
+        if (playerReciterCurrent) playerReciterCurrent.textContent = currentReciter.shortName;
+        if (!playerReciterList) return;
+        const options = playerReciterList.querySelectorAll('[role="option"]');
+        options.forEach((option, index) => {
+          option.setAttribute('aria-selected', String(option.dataset.reciterId === currentReciter.id));
+          option.dataset.active = String(index === activeReciterIndex);
+        });
+        const activeOption = options[activeReciterIndex];
+        if (reciterMenuOpen && activeOption) {
+          playerReciterTrigger?.setAttribute('aria-activedescendant', activeOption.id);
+          const listBounds = playerReciterList.getBoundingClientRect();
+          const optionBounds = activeOption.getBoundingClientRect();
+          if (optionBounds.bottom > listBounds.bottom) {
+            playerReciterList.scrollTop += optionBounds.bottom - listBounds.bottom;
+          } else if (optionBounds.top < listBounds.top) {
+            playerReciterList.scrollTop -= listBounds.top - optionBounds.top;
+          }
+        } else {
+          playerReciterTrigger?.removeAttribute('aria-activedescendant');
+        }
+      }
+
+      function setReciterMenuOpen(open) {
+        if (!playerReciterTrigger || !playerReciterPopover) return;
+        reciterMenuOpen = open;
+        playerReciterPopover.classList.toggle('hidden', !open);
+        playerReciterPopover.setAttribute('aria-hidden', String(!open));
+        playerReciterTrigger.setAttribute('aria-expanded', String(open));
+        if (open) {
+          const selectedIndex = RECITERS.findIndex((reciter) => reciter.id === currentReciter.id);
+          activeReciterIndex = selectedIndex >= 0 ? selectedIndex : 0;
+        }
+        syncReciterMenuState();
+      }
+
+      function setActiveReciter(index) {
+        if (!RECITERS.length) return;
+        activeReciterIndex = (index + RECITERS.length) % RECITERS.length;
+        syncReciterMenuState();
+      }
+
+      function chooseReciter(reciterId) {
+        const reciter = resolveReciter(reciterId);
+        if (!reciter || !playerReciterSelect) return;
+        playerReciterSelect.value = reciter.id;
+        playerReciterSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        setReciterMenuOpen(false);
+        playerReciterTrigger?.focus();
+      }
+
+      function renderReciterOptions() {
+        if (!playerReciterList) return;
+        const options = RECITERS.map((reciter, index) => {
+          const option = document.createElement('div');
+          option.className = 'player-reciter-option';
+          option.id = `player-reciter-option-${index}`;
+          option.setAttribute('role', 'option');
+          option.setAttribute('aria-selected', String(reciter.id === currentReciter.id));
+          option.dataset.reciterId = reciter.id;
+          option.dataset.active = String(index === activeReciterIndex);
+          option.textContent = reciter.shortName;
+          option.addEventListener('pointermove', () => {
+            if (reciterMenuOpen) setActiveReciter(index);
+          });
+          option.addEventListener('click', () => chooseReciter(reciter.id));
+          return option;
+        });
+        playerReciterList.replaceChildren(...options);
+        syncReciterMenuState();
+      }
+
+      playerReciterTrigger?.addEventListener('click', () => {
+        setReciterMenuOpen(!reciterMenuOpen);
+      });
+
+      playerReciterTrigger?.addEventListener('keydown', (event) => {
+        const key = event.key;
+        if (key === 'ArrowDown' || key === 'ArrowUp') {
+          event.preventDefault();
+          event.stopPropagation();
+          if (!reciterMenuOpen) setReciterMenuOpen(true);
+          else setActiveReciter(activeReciterIndex + (key === 'ArrowDown' ? 1 : -1));
+          return;
+        }
+
+        if (key === 'Home' || key === 'End') {
+          event.preventDefault();
+          event.stopPropagation();
+          if (!reciterMenuOpen) setReciterMenuOpen(true);
+          setActiveReciter(key === 'Home' ? 0 : RECITERS.length - 1);
+          return;
+        }
+
+        if (key === 'Enter' || key === ' ') {
+          event.preventDefault();
+          event.stopPropagation();
+          if (reciterMenuOpen) chooseReciter(RECITERS[activeReciterIndex]?.id);
+          else setReciterMenuOpen(true);
+          return;
+        }
+
+        if (key === 'Escape' && reciterMenuOpen) {
+          event.preventDefault();
+          event.stopPropagation();
+          setReciterMenuOpen(false);
+          return;
+        }
+
+        if (key === 'Tab' && reciterMenuOpen) {
+          setReciterMenuOpen(false);
+          return;
+        }
+
+        if (key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+          reciterTypeahead += key.toLocaleLowerCase();
+          window.clearTimeout(reciterTypeaheadTimer);
+          reciterTypeaheadTimer = window.setTimeout(() => { reciterTypeahead = ''; }, 700);
+          const matchIndex = RECITERS.findIndex((reciter) => reciter.shortName.toLocaleLowerCase().startsWith(reciterTypeahead));
+          if (matchIndex >= 0) {
+            event.preventDefault();
+            event.stopPropagation();
+            if (!reciterMenuOpen) setReciterMenuOpen(true);
+            setActiveReciter(matchIndex);
+          }
+        }
+      });
+
+      document.addEventListener('pointerdown', (event) => {
+        if (reciterMenuOpen && playerReciterControl && !playerReciterControl.contains(event.target)) {
+          setReciterMenuOpen(false);
+        }
+      });
 
       /* Publish the docked player's real height so floating overlays (the AI
          companion) can sit above it instead of covering the reciter/volume
@@ -158,6 +301,7 @@
 
       function setPlayerSettingsOpen(open) {
         if (!playerSettingsToggle || !playerAudioUtilities) return;
+        if (!open) setReciterMenuOpen(false);
         playerSettingsToggle.setAttribute('aria-expanded', String(open));
         playerSettingsToggle.setAttribute('aria-label', open ? 'Close audio settings' : 'Open audio settings');
         playerAudioUtilities.classList.toggle('hidden', !open);
@@ -489,6 +633,13 @@
         playerReciterSelect.replaceChildren(...RECITERS.map((reciter) => new Option(reciter.shortName, reciter.id)));
         playerReciterSelect.value = currentReciter.id;
         if (playerReciterName) playerReciterName.textContent = currentReciter.shortName;
+        renderReciterOptions();
+        if (playerReciterTrigger) {
+          playerReciterSelect.hidden = true;
+          playerReciterSelect.setAttribute('aria-hidden', 'true');
+          playerReciterSelect.tabIndex = -1;
+          playerReciterTrigger.hidden = false;
+        }
       }
 
       playerReciterSelect?.addEventListener('change', () => {
@@ -497,6 +648,7 @@
         const wasPlaying = Boolean(audio && !audio.paused);
         currentReciter = reciter;
         saveAudioPreference('reciter', currentReciter.id);
+        syncReciterMenuState();
         if (playerReciterName) playerReciterName.textContent = currentReciter.shortName;
         if (flagshipPlayLabel) flagshipPlayLabel.textContent = isPlaying && currentTrack.verse === TRACK_KURSI.verse ? 'Pause' : `Play (${currentReciter.shortName})`;
         if (audio && audio.src) loadTrack(currentTrack, wasPlaying);

@@ -1,0 +1,67 @@
+/* Standalone styling for the An-Nur 24:35 quote highlight. */
+.quran-light-declaration {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.85rem 1rem 0.85rem 1.1rem;
+  border: 1px solid rgb(var(--color-tertiary) / 0.22);
+  border-inline-start: 3px solid rgb(var(--color-tertiary));
+  border-radius: 0.8rem;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(var(--color-tertiary-fixed) / 0.22), transparent 62%),
+    linear-gradient(115deg, rgb(var(--color-surface)) 0%, rgb(var(--color-surface-container-low)) 100%);
+  box-shadow: 0 8px 24px -20px rgb(var(--shadow-deep-rgb) / 0.3);
+}
+
+.quran-light-declaration::after {
+  position: absolute;
+  inset-block-start: 0.85rem;
+  inset-inline-end: 0.9rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: rgb(var(--color-tertiary-fixed-dim));
+  box-shadow: 0 0 10px rgb(var(--color-tertiary) / 0.25);
+  content: "";
+}
+
+.quran-light-declaration > p {
+  max-width: 58ch;
+  margin: 0;
+  padding-inline-end: 1.25rem;
+  color: rgb(var(--color-on-surface));
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.quran-light-declaration > footer {
+  color: rgb(var(--color-on-surface-variant));
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+
+.quran-light-declaration cite {
+  color: rgb(var(--color-tertiary));
+  font-style: normal;
+  font-weight: 650;
+}
+
+@media (forced-colors: active) {
+  .quran-light-declaration {
+    border: 1px solid CanvasText;
+    border-inline-start-width: 3px;
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  .quran-light-declaration::after {
+    display: none;
+  }
+}
