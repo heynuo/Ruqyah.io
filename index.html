@@ -292,7 +292,10 @@
   <link rel="stylesheet" href="css/tailwind.home.generated.css?v=2026-12-14-css-polish-5">
   <link rel="stylesheet" href="css/home-editorial.css?v=2026-12-18-reflection-2">
   <link rel="stylesheet" href="css/home-audio-player.css?v=2026-12-18-audio-4">
+  <link rel="stylesheet" href="css/home-asma-marquee.css">
   <!-- Deferred before the home-page controller so this data stays off the parser-critical path. -->
+  <script src="js/data/asma-ul-husna-data.js" defer></script>
+  <script src="js/home-asma-marquee.js" defer></script>
   <script src="js/audio-reciter-data.js" defer></script>
   <script src="js/r2-config.js" defer></script>
   <script defer src="js/shared-layout.min.js?v=2026-12-14-css-polish-5"></script>
@@ -334,6 +337,24 @@
           <span class="hidden md:inline">•</span>
           <a class="text-primary hover:underline font-semibold" href="#articles-section">Explore the library →</a>
         </div>
+      </div>
+    </section>
+
+    <section class="home-asma-strip" aria-label="The 99 Names of Allah">
+      <div class="home-asma-strip__inner">
+        <a class="home-asma-strip__brand" href="asma-ul-husna.html" aria-label="Explore the 99 Names of Allah">
+          <span class="home-asma-strip__seal" aria-hidden="true">۞</span>
+          <span class="home-asma-strip__brand-copy">
+            <span class="home-asma-strip__eyebrow">A quiet remembrance</span>
+            <span class="home-asma-strip__title">99 Names of Allah</span>
+          </span>
+        </a>
+        <div class="home-asma-strip__viewport" aria-hidden="true">
+          <div class="home-asma-strip__track" id="home-asma-track"></div>
+        </div>
+        <a class="home-asma-strip__link" href="asma-ul-husna.html">
+          <span>Explore all</span><span class="home-asma-strip__arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
 
@@ -579,7 +600,10 @@
           <!-- Bottom Action Row -->
           <div class="pt-4 border-t border-border-subtle flex items-center justify-between text-sm flex-wrap gap-2">
             <span class="text-on-surface-variant">A passage for reflection</span>
-            <a href="#flagship-verse" class="font-semibold text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Read Ayat al-Kursi</a>
+            <span class="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <a href="asma-ul-husna.html" class="font-semibold text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Explore all 99 Names</a>
+              <a href="#flagship-verse" class="font-semibold text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Read Ayat al-Kursi</a>
+            </span>
           </div>
         </div>
       </div>
