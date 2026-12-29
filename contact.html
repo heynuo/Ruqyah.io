@@ -31,7 +31,7 @@
 
   <!-- OpenGraph Metadata -->
   <meta property="og:title" content="Contact &amp; Inquiries — Ruqyah">
-  <meta property="og:description" content="Have questions or want to collaborate? Reach out directly via personal email or open an issue on GitHub.">
+  <meta property="og:description" content="Have questions or want to collaborate? Prepare an inquiry and contact the project through GitHub Issues.">
   <meta property="og:image" content="https://heynuo.github.io/Ruqyah.io/assets/banners/hero-banner.jpg">
   <meta property="og:image:width" content="1376">
   <meta property="og:image:height" content="768">
@@ -102,7 +102,7 @@
                 Direct Communication &amp; <span class="contact-title-accent text-primary italic font-arabic-sacred font-normal not-italic tracking-normal">Correspondence</span>
               </h1>
               <p class="font-body-lead text-body-lead text-secondary max-w-3xl leading-relaxed">
-                Have an inquiry regarding authentic Islamic research, Java &amp; JVM systems architecture, or static web engineering? Reach out directly via personal email or open an issue on the repository.
+                Have an inquiry regarding authentic Islamic research, Java &amp; JVM systems architecture, or static web engineering? Prepare a message and contact the project through GitHub Issues.
               </p>
             </div>
 
@@ -146,7 +146,7 @@
       <section class="w-full max-w-7xl mx-auto px-gutter pb-space-3xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
 
-          <!-- COLUMN 1: Interactive Message Console / Mailto Dispatcher -->
+          <!-- COLUMN 1: Interactive Message Console / GitHub Issues -->
           <article class="lg:col-span-7 bg-surface rounded-lg shadow-sm border border-border-subtle/60 p-space-lg sm:p-space-xl relative">
             <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-primary-container to-secondary-container rounded-t-lg"></div>
 
@@ -156,7 +156,7 @@
                 <h2 class="font-subheading-card text-subheading-card font-bold text-on-surface">Interactive Message Dispatcher</h2>
               </div>
               <p class="font-caption-meta text-caption-meta text-secondary leading-relaxed">
-                Dispatches directly via your mail client or copies formatted message to clipboard with zero server analytics or third-party tracking.
+                Prepare a formatted inquiry and submit it through GitHub Issues. Your draft stays in this browser until you choose to copy or clear it.
               </p>
             </div>
 
@@ -258,14 +258,14 @@
 
               <!-- Action Buttons Row -->
               <div class="pt-space-xs flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm">
-                <button class="h-11 px-5 rounded bg-primary hover:bg-primary-container text-on-primary font-ui-interactive text-ui-interactive font-semibold flex items-center justify-center gap-2 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 flex-1 cursor-pointer" id="dispatchBtn" type="submit">
-                  <span class="material-symbols-outlined text-[18px]">send</span>
-                  <span>Open Mail App (Dispatch)</span>
+                <button class="h-11 px-5 rounded bg-primary hover:bg-primary-container text-on-primary font-ui-interactive text-ui-interactive font-semibold flex items-center justify-center gap-2 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 flex-1 cursor-pointer" id="copyFormattedBtn" type="button">
+                  <span class="material-symbols-outlined text-[18px]">content_copy</span>
+                  <span>Copy Inquiry Text</span>
                 </button>
-                <button class="h-11 px-4 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-ui-interactive text-caption-meta font-semibold flex items-center justify-center gap-2 transition-colors border border-border-subtle/60 focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer" id="copyFormattedBtn" type="button">
-                  <span class="material-symbols-outlined text-[18px] text-secondary">content_copy</span>
-                  <span>Copy Formatted Text</span>
-                </button>
+                <a class="h-11 px-4 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-ui-interactive text-caption-meta font-semibold flex items-center justify-center gap-2 transition-colors border border-border-subtle/60 focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer" href="https://github.com/heynuo/Ruqyah.io/issues/new" rel="noopener noreferrer" target="_blank">
+                  <span class="material-symbols-outlined text-[18px] text-secondary">open_in_new</span>
+                  <span>Open GitHub Issues</span>
+                </a>
               </div>
 
               <!-- Auxiliary Metadata & Feedback Bar -->
@@ -281,40 +281,6 @@
 
           <!-- COLUMN 2: Direct Channels & Repository Sidebar -->
           <aside class="lg:col-span-5 flex flex-col gap-space-md">
-
-            <!-- Direct Personal Email Card -->
-            <div class="p-space-lg rounded-lg bg-surface shadow-sm border border-border-subtle/60">
-              <div class="flex items-start justify-between mb-space-sm">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded bg-surface-container flex items-center justify-center text-primary">
-                    <span class="material-symbols-outlined text-[20px]">alternate_email</span>
-                  </div>
-                  <div>
-                    <h3 class="font-subheading-card text-subheading-card font-bold text-on-surface">Direct Personal Email</h3>
-                    <span class="font-caption-meta text-[0.75rem] text-secondary">Canonical Scholastic In-box</span>
-                  </div>
-                </div>
-                <span class="w-2.5 h-2.5 rounded-full bg-success" title="Active address"></span>
-              </div>
-
-              <div class="p-3 bg-surface-container rounded mb-space-sm flex items-center justify-between border border-border-subtle/50">
-                <code class="font-code-mono text-[0.875rem] font-medium text-primary select-all">zahiruddin44044@gmail.com</code>
-                <button aria-label="Copy email address" class="w-8 h-8 rounded hover:bg-surface-container-high flex items-center justify-center text-secondary hover:text-on-surface transition-colors cursor-pointer" id="copyEmailTrigger" type="button">
-                  <span class="material-symbols-outlined text-[18px]" id="copyEmailIcon">content_copy</span>
-                </button>
-              </div>
-
-              <div class="flex items-center gap-2">
-                <a class="flex-1 h-9 px-3 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-caption-meta text-caption-meta font-semibold flex items-center justify-center gap-1.5 transition-colors border border-border-subtle/60" href="mailto:zahiruddin44044@gmail.com">
-                  <span class="material-symbols-outlined text-[16px] text-primary">open_in_new</span>
-                  <span>Launch Client</span>
-                </a>
-                <button class="flex-1 h-9 px-3 rounded bg-primary text-on-primary font-caption-meta text-caption-meta font-semibold flex items-center justify-center gap-1.5 hover:bg-primary-container transition-colors cursor-pointer" id="quickCopyEmailBtn" type="button">
-                  <span class="material-symbols-outlined text-[16px]">done_all</span>
-                  <span id="quickCopyText">Copy Address</span>
-                </button>
-              </div>
-            </div>
 
             <!-- GitHub Repository & Discussions Card -->
             <div class="p-space-lg rounded-lg bg-surface shadow-sm border border-border-subtle/60">
@@ -365,7 +331,7 @@
               <div class="space-y-1">
                 <h4 class="font-caption-meta text-[0.8125rem] font-bold text-on-surface">Zero Third-Party Form Processors</h4>
                 <p class="font-caption-meta text-[0.75rem] text-secondary leading-relaxed">
-                  Ruqyah utilizes zero Formspree, Formkeep, or Google Analytics pipelines. Your correspondence is compiled locally into standard mail protocols with complete transparency.
+                  Ruqyah uses no Formspree, Formkeep, or Google Analytics pipelines. Your inquiry is compiled locally; you choose whether to post it to a public GitHub issue.
                 </p>
               </div>
             </div>
@@ -457,7 +423,7 @@
               </div>
               <h3 class="font-ui-interactive text-ui-interactive font-bold text-on-surface mb-1">Strict Confidentiality</h3>
               <p class="font-caption-meta text-caption-meta text-secondary leading-relaxed">
-                Zero marketing lists, zero cookie beacons, zero third-party brokers. Your email address and message contents remain private between two human parties.
+                Zero marketing lists, zero cookie beacons, zero third-party brokers. Draft details stay in this browser until you copy them. GitHub issues may be public, so do not post sensitive information.
               </p>
             </div>
             <div class="pt-space-md mt-space-md border-t border-border-subtle/50">
@@ -514,11 +480,11 @@
           <!-- FAQ Item 4 -->
           <div class="rounded bg-surface shadow-sm border border-border-subtle/60 overflow-hidden">
             <button aria-controls="faq4Content" aria-expanded="false" class="faq-toggle w-full p-4 text-left flex items-center justify-between gap-4 hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer" type="button">
-              <span class="font-ui-interactive text-[0.9375rem] font-semibold text-on-surface">What if I do not have a default email client configured?</span>
+              <span class="font-ui-interactive text-[0.9375rem] font-semibold text-on-surface">How do I send an inquiry?</span>
               <span class="faq-icon material-symbols-outlined text-[20px] text-secondary transition-transform duration-200">add</span>
             </button>
             <div class="hidden px-4 pb-4 pt-1 bg-surface-container font-body-article text-caption-meta text-secondary leading-relaxed border-t border-border-subtle/40" id="faq4Content">
-              No default email software is needed! Click the "Copy Formatted Text" button on the dispatcher above. This compiles your sender details, subject, and text into your clipboard so you can paste it directly into webmail like Gmail, ProtonMail, or Outlook.
+              Use "Copy Inquiry Text" to copy your subject, optional sender details, and message, then paste it into a new GitHub issue. Issues are public, so leave out sensitive information.
             </div>
           </div>
         </div>
@@ -669,12 +635,7 @@
       const copyFormattedBtn = document.getElementById('copyFormattedBtn');
       const topicPills = document.querySelectorAll('.topic-pill');
       const topicHint = document.getElementById('topicAutoNotice');
-      const copyEmailTrigger = document.getElementById('copyEmailTrigger');
-      const quickCopyEmailBtn = document.getElementById('quickCopyEmailBtn');
-      const quickCopyText = document.getElementById('quickCopyText');
-      const copyEmailIcon = document.getElementById('copyEmailIcon');
       let feedbackTimer = 0;
-      let copyAddressTimer = 0;
 
       // 1. Draft Persistence via LocalStorage
       function loadDraft() {
@@ -782,68 +743,48 @@
         }, 5000);
       }
 
-      // 4. Dispatch via Mailto
-      function dispatchMailto() {
-        const name = (nameInput ? nameInput.value.trim() : '');
-        const email = (emailInput ? emailInput.value.trim() : '');
-        const subject = (subjectInput ? subjectInput.value.trim() : 'Scholastic Inquiry');
-        const message = (messageInput ? messageInput.value.trim() : '');
+      // 4. Copy a formatted inquiry for the GitHub Issues contact route
+      function copyFormattedInquiry() {
+        const name = nameInput ? nameInput.value.trim() : '';
+        const email = emailInput ? emailInput.value.trim() : '';
+        const subject = subjectInput ? subjectInput.value.trim() : '';
+        const message = messageInput ? messageInput.value.trim() : '';
 
-        if (!name || !email || !message) {
-          setFeedback('Please fill out Name, Email, and Message before dispatching.', true);
+        if (!message) {
+          setFeedback('Enter a message before copying your inquiry.', true);
           return false;
         }
 
-        const bodyContent = `Scholastic Correspondence via Ruqyah:\n` +
-          `Sender: ${name}\n` +
-          `Email: ${email}\n\n` +
-          `Message:\n${message}\n\n` +
-          `---\nDispatched from Ruqyah Scholastic Archive & Systems Laboratory`;
+        const sender = name ? `From: ${name}${email ? ` <${email}>` : ''}\n` : '';
+        const formattedText = `${subject ? `Subject: ${subject}\n` : ''}${sender}\nMessage:\n${message}`;
+        const copyResult = navigator.clipboard && navigator.clipboard.writeText
+          ? navigator.clipboard.writeText(formattedText).then(() => true, () => fallbackCopy(formattedText))
+          : Promise.resolve(fallbackCopy(formattedText));
 
-        const mailtoUrl = `mailto:zahiruddin44044@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyContent)}`;
-        window.location.href = mailtoUrl;
-        setFeedback('Mail client opened for transmission.');
+        copyResult.then(copied => {
+          setFeedback(copied ? 'Inquiry copied. Paste it into a GitHub issue.' : 'Unable to copy automatically.', !copied);
+        });
         return true;
       }
 
       if (form) {
         form.addEventListener('submit', (e) => {
           e.preventDefault();
-          dispatchMailto();
+          copyFormattedInquiry();
         });
       }
 
       document.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
           if (document.activeElement && (document.activeElement === messageInput || document.activeElement === subjectInput || document.activeElement === nameInput || document.activeElement === emailInput)) {
-            dispatchMailto();
+            copyFormattedInquiry();
           }
         }
       });
 
       // 5. Copy Formatted Text Clipboard Trigger
       if (copyFormattedBtn) {
-        copyFormattedBtn.addEventListener('click', () => {
-          const name = nameInput ? nameInput.value.trim() : 'Not Specified';
-          const email = emailInput ? emailInput.value.trim() : 'Not Specified';
-          const subject = subjectInput ? subjectInput.value.trim() : 'Ruqyah Academic Inquiry';
-          const message = messageInput ? messageInput.value.trim() : '';
-
-          if (!message) {
-            setFeedback('Enter a message first to copy formatted content.', true);
-            return;
-          }
-
-          const formattedText = `To: zahiruddin44044@gmail.com\nSubject: ${subject}\nFrom: ${name} <${email}>\n\nMessage:\n${message}`;
-
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(formattedText)
-              .then(() => reportFormattedCopy(true))
-              .catch(() => reportFormattedCopy(fallbackCopy(formattedText)));
-          } else {
-            reportFormattedCopy(fallbackCopy(formattedText));
-          }
-        });
+        copyFormattedBtn.addEventListener('click', copyFormattedInquiry);
       }
 
       function fallbackCopy(text) {
@@ -866,43 +807,6 @@
         }
         return copied;
       }
-
-      function reportFormattedCopy(copied) {
-        setFeedback(
-          copied ? '✓ Formatted email copied! Paste into your webmail.' : 'Unable to copy automatically.',
-          !copied
-        );
-      }
-
-      // 6. Direct Email Address Copy
-      function showAddressCopyResult(copied) {
-        if (quickCopyText) quickCopyText.textContent = copied ? 'Copied!' : 'Copy failed';
-        if (copyEmailIcon) copyEmailIcon.textContent = copied ? 'check' : 'error';
-        setFeedback(
-          copied ? 'Email address copied to the clipboard.' : 'Unable to copy the email address.',
-          !copied
-        );
-        if (copyAddressTimer) clearTimeout(copyAddressTimer);
-        copyAddressTimer = setTimeout(() => {
-          if (quickCopyText) quickCopyText.textContent = 'Copy Address';
-          if (copyEmailIcon) copyEmailIcon.textContent = 'content_copy';
-        }, 2500);
-      }
-
-      function copyAddressOnly() {
-        const address = 'zahiruddin44044@gmail.com';
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard.writeText(address).then(
-            () => showAddressCopyResult(true),
-            () => showAddressCopyResult(fallbackCopy(address))
-          );
-        } else {
-          showAddressCopyResult(fallbackCopy(address));
-        }
-      }
-
-      if (copyEmailTrigger) copyEmailTrigger.addEventListener('click', copyAddressOnly);
-      if (quickCopyEmailBtn) quickCopyEmailBtn.addEventListener('click', copyAddressOnly);
 
       // 7. Accessible FAQ Accordion Handler
       const faqButtons = document.querySelectorAll('.faq-toggle');

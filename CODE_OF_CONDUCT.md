@@ -22,9 +22,9 @@ reviews, and other project spaces.
 
 ## Reporting and enforcement
 
-Report conduct concerns privately to
-[zahiruddin44044@gmail.com](mailto:zahiruddin44044@gmail.com). Include links or
-relevant context, and avoid sharing other people's private information.
+Report conduct concerns through GitHub's reporting tools. Do not include
+private personal information in a public issue; use GitHub's report-abuse
+controls for sensitive concerns.
 
 The project maintainer will review reports and may edit or remove content, close
 discussions, or restrict participation depending on the circumstances. Reports
