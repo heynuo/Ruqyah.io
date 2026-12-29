@@ -292,10 +292,10 @@
   <link rel="stylesheet" href="css/tailwind.home.generated.css?v=2026-12-29-library-1">
   <link rel="stylesheet" href="css/home-editorial.css?v=2026-12-29-calm-2">
   <link rel="stylesheet" href="css/home-audio-player.css?v=2026-12-18-audio-4">
-  <link rel="stylesheet" href="css/home-asma-marquee.css?v=2026-12-29-calm-1">
+  <link rel="stylesheet" href="css/home-asma-marquee.css?v=2026-12-30-strip-4">
   <!-- Deferred before the home-page controller so this data stays off the parser-critical path. -->
   <script src="js/data/asma-ul-husna-data.js" defer></script>
-  <script src="js/home-asma-marquee.js" defer></script>
+  <script src="js/home-asma-marquee.js?v=2026-12-30-strip-2" defer></script>
   <script src="js/audio-reciter-data.js" defer></script>
   <script src="js/r2-config.js" defer></script>
   <script defer src="js/shared-layout.min.js?v=2026-12-14-css-polish-5"></script>
@@ -352,9 +352,17 @@
         <div class="home-asma-strip__viewport" aria-hidden="true">
           <div class="home-asma-strip__track" id="home-asma-track"></div>
         </div>
-        <a class="home-asma-strip__link" href="asma-ul-husna.html">
-          <span>Explore all</span><span class="home-asma-strip__arrow" aria-hidden="true">↗</span>
-        </a>
+        <div class="home-asma-strip__actions">
+          <button class="home-asma-strip__motion" id="home-asma-motion" type="button" aria-label="Pause the moving Names" aria-pressed="false" aria-controls="home-asma-track" title="Pause the moving Names">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+              <path class="motion-pause" d="M7 5.5v9m6-9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path class="motion-play" d="m7.5 5.5 7 4.5-7 4.5z" fill="currentColor"></path>
+            </svg>
+          </button>
+          <a class="home-asma-strip__link" href="asma-ul-husna.html" aria-label="Explore all 99 Names">
+            <span>Explore <span class="home-asma-strip__link-full">the Names</span></span><span class="home-asma-strip__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
     </section>
 
