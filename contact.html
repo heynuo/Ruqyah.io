@@ -650,7 +650,14 @@
   <!-- INTERACTIVE LOGIC SCRIPT -->
   <script>
     (function () {
-      const STORAGE_KEY = 'heynuo_contact_draft_v2';
+      const STORAGE_KEY = 'heynuo_contact_draft_v3';
+      // Remove any previously saved contact details so an old draft cannot
+      // repopulate the form after this update.
+      try {
+        localStorage.removeItem('heynuo_contact_draft_v2');
+      } catch (error) {
+        console.warn('Unable to remove the previous contact draft.', error);
+      }
       const nameInput = document.getElementById('fullName');
       const emailInput = document.getElementById('emailAddr');
       const subjectInput = document.getElementById('subjectLine');
