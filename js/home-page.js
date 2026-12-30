@@ -970,13 +970,28 @@
       const filterEmptyState = document.getElementById('filterEmptyState');
       const filterResetBtn = document.getElementById('filterResetBtn');
       const articleResultCount = document.getElementById('articleResultCount');
+      const librarySearch = document.getElementById('librarySearch');
+      let activeTopic = 'all';
 
-      function applyTopicFilter(tag) {
+      function normalizeSearchText(value) {
+        return value
+          .normalize('NFKD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[’‘`]/g, "'")
+          .toLowerCase();
+      }
+
+      function applyTopicFilter(tag = activeTopic, query = librarySearch?.value || '') {
+        activeTopic = tag;
+        const queryTerms = normalizeSearchText(query).trim().split(/\s+/).filter(Boolean);
         let visible = 0;
         articleCards.forEach(card => {
           const cat = card.getAttribute('data-category') || '';
-          const matches = tag === 'all' || cat.split(/\s+/).includes(tag);
-          card.style.display = matches ? 'flex' : 'none';
+          const matchesTopic = tag === 'all' || cat.split(/\s+/).includes(tag);
+          const searchableText = normalizeSearchText(`${card.textContent || ''} ${cat}`);
+          const matchesQuery = queryTerms.every(term => searchableText.includes(term));
+          const matches = matchesTopic && matchesQuery;
+          card.hidden = !matches;
           if (matches) visible += 1;
         });
 
@@ -998,7 +1013,13 @@
         chip.addEventListener('click', () => applyTopicFilter(chip.getAttribute('data-tag')));
       });
 
-      filterResetBtn?.addEventListener('click', () => applyTopicFilter('all'));
+      librarySearch?.addEventListener('input', () => applyTopicFilter());
+
+      filterResetBtn?.addEventListener('click', () => {
+        if (librarySearch) librarySearch.value = '';
+        applyTopicFilter('all', '');
+        librarySearch?.focus();
+      });
 
       // 5. Tafsir Triggers
       const tafsirDialog = document.getElementById('tafsir-dialog');

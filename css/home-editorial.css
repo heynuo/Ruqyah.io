@@ -481,6 +481,12 @@
   }
 }
 
+@media (max-width: 639px) {
+  main > section:first-of-type > div > div:nth-child(2) {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-hero__feature .hero-video-facade__button {
     transition: none;
@@ -500,5 +506,158 @@
   .home-hero__feature {
     background: Canvas;
     box-shadow: none;
+  }
+}
+
+/* Keep the homepage's signature quiet: emerald ink, restrained brass, and a
+   single reading surface instead of a second animated focal point. */
+.reflection-quote {
+  min-height: 0;
+  padding-block: 1.15rem;
+  border-color: rgb(var(--color-primary) / 0.17);
+  background: linear-gradient(110deg, rgb(var(--color-primary) / 0.055), rgb(var(--color-surface)) 60%, rgb(var(--color-tertiary) / 0.055));
+}
+
+.reflection-quote::after {
+  display: none;
+}
+
+.reflection-quote__line,
+.reflection-quote__line.not-italic {
+  color: rgb(var(--color-on-surface));
+  text-shadow: none;
+  animation: none;
+}
+
+.reflection-quote .reflection-quote__line.not-italic {
+  color: rgb(var(--color-primary));
+}
+
+.reflection-star,
+.reflection-starry-rain {
+  display: none;
+}
+
+.home-hero__feature > div:first-child > .flex.items-center.justify-between > div:first-child > span:last-child {
+  letter-spacing: 0.035em;
+  text-transform: none;
+}
+
+@media (max-width: 639px) {
+  .home-asma-strip__inner {
+    min-height: auto;
+  }
+
+  .home-hero__grid {
+    row-gap: 1.5rem;
+  }
+
+  .home-hero__copy {
+    padding-block: 0;
+  }
+
+  .home-hero {
+    padding-block: 1.25rem;
+  }
+
+  .home-hero__copy h1 {
+    margin-bottom: 0.85rem;
+  }
+
+  .home-hero__copy > div > p:nth-of-type(2) {
+    margin-bottom: 1rem;
+  }
+
+  .home-hero__copy > div > div.flex.flex-wrap.items-center {
+    margin-bottom: 1rem;
+  }
+
+  .home-hero__feature > div:first-child > [class~="xl:flex-row"] {
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .home-hero__feature section[aria-labelledby="hadith-qudsi-title"] .home-hadith-preview,
+  .home-hero__feature section[aria-labelledby="hadith-qudsi-title"] > a:last-child {
+    display: none;
+  }
+
+  .home-hero__feature section[aria-labelledby="hadith-qudsi-title"] {
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-asma-strip__track {
+    animation: none;
+    transform: none;
+  }
+
+  .home-asma-strip__set--duplicate {
+    display: none;
+  }
+}
+
+.home-hero__copy,
+.home-hero__feature {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .home-hero__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-hero__copy,
+  .home-hero__feature {
+    grid-column: auto;
+  }
+}
+
+/* Let the headline lead, while keeping the archive's color and actions quiet. */
+.home-hero__eyebrow {
+  gap: 0.55rem;
+  margin-bottom: 1.15rem;
+  font-family: var(--font-body-article, inherit);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  text-transform: none;
+}
+
+.home-hero__eyebrow::before {
+  width: 1rem;
+  height: 2px;
+  border-radius: 999px;
+}
+
+.home-hero__copy h1 {
+  max-width: 100%;
+  font-size: clamp(2.75rem, 4vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+
+.home-hero__copy > div > .flex.flex-wrap.items-center a {
+  min-height: 3rem;
+  border-radius: 0.65rem;
+}
+
+.home-hero__feature {
+  border-color: rgb(var(--color-primary) / 0.18);
+  background:
+    linear-gradient(145deg, rgb(var(--color-surface)) 0%, rgb(var(--color-surface-container-low) / 0.48) 100%);
+}
+
+@media (max-width: 639px) {
+  .home-hero__copy h1 {
+    max-width: 12ch;
+    font-size: clamp(2.55rem, 11vw, 3.2rem);
+  }
+}
+
+@media (forced-colors: active) {
+  .home-hero__feature {
+    background: Canvas;
   }
 }
