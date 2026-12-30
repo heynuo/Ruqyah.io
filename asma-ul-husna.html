@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0F766E">
+  <meta name="theme-color" content="#0B302A">
   <meta name="description" content="Explore the 99 Names of Allah with Arabic, transliteration, and concise English meanings in a calm, searchable guide.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://heynuo.github.io/Ruqyah.io/asma-ul-husna.html">
@@ -15,12 +15,12 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230F766E'/%3E%3Ctext x='50' y='66' text-anchor='middle' font-size='54' fill='white'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/tailwind.generated.css">
   <link rel="stylesheet" href="css/shared-layout.min.css">
-  <link rel="stylesheet" href="css/asma-ul-husna.css">
+  <link rel="stylesheet" href="css/asma-ul-husna.css?v=2026-12-30-rgb-6">
   <link rel="stylesheet" href="css/rgb-header-strip.css">
   <link rel="preload" href="assets/fonts/amiri-normal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <script defer src="js/shared-layout.min.js"></script>
   <script defer src="js/data/asma-ul-husna-data.js"></script>
-  <script defer src="js/asma-ul-husna.js"></script>
+  <script defer src="js/asma-ul-husna.js?v=2026-12-30-rgb-3"></script>
 </head>
 <body class="asma-page bg-bg-canvas text-on-surface antialiased min-h-screen flex flex-col">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded">Skip to main content</a>
@@ -31,7 +31,7 @@
           <h1 id="page-title">The 99 Names<br><span>of Allah</span></h1>
           <p class="asma-intro">Read each Beautiful Name in Arabic, learn its transliteration and meaning, and take a moment to reflect.</p>
           <a class="asma-primary-link" href="#names-list">
-            <span>Browse the names</span>
+            <span>Explore the Names</span>
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 3.5v12m0 0-4.5-4.5M10 15.5l4.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           </a>
         </div>
@@ -43,11 +43,13 @@
       </div>
     </section>
 
+    <div class="asma-rgb-strip" id="asma-rgb-strip" aria-hidden="true"></div>
+
     <section class="wordmark-section" aria-label="A moving preview of the Beautiful Names">
       <div class="wordmark-viewport">
         <div class="wordmark-track" id="name-wordmarks" aria-hidden="true"></div>
       </div>
-      <button class="wordmark-motion-toggle" id="wordmark-motion-toggle" type="button" aria-label="Pause the moving names" aria-controls="name-wordmarks" title="Pause the moving names">
+      <button class="wordmark-motion-toggle" id="wordmark-motion-toggle" type="button" aria-label="Pause names and RGB light" aria-pressed="false" aria-controls="name-wordmarks asma-rgb-strip" title="Pause names and RGB light">
         <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
           <path class="motion-pause" d="M7 5.5v9m6-9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
           <path class="motion-play" d="m7.5 5.5 7 4.5-7 4.5z" fill="currentColor"></path>
@@ -58,23 +60,34 @@
     <section class="asma-catalog" id="names-list" aria-labelledby="catalog-title">
       <div class="catalog-heading">
         <div>
-          <h2 id="catalog-title">The Beautiful Names</h2>
-          <p class="catalog-note">Search by name or meaning. English wording is concise; translations may vary by source.</p>
+          <h2 id="catalog-title">Explore the Names</h2>
+          <p class="catalog-note">Search in English or Arabic, then save Names you want to return to. English meanings can vary between sources.</p>
         </div>
-        <div class="name-search">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-          <label class="sr-only" for="name-search">Search by name or meaning</label>
-          <input id="name-search" name="name-search" type="search" placeholder="Search names or meanings…" autocomplete="off" inputmode="search" aria-controls="names-grid">
-          <button class="name-search__clear" id="name-search-clear" type="button" aria-label="Clear search" hidden>
-            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
-          </button>
-          <kbd>/</kbd>
+        <div class="catalog-actions">
+          <div class="name-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            <label class="sr-only" for="name-search">Search by name or meaning</label>
+            <input id="name-search" name="name-search" type="search" placeholder="Search names or meanings…" autocomplete="off" inputmode="search" aria-controls="names-grid">
+            <button class="name-search__clear" id="name-search-clear" type="button" aria-label="Clear search" hidden>
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+            </button>
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+          <div class="name-views" role="group" aria-label="Choose which names to show">
+            <button class="name-view is-active" id="show-all-names" type="button" aria-pressed="true">
+              All <span>99</span>
+            </button>
+            <button class="name-view" id="show-saved-names" type="button" aria-pressed="false">
+              Saved <span id="saved-names-count">0</span>
+            </button>
+          </div>
         </div>
       </div>
-      <p class="results-count" id="results-count" aria-live="polite">Showing all 99 Names</p>
+      <p class="results-count" id="results-count" role="status" aria-live="polite" aria-atomic="true">Showing all 99 Names</p>
+      <p class="sr-only" id="saved-names-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
       <div class="names-grid" id="names-grid"></div>
-      <div class="no-results" id="no-results" hidden>
-        <p>No names match that search.</p>
+      <div class="no-results" id="no-results" role="status" hidden>
+        <p id="no-results-message">No names match that search.</p>
         <button type="button" id="name-search-reset">Clear the search and show all names</button>
       </div>
     </section>
