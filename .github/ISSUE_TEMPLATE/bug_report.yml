@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a broken page, control, or media experience.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: Please do not include passwords, private data, or security vulnerability details in a public issue.
+  - type: input
+    id: page
+    attributes:
+      label: Page or URL
+      description: Where did the problem occur?
+      placeholder: https://heynuo.github.io/Ruqyah.io/
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include the steps to reproduce and what you expected to happen.
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        Expected:
+        Actual:
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      description: Include versions if known.
+      placeholder: Firefox on Windows 11
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or additional details
+      description: Redact email addresses, account details, and other personal information before sharing.
+    validations:
+      required: false

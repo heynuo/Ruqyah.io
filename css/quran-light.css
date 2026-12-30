@@ -1,0 +1,710 @@
+/* ==========================================================================
+   Ruqyah — Qur'an is a Light from Allah (Surah An-Nisa 4:174)
+   Sacred Luminous Glow Styling & Performance-Optimized Compositor Animations
+   ========================================================================== */
+
+.quran-light-card {
+  position: relative;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Ambient Radial Glow Container */
+.quran-light-title-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  isolation: isolate;
+  max-width: 100%;
+}
+
+.quran-light-title-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -35% -20%;
+  background: radial-gradient(
+    ellipse at 30% 50%,
+    rgba(245, 190, 70, 0.18) 0%,
+    rgba(45, 212, 191, 0.12) 42%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(14px);
+  border-radius: 50%;
+  transform: translateZ(0);
+  will-change: transform, opacity;
+  animation: quran-ambient-breathe 4.5s ease-in-out infinite alternate;
+}
+
+/* Heading Base & Luminous Text Glow */
+#quran-light-title,
+.quran-light-title {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  color: #004d47;
+  letter-spacing: -0.02em;
+  text-shadow:
+    0 0 12px rgba(245, 158, 11, 0.36),
+    0 0 26px rgba(0, 92, 85, 0.26),
+    0 0 44px rgba(245, 158, 11, 0.16);
+  transform: translateZ(0);
+  animation: quran-title-glow 4.5s ease-in-out infinite alternate;
+  transition: text-shadow 0.3s ease, color 0.3s ease;
+}
+
+/* Luminous Accent Word: "light" (نور) */
+.quran-light-glow-word {
+  position: relative;
+  display: inline;
+  font-weight: 800;
+  color: #b45309;
+  text-shadow:
+    0 0 8px rgba(245, 158, 11, 0.6),
+    0 0 20px rgba(245, 158, 11, 0.42);
+  transform: translateZ(0);
+  animation: quran-word-shimmer 4.5s ease-in-out infinite alternate;
+}
+
+/* Tapered Light Beam Underline (Uses GPU Compositor scaleX for 60fps) */
+.quran-light-beam {
+  width: clamp(75px, 32%, 120px);
+  height: 3px;
+  margin-top: 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f59e0b 0%, #0d9488 65%, transparent 100%);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.55), 0 0 18px rgba(13, 148, 136, 0.35);
+  transform-origin: left center;
+  transform: translateZ(0);
+  will-change: transform, opacity;
+  animation: quran-beam-pulse 4.5s ease-in-out infinite alternate;
+}
+
+/* Light Icon Lantern Pulse */
+.quran-light-icon {
+  color: #d97706 !important;
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.55));
+  transform-origin: center center;
+  transform: translateZ(0);
+  will-change: transform;
+  animation: quran-icon-pulse 3s ease-in-out infinite alternate;
+}
+
+/* Muted ambient footage behind the end-page reflection copy. */
+.end-video-copy-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.end-video-background {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  filter: saturate(0.72) brightness(0.9);
+  pointer-events: none;
+}
+
+.end-video-overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgb(var(--color-surface-container-lowest) / 0.88) 0%,
+    rgb(var(--color-surface-container-lowest) / 0.82) 52%,
+    rgb(var(--color-surface-container-lowest) / 0.76) 100%
+  );
+  pointer-events: none;
+}
+
+.end-video-copy-content {
+  position: relative;
+  z-index: 2;
+  min-height: 100%;
+}
+
+/* Full-bleed closing reflection, styled to match the cinematic sanctuary on Home. */
+.end-bye-bye {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: -50vw;
+  min-height: clamp(280px, 26vw, 340px);
+  overflow: hidden;
+  isolation: isolate;
+  scroll-margin-top: 6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  background: #030807;
+}
+
+.end-bye-bye-video {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(1.32) saturate(1.1) contrast(1.04);
+  pointer-events: none;
+}
+
+.end-bye-bye-scrim {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(3, 8, 7, 0.04) 0%, rgba(3, 8, 7, 0.18) 55%, rgba(3, 8, 7, 0.5) 100%),
+    radial-gradient(ellipse 78% 78% at 50% 46%, rgba(3, 8, 7, 0.01) 0%, rgba(3, 8, 7, 0.28) 100%);
+  pointer-events: none;
+}
+
+.end-bye-bye-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: inherit;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3rem) 1rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
+}
+
+.end-bye-bye-kicker {
+  color: rgba(255, 255, 255, 0.68);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.75);
+}
+
+.end-bye-bye-arabic {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-family: 'Amiri', Georgia, serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  line-height: 1.4;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.8);
+}
+
+.end-bye-bye-title {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-family: 'Amiri', Georgia, serif;
+  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.1;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.72);
+}
+
+.end-bye-bye-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 1.1rem;
+}
+
+.end-bye-bye-divider span:first-child,
+.end-bye-bye-divider span:last-child {
+  width: 2.4rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.56));
+}
+
+.end-bye-bye-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+.end-bye-bye-copy {
+  max-width: 42rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: clamp(0.875rem, 1.4vw, 1rem);
+  line-height: 1.65;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
+}
+
+.end-bye-bye-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.end-bye-bye-secondary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.end-bye-bye-secondary:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.26);
+  border-color: rgba(255, 255, 255, 0.76);
+}
+
+.end-bye-bye-secondary:focus-visible {
+  outline: 2px solid #fff1c9;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .end-bye-bye-content {
+    padding: 3.5rem 1rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .end-video-background {
+    display: none;
+  }
+
+  .end-bye-bye-video {
+    display: none;
+  }
+
+  .end-bye-bye-secondary {
+    transition: none;
+  }
+}
+
+
+
+/* ==========================================================================
+   Compositor-Friendly Keyframe Animations
+   ========================================================================== */
+/* Keep the halo static and pulse opacity instead. Animating text-shadow
+   repaints the glyphs (and their blur) on every frame; opacity stays on the
+   compositor and looks the same at this scale. */
+@keyframes quran-title-glow {
+  0% { opacity: 0.94; }
+  100% { opacity: 1; }
+}
+
+@keyframes quran-word-shimmer {
+  0% { opacity: 0.92; }
+  100% { opacity: 1; }
+}
+
+@keyframes quran-ambient-breathe {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.96) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.04) translateZ(0);
+  }
+}
+
+/* Uses transform: scaleX to prevent layout reflows on the main thread */
+@keyframes quran-beam-pulse {
+  0% {
+    opacity: 0.75;
+    transform: scaleX(0.85) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1.15) translateZ(0);
+  }
+}
+
+@keyframes quran-icon-pulse {
+  0% {
+    transform: scale(1) rotate(0deg) translateZ(0);
+  }
+  100% {
+    transform: scale(1.08) rotate(8deg) translateZ(0);
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  #quran-light-title,
+  .quran-light-title,
+  .quran-light-title-wrap::before,
+  .quran-light-glow-word,
+  .quran-light-beam,
+  .quran-light-icon {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+/* ==========================================================================
+   Light / Darkness study gateway (quran.html)
+   A white lamplit card that introduces the six-part Noor study.
+   ========================================================================== */
+
+.noor-gateway {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(15, 118, 110, 0.16);
+  border-radius: clamp(1.25rem, 2.5vw, 2rem);
+  background:
+    radial-gradient(ellipse 75% 65% at 50% -12%, rgba(240, 180, 41, 0.18), transparent 62%),
+    radial-gradient(ellipse 65% 70% at 100% 110%, rgba(15, 118, 110, 0.1), transparent 66%),
+    #fffdf8;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 26px 64px -34px rgba(5, 46, 43, 0.48),
+    0 8px 24px -18px rgba(15, 118, 110, 0.24);
+}
+
+.noor-gateway::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #0f766e 0%, #f0b429 55%, #c2410c 100%);
+}
+
+.noor-gateway-glow {
+  position: absolute;
+  z-index: 0;
+  top: -34%;
+  left: 50%;
+  width: min(42rem, 92%);
+  aspect-ratio: 2 / 1;
+  transform: translateX(-50%) translateZ(0);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(240, 180, 41, 0.26) 0%, rgba(15, 118, 110, 0.15) 48%, transparent 72%);
+  filter: blur(20px);
+  pointer-events: none;
+  animation: noor-gateway-breathe 6s ease-in-out infinite alternate;
+}
+
+.noor-gateway-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.65fr);
+  gap: clamp(1.5rem, 4vw, 3.25rem);
+  align-items: center;
+  padding: clamp(1.5rem, 4.5vw, 3.5rem);
+}
+
+.noor-gateway-copy {
+  min-width: 0;
+}
+
+.noor-gateway-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.9rem;
+  color: #9a6a12;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.noor-gateway-kicker .material-symbols-outlined {
+  color: #d97706;
+  font-size: 20px;
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.55));
+  animation: noor-gateway-icon 3.2s ease-in-out infinite alternate;
+}
+
+.noor-gateway-title {
+  max-width: 17ch;
+  margin: 0;
+  color: #123c38;
+  font-size: clamp(1.85rem, 4.6vw, 3.55rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.noor-gateway-light {
+  color: #0f766e;
+  text-shadow: 0 0 22px rgba(15, 118, 110, 0.24);
+}
+
+.noor-gateway-dark {
+  color: #c2410c;
+  text-shadow: 0 0 22px rgba(194, 65, 12, 0.22);
+}
+
+.noor-gateway-beam {
+  width: min(240px, 46%);
+  height: 4px;
+  margin: 1rem 0 1.15rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0f766e 0%, #f0b429 55%, #c2410c 100%);
+  box-shadow:
+    0 0 10px rgba(240, 180, 41, 0.5),
+    0 0 20px rgba(15, 118, 110, 0.28);
+  transform-origin: left center;
+  animation: noor-gateway-beam 5s ease-in-out infinite alternate;
+}
+
+.noor-gateway-lead {
+  max-width: 48rem;
+  margin: 0;
+  color: #4f625e;
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  line-height: 1.72;
+}
+
+.noor-gateway-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.85rem;
+  margin: 1.1rem 0 1.35rem;
+  color: #5a6d68;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.noor-gateway-meta span:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.85rem;
+  color: #b7791f;
+}
+
+.noor-gateway-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.35rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #005c55;
+  color: #ffffff;
+  box-shadow: 0 14px 28px -14px rgba(0, 92, 85, 0.65);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.noor-gateway-cta .material-symbols-outlined {
+  font-size: 19px;
+  transition: transform 0.2s ease;
+}
+
+.noor-gateway-cta:hover {
+  background: #0f766e;
+  box-shadow: 0 18px 34px -14px rgba(0, 92, 85, 0.7);
+  transform: translateY(-1px);
+}
+
+.noor-gateway-cta:hover .material-symbols-outlined {
+  transform: translateX(3px);
+}
+
+.noor-gateway-cta:focus-visible {
+  outline: 3px solid rgba(240, 180, 41, 0.6);
+  outline-offset: 3px;
+}
+
+.noor-gateway-index {
+  position: relative;
+  padding: 1.1rem;
+  border: 1px solid rgba(15, 118, 110, 0.14);
+  border-radius: 1.25rem;
+  background: rgba(15, 118, 110, 0.045);
+}
+
+.noor-gateway-index-label {
+  margin: 0 0 0.55rem;
+  padding: 0 0.55rem;
+  color: #9a6a12;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.noor-gateway-index a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.5rem 0.55rem;
+  border-radius: 0.7rem;
+  color: #4f625e;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.noor-gateway-index a + a {
+  border-top: 1px solid rgba(18, 60, 56, 0.08);
+}
+
+.noor-gateway-index a span:first-child {
+  flex: none;
+  color: #9a6a12;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+}
+
+.noor-gateway-index a .material-symbols-outlined {
+  flex: none;
+  margin-left: auto;
+  color: #8a9a96;
+  font-size: 17px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.noor-gateway-index a:hover {
+  background: rgba(15, 118, 110, 0.09);
+  color: #005c55;
+}
+
+.noor-gateway-index a:hover .material-symbols-outlined {
+  color: #0f766e;
+  transform: translateX(2px);
+}
+
+.noor-gateway-index a:focus-visible {
+  outline: 2px solid rgba(240, 180, 41, 0.7);
+  outline-offset: 2px;
+}
+
+@keyframes noor-gateway-breathe {
+  0% {
+    opacity: 0.62;
+    transform: translateX(-50%) scale(0.96) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.04) translateZ(0);
+  }
+}
+
+@keyframes noor-gateway-beam {
+  0% {
+    opacity: 0.78;
+    transform: scaleX(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1.06);
+  }
+}
+
+@keyframes noor-gateway-icon {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    transform: scale(1.08) rotate(8deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .noor-gateway-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .noor-gateway-title {
+    max-width: 20ch;
+  }
+
+  .noor-gateway-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.15rem 0.5rem;
+  }
+
+  .noor-gateway-index-label {
+    grid-column: 1 / -1;
+  }
+
+  .noor-gateway-index a + a {
+    border-top: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .noor-gateway-grid {
+    padding: 1.35rem;
+  }
+
+  .noor-gateway-index {
+    grid-template-columns: 1fr;
+  }
+
+  .noor-gateway-index a + a {
+    border-top: 1px solid rgba(18, 60, 56, 0.08);
+  }
+
+  .noor-gateway-cta {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noor-gateway-glow,
+  .noor-gateway-beam,
+  .noor-gateway-kicker .material-symbols-outlined {
+    animation: none !important;
+  }
+
+  .noor-gateway-cta,
+  .noor-gateway-cta .material-symbols-outlined,
+  .noor-gateway-index a,
+  .noor-gateway-index a .material-symbols-outlined {
+    transition: none !important;
+  }
+
+  .noor-gateway-cta:hover,
+  .noor-gateway-index a:hover .material-symbols-outlined {
+    transform: none;
+  }
+}

@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="shell-type" content="web_standard">
+  <meta name="theme-color" content="#0F766E">
+  <meta name="color-scheme" content="light">
+  <meta name="heynuo-build" content="2026-12-14-css-polish-5">
+
+  <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
+  <script>
+    (function () {
+      try {
+        var theme = 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <meta name="robots" content="index, follow">
+  <title>The End (Al-Akhirah) — Ruqyah | The Ultimate Return &amp; Conclusion</title>
+  <meta name="description" content="Contemplations on the Ultimate Destination (Al-Akhirah), the beautiful end (Husn al-Khatimah), and final prayers of gratitude in the Noble Qur'an.">
+  <meta name="keywords" content="Al-Akhirah, The End, Final Destination, Surah An-Najm, Surah Al-Fajr, Husn al-Khatimah, Ruqyah, Islamic reflections, Dar us-Salam">
+  <meta name="author" content="Zahiruddin (Ruqyah)">
+  <link rel="canonical" href="https://heynuo.github.io/Ruqyah.io/end.html">
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title" content="The End (Al-Akhirah) — Ruqyah">
+  <meta property="og:description" content="Contemplations on the Ultimate Destination (Al-Akhirah), the journey's conclusion, and final prayers of gratitude in the Noble Qur'an.">
+  <meta property="og:image" content="https://heynuo.github.io/Ruqyah.io/assets/banners/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Ruqyah — Scholastic Archive &amp; Systems Laboratory">
+  <meta property="og:url" content="https://heynuo.github.io/Ruqyah.io/end.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ruqyah">
+
+  <!-- Twitter Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The End (Al-Akhirah) — Ruqyah">
+  <meta name="twitter:description" content="Contemplations on the Ultimate Destination (Al-Akhirah), the journey's conclusion, and final prayers of gratitude.">
+  <meta name="twitter:image" content="https://heynuo.github.io/Ruqyah.io/assets/banners/og-banner.jpg">
+  <meta name="twitter:image:alt" content="Ruqyah — Scholastic Archive &amp; Systems Laboratory">
+
+  <!-- Icons & Feeds -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='20'%20fill='%230F766E'/%3E%3Cpath%20d='M25%2025h50v50H25z'%20fill='none'%20stroke='%239cf2e8'%20stroke-width='4'/%3E%3Ccircle%20cx='50'%20cy='50'%20r='14'%20fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+  <link rel="alternate" type="application/rss+xml" title="Ruqyah RSS Feed" href="rss.xml">
+
+  <!-- Fonts & Material Symbols -->
+  <link rel="preload" href="assets/fonts/material-symbols-outlined-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev" crossorigin>
+  <link rel="dns-prefetch" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev">
+  <!-- Shared Design System Tokens (Light) -->
+  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-14-css-polish-5">
+  <link rel="stylesheet" href="css/tailwind.generated.css?v=2026-12-14-css-polish-5">
+  <link rel="stylesheet" href="css/quran-light.css?v=2026-12-14-css-polish-5">
+  <link rel="stylesheet" href="css/animated-heart.css?v=2026-11-15-bg-1">
+  <style>
+    /* Arabic is a connected script; keep contextual joins intact anywhere the
+       sacred type appears on this page. */
+    .font-arabic-sacred {
+      font-variant-ligatures: common-ligatures contextual;
+      font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1;
+    }
+
+    .final-frame {
+      --final-rgb-spectrum: linear-gradient(
+        90deg,
+        #ff3b64 0%,
+        #ff6b3d 8%,
+        #ff9f2e 16%,
+        #f6d54a 27%,
+        #8fdc6a 38%,
+        #35c77b 48%,
+        #20b8d5 59%,
+        #3975e8 70%,
+        #7a63e8 79%,
+        #b45ad8 88%,
+        #ec4b9b 94%,
+        #ff3b64 100%
+      );
+      position: relative;
+      left: 50%;
+      width: 100vw;
+      max-width: 100vw;
+      margin-left: -50vw;
+      overflow-x: clip;
+    }
+
+    .final-edge {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 5;
+      display: block;
+      pointer-events: none;
+    }
+
+    .final-edge--top {
+      top: 0;
+    }
+
+    .final-edge--bottom {
+      bottom: 0;
+    }
+
+    .final-edge::before,
+    .final-edge::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background-image: var(--final-rgb-spectrum);
+      background-size: 200% 100%;
+      animation: final-edge-flow 8s linear infinite;
+    }
+
+    .final-edge::before {
+      z-index: 1;
+    }
+
+    .final-edge::after {
+      z-index: 0;
+      filter: blur(18px);
+      opacity: 0.85;
+      transform: scaleY(8);
+      animation:
+        final-edge-flow 8s linear infinite,
+        final-edge-breathe 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes final-edge-flow {
+      to {
+        background-position: 200% 0;
+      }
+    }
+
+    @keyframes final-edge-breathe {
+      from { opacity: 0.75; }
+      to { opacity: 1; }
+    }
+
+    #final-video {
+      min-height: clamp(360px, 30vw, 460px);
+    }
+
+    #final-video .end-bye-bye-content {
+      gap: clamp(1rem, 2vw, 1.4rem);
+      padding-block: clamp(3rem, 6vw, 4.5rem);
+      padding-inline: clamp(1.25rem, 5vw, 2rem);
+    }
+
+    #final-video .end-bye-bye-arabic {
+      font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+    }
+
+    /* ------------------------------------------------------------------
+       Closing film stages
+       Both full-bleed moments play bright, clear footage. A soft centre
+       vignette protects the overlay copy while the edges of the frame
+       stay open and readable as film.
+       ------------------------------------------------------------------ */
+    #end-bye-bye {
+      min-height: clamp(320px, 30vw, 420px);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    #end-bye-bye .end-bye-bye-content {
+      gap: clamp(0.85rem, 1.6vw, 1.15rem);
+      padding-block: clamp(2.9rem, 5.6vw, 4rem);
+      padding-inline: clamp(1.25rem, 5vw, 2rem);
+    }
+
+    #end-bye-bye .end-bye-bye-arabic {
+      font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+    }
+
+    #end-bye-bye .end-bye-bye-video {
+      opacity: 1;
+      filter: brightness(1.24) saturate(1.05) contrast(1.02);
+      transform: none;
+    }
+
+    #end-bye-bye .end-bye-bye-scrim,
+    #final-video .end-bye-bye-scrim {
+      background: linear-gradient(180deg, rgba(3, 8, 7, 0.2) 0%, rgba(3, 8, 7, 0.02) 45%, rgba(3, 8, 7, 0.26) 100%);
+    }
+
+    /* Keep the centre of the film completely clear; copy legibility comes from
+       the text-shadows and the light top/bottom scrim only. */
+
+    /* Shared legibility treatment for the copy over moving footage. */
+    #end-bye-bye .end-bye-bye-arabic,
+    #final-video .end-bye-bye-arabic {
+      color: rgba(255, 255, 255, 0.96);
+      text-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.82),
+        0 8px 26px rgba(0, 0, 0, 0.62);
+    }
+
+    #end-bye-bye .end-bye-bye-kicker,
+    #final-video .end-bye-bye-kicker {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.82),
+        0 4px 14px rgba(0, 0, 0, 0.66);
+    }
+
+    #end-bye-bye .end-bye-bye-title,
+    #final-video .end-bye-bye-title {
+      color: #ffffff;
+      text-wrap: balance;
+      text-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.82),
+        0 6px 22px rgba(0, 0, 0, 0.66),
+        0 24px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    #end-bye-bye .end-bye-bye-divider,
+    #final-video .end-bye-bye-divider {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    #end-bye-bye .end-bye-bye-copy,
+    #final-video .end-bye-bye-copy {
+      color: rgba(255, 255, 255, 0.95);
+      text-wrap: pretty;
+      text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.86),
+        0 6px 20px rgba(0, 0, 0, 0.66);
+    }
+
+    .disco-page-backdrop {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .disco-page-backdrop::before,
+    .disco-page-backdrop::after {
+      position: absolute;
+      inset: -18%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .disco-page-backdrop::before {
+      background:
+        radial-gradient(ellipse at 8% 20%, rgba(255, 44, 132, .22), transparent 24%),
+        radial-gradient(ellipse at 31% 68%, rgba(42, 133, 255, .18), transparent 27%),
+        radial-gradient(ellipse at 56% 22%, rgba(133, 62, 255, .17), transparent 25%),
+        radial-gradient(ellipse at 79% 74%, rgba(255, 138, 44, .16), transparent 24%),
+        radial-gradient(ellipse at 94% 24%, rgba(37, 209, 184, .17), transparent 22%);
+      filter: blur(58px);
+      opacity: .62;
+      transform: translate3d(-2%, 0, 0);
+      animation: end-disco-drift 30s ease-in-out infinite alternate;
+    }
+
+    .disco-page-backdrop::after {
+      background:
+        linear-gradient(112deg, transparent 8%, rgba(255, 47, 133, .08) 25%, transparent 38%),
+        linear-gradient(76deg, transparent 33%, rgba(47, 121, 255, .08) 48%, transparent 61%),
+        linear-gradient(118deg, transparent 57%, rgba(123, 69, 255, .09) 73%, transparent 88%);
+      filter: blur(72px);
+      opacity: .58;
+      mix-blend-mode: multiply;
+      animation: end-disco-hue 36s linear infinite;
+    }
+
+    #main-content {
+      position: relative;
+      z-index: 1;
+      isolation: isolate;
+      padding-bottom: 0;
+      background-color: transparent;
+    }
+
+    /* Keep the ambient reflection film visible without weakening the copy contrast. */
+    #end-video .end-video-background {
+      opacity: 0.84;
+      filter: saturate(0.92) brightness(1.06) contrast(1.02);
+    }
+
+    #end-video .end-video-overlay {
+      background: linear-gradient(
+        120deg,
+        rgb(var(--color-surface-container-lowest) / 0.86) 0%,
+        rgb(var(--color-surface-container-lowest) / 0.78) 52%,
+        rgb(var(--color-surface-container-lowest) / 0.7) 100%
+      );
+    }
+
+    #main-content :is(a, button):focus-visible:not(.end-bye-bye-secondary) {
+      outline: 2px solid rgb(var(--color-primary));
+      outline-offset: 2px;
+    }
+
+    #end-video,
+    #end-bye-bye,
+    #core-pillars,
+    #serene-soul,
+    #noble-conclusion,
+    #altare-remix,
+    #final-video {
+      scroll-margin-top: calc(5rem + env(safe-area-inset-top, 0px));
+    }
+
+    @keyframes end-disco-drift {
+      from { transform: translate3d(-2%, -1%, 0) scale(1); }
+      to { transform: translate3d(2%, 1%, 0) scale(1.06); }
+    }
+
+    @keyframes end-disco-hue {
+      to { filter: blur(72px) hue-rotate(70deg); }
+    }
+
+    #final-video .end-bye-bye-video-pair {
+      display: block;
+      inset: 0;
+      width: 100%;
+      max-width: none;
+      aspect-ratio: auto;
+      transform: none;
+      background: #030807;
+      border-radius: 0;
+    }
+
+    #final-video .end-bye-bye-video-pair .end-bye-bye-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+      filter: brightness(1.45) saturate(1.06) contrast(1.02);
+      transform: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 250ms ease;
+    }
+
+    #final-video .end-bye-bye-video-pair .end-bye-bye-video.is-active {
+      opacity: 0.94;
+      visibility: visible;
+    }
+
+    #end-bye-bye .end-bye-bye-secondary,
+    #final-video .end-bye-bye-secondary {
+      background: rgba(4, 13, 12, 0.56);
+      border-color: rgba(255, 255, 255, 0.62);
+      color: #ffffff;
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    #end-bye-bye .end-bye-bye-secondary:hover,
+    #final-video .end-bye-bye-secondary:hover {
+      transform: translateY(-1px);
+      background: rgba(10, 28, 25, 0.7);
+      border-color: rgba(255, 255, 255, 0.9);
+    }
+
+    #end-bye-bye .end-bye-bye-secondary:active,
+    #final-video .end-bye-bye-secondary:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    #final-video .end-bye-bye-secondary:hover {
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        0 12px 34px rgba(0, 0, 0, 0.4),
+        0 0 22px rgba(122, 77, 255, 0.35),
+        0 0 36px rgba(31, 182, 255, 0.18);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .final-edge::before,
+      .final-edge::after,
+      .disco-page-backdrop::before,
+      .disco-page-backdrop::after {
+        animation: none;
+      }
+
+      #final-video .end-bye-bye-video-pair .end-bye-bye-video {
+        transition: none;
+      }
+
+      #end-bye-bye,
+      #final-video {
+        background:
+          radial-gradient(ellipse 70% 90% at 50% 24%, rgba(15, 118, 110, 0.2), transparent 70%),
+          #030807;
+      }
+    }
+  </style>
+  <script defer src="js/shared-layout.min.js?v=2026-12-14-css-polish-5"></script>
+<script defer src="js/r2-config.js"></script>
+  <script defer src="js/r2-media.js?v=2026-12-14-css-polish-5"></script>
+  <link rel="stylesheet" href="css/rgb-header-strip.css">
+</head>
+
+<body class="bg-bg-canvas font-body-article text-on-surface antialiased min-h-screen flex flex-col pb-32 transition-colors duration-200">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-on-primary focus:rounded-md focus:shadow-lg focus:outline-none">Skip to main content</a>
+
+  <main class="w-full pt-14 bg-background flex-1 pb-12" id="main-content">
+    <div class="disco-page-backdrop" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 pt-6 pb-12 flex flex-col gap-10">
+
+      <!-- Breadcrumbs -->
+      <nav aria-label="Breadcrumbs" class="flex items-center gap-2 font-caption-meta text-xs text-on-surface-variant">
+        <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+        <span class="text-border-strong/50">/</span>
+        <span class="text-on-surface font-semibold" aria-current="page">The End (Al-Akhirah)</span>
+      </nav>
+
+      <nav aria-label="On this page" class="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
+        <span class="font-code-mono text-[10px] uppercase tracking-wider text-on-surface-variant font-semibold pt-1.5">On this page</span>
+        <div class="flex flex-wrap gap-2">
+          <a href="#end-video" class="inline-flex items-center px-3 py-1.5 rounded-full bg-surface-container-low border border-border-subtle font-ui-interactive text-xs text-on-surface-variant hover:border-primary/50 hover:bg-surface-container hover:text-primary transition-colors">Video reflection</a>
+          <a href="#end-bye-bye" class="inline-flex items-center px-3 py-1.5 rounded-full bg-surface-container-low border border-border-subtle font-ui-interactive text-xs text-on-surface-variant hover:border-primary/50 hover:bg-surface-container hover:text-primary transition-colors">END BYE BYE</a>
+          <a href="#core-pillars" class="inline-flex items-center px-3 py-1.5 rounded-full bg-surface-container-low border border-border-subtle font-ui-interactive text-xs text-on-surface-variant hover:border-primary/50 hover:bg-surface-container hover:text-primary transition-colors">Key themes</a>
+          <a href="#serene-soul" class="inline-flex items-center px-3 py-1.5 rounded-full bg-surface-container-low border border-border-subtle font-ui-interactive text-xs text-on-surface-variant hover:border-primary/50 hover:bg-surface-container hover:text-primary transition-colors">The serene soul</a>
+          <a href="#noble-conclusion" class="inline-flex items-center px-3 py-1.5 rounded-full bg-surface-container-low border border-border-subtle font-ui-interactive text-xs text-on-surface-variant hover:border-primary/50 hover:bg-surface-container hover:text-primary transition-colors">Supplication</a>
+          <a href="#altare-remix" class="inline-flex items-center px-3 py-1.5 rounded-full bg-surface-container-low border border-border-subtle font-ui-interactive text-xs text-on-surface-variant hover:border-primary/50 hover:bg-surface-container hover:text-primary transition-colors">Remix &amp; lyrics</a>
+          <a href="#final-video" class="inline-flex items-center px-3 py-1.5 rounded-full bg-surface-container-low border border-border-subtle font-ui-interactive text-xs text-on-surface-variant hover:border-primary/50 hover:bg-surface-container hover:text-primary transition-colors">Thank You, Allah</a>
+        </div>
+      </nav>
+
+      <!-- Hero Section: The Ultimate Return -->
+      <section class="relative overflow-hidden rounded-2xl bg-surface-container-lowest border border-border-subtle shadow-md p-6 sm:p-10 lg:p-12">
+        <!-- Ambient Calligraphy Background Watermark -->
+        <div class="absolute -right-8 -top-10 opacity-[0.035] pointer-events-none select-none text-primary font-arabic-sacred text-[220px] leading-none" aria-hidden="true">
+          الآخرة
+        </div>
+
+        <div class="relative z-10 flex flex-col gap-6 max-w-4xl">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary quran-light-icon" aria-hidden="true">all_inclusive</span>
+            <span class="font-code-mono text-caption-meta px-2.5 py-1 rounded-lg bg-primary-container text-on-primary-container font-semibold">
+              AL-AKHIRAH • THE ULTIMATE RETURN
+            </span>
+          </div>
+
+          <div class="quran-light-title-wrap">
+            <h1 class="font-title-page text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-on-surface quran-light-title">
+              The <span class="quran-light-glow-word">End</span> is but the Beginning
+            </h1>
+            <div class="quran-light-beam" aria-hidden="true"></div>
+          </div>
+
+          <p class="font-body-lead text-base sm:text-lg text-on-surface-variant leading-relaxed">
+            Every seeker journeys through a season of striving, every breath measures an appointed decree, and every soul returns unto the One Who initiated it. In Qur'anic wisdom, the “End” is not oblivion—it is the unveiling of truth, the arrival at eternal tranquility, and the ultimate homecoming to Allah.
+          </p>
+
+          <!-- Calligraphic Ayah Card -->
+          <div class="flex flex-col gap-4 rounded-xl bg-surface-container-low p-6 sm:p-8 border border-border-subtle">
+            <div class="flex items-center justify-between text-xs font-code-mono text-primary font-semibold">
+              <span class="flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">menu_book</span>
+                <span>SURAH AN-NAJM (53:42)</span>
+              </span>
+              <span class="text-on-surface-variant">JUZ 27</span>
+            </div>
+
+            <p class="font-arabic-sacred text-2xl sm:text-3xl text-right leading-loose text-on-surface py-2" dir="rtl" lang="ar">
+              وَأَنَّ إِلَىٰ رَبِّكَ الْمُنتَهَىٰ
+            </p>
+
+            <p class="font-body-article text-base sm:text-lg text-on-surface-variant italic">
+              “And that to your Lord is the final end and ultimate destination.”
+            </p>
+
+            <div class="pt-3 border-t border-border-subtle/60 flex items-center justify-between gap-4 flex-wrap text-xs text-on-surface-variant">
+              <span>Recitation: Al-Hafiz Mishary Alafasy</span>
+              <span class="font-arabic-sacred text-base text-primary" dir="rtl" lang="ar">إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cinematic Visual Reflection: The End (Al-Akhirah) -->
+      <section id="end-video" aria-labelledby="end-video-title" class="rounded-2xl border border-border-subtle bg-surface-container-lowest overflow-hidden shadow-md">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
+          <div class="end-video-copy-panel lg:col-span-6 p-6 sm:p-8 lg:p-10">
+            <!-- Autoplay is intentional: decorative, muted, looping ambient background, hidden from AT -->
+            <!-- [html-validate-disable-next no-autoplay] -->
+            <video class="end-video-background" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+              <source data-media-src="assets/videos/ambient-end-loop.mp4" type="video/mp4">
+            </video>
+            <div class="end-video-overlay" aria-hidden="true"></div>
+            <div class="end-video-copy-content flex flex-col justify-center gap-4">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary quran-light-icon" aria-hidden="true">play_circle</span>
+                <span class="font-code-mono text-caption-meta text-primary font-semibold">CINEMATIC VISUAL REFLECTION</span>
+              </div>
+              <div class="flex items-center gap-3 flex-wrap sm:flex-nowrap">
+                <h2 class="font-heading-section text-2xl sm:text-3xl font-bold text-on-surface tracking-tight" id="end-video-title">
+                  Visualizing the Journey's End
+                </h2>
+                <a href="animated-heart-emoji.html" class="heart-title-link" title="Animated Movie Heart Emoji — View Standalone" aria-label="Animated Movie Heart Emoji">
+                  <span class="heart-glow-mini" aria-hidden="true"></span>
+                  <span class="heart-sparkle-mini one select-none" aria-hidden="true">✦</span>
+                  <span class="heart-sparkle-mini two select-none" aria-hidden="true">✧</span>
+                  <svg class="heart-emoji-inline select-none" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="title-heart-grad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#FF738A" />
+                        <stop offset="55%" stop-color="#F8325F" />
+                        <stop offset="100%" stop-color="#BD174C" />
+                      </linearGradient>
+                      <clipPath id="title-heart-clip">
+                        <path d="M120 216C96 196 21 143 21 84c0-32 23-54 52-54 21 0 37 11 47 28 10-17 26-28 47-28 29 0 52 22 52 54 0 59-75 112-99 132Z" />
+                      </clipPath>
+                    </defs>
+                    <path d="M120 216C96 196 21 143 21 84c0-32 23-54 52-54 21 0 37 11 47 28 10-17 26-28 47-28 29 0 52 22 52 54 0 59-75 112-99 132Z" fill="url(#title-heart-grad)" stroke="#AD1448" stroke-width="3" />
+                    <path d="M42 77c5-20 18-29 34-29" fill="none" stroke="white" stroke-opacity=".55" stroke-width="8" stroke-linecap="round" />
+                    <g clip-path="url(#title-heart-clip)" transform="rotate(-12 120 120)">
+                      <rect x="9" y="110" width="224" height="45" rx="3" fill="#2E2441" />
+                      <rect x="9" y="117" width="224" height="31" fill="#FFF5E8" />
+                      <path d="M52 117v31m45-31v31m45-31v31m45-31v31" stroke="#2E2441" stroke-width="5" />
+                      <path d="M20 122h12m33 0h12m33 0h12m33 0h12m33 0h12M20 143h12m33 0h12m33 0h12m33 0h12m33 0h12" stroke="#2E2441" stroke-width="4" />
+                    </g>
+                    <path d="m120 78 5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1Z" fill="#FFF4C6" />
+                  </svg>
+                </a>
+              </div>
+              <p class="font-body-lead text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                A contemplative visual meditation on the passage of time, the ultimate destination of the soul, and the eternal peace of the Hereafter (<em>Al-Akhirah</em>). Designed for quiet contemplation and reflection.
+              </p>
+              <div class="pt-2 flex items-center gap-4 text-xs font-code-mono text-on-surface-variant flex-wrap">
+                <span class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">videocam</span>
+                  <span>HD 1080p MP4</span>
+                </span>
+                <span>•</span>
+                <span class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">high_quality</span>
+                  <span>Master Visual Edition</span>
+                </span>
+                <span>•</span>
+                <a href="animated-heart-emoji.html" class="inline-flex items-center gap-1 text-primary hover:underline font-semibold" title="View standalone animated movie heart">
+                  <span>Movie Heart</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-6 flex items-center justify-center bg-black p-4 sm:p-6 lg:p-8">
+            <video class="w-full aspect-video rounded-xl bg-black object-contain shadow-lg border border-white/10" controls playsinline preload="metadata" aria-label="Enhanced 1080p visual reflection: The End (Al-Akhirah)">
+              <source data-media-src="assets/videos/enhanced_1080p.mp4" type="video/mp4">
+              Your browser does not support in-page video playback. <a href="assets/videos/enhanced_1080p.mp4" data-media-href="assets/videos/enhanced_1080p.mp4" class="text-primary underline">Download the video</a> instead.
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <section id="end-bye-bye" aria-labelledby="end-bye-bye-title" class="end-bye-bye">
+        <video id="end-bye-bye-video" class="end-bye-bye-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+          <source data-media-src="assets/videos/2026_END.mp4" type="video/mp4">
+        </video>
+        <div class="end-bye-bye-scrim" aria-hidden="true"></div>
+
+        <div class="end-bye-bye-content">
+          <p class="end-bye-bye-arabic" dir="rtl" lang="ar">وَأَنَّ إِلَىٰ رَبِّكَ الْمُنتَهَىٰ</p>
+          <span class="end-bye-bye-kicker">A Moment of Reflection</span>
+          <h2 id="end-bye-bye-title" class="end-bye-bye-title">END BYE BYE</h2>
+          <div class="end-bye-bye-divider" aria-hidden="true"><span></span><span>✦</span><span></span></div>
+          <p class="end-bye-bye-copy">A quiet closing reflection on the journey’s end and the return to Allah.</p>
+          <div class="end-bye-bye-actions">
+            <a href="#noble-conclusion" class="end-bye-bye-secondary">Continue Reading</a>
+          </div>
+        </div>
+      </section>
+
+
+
+      <!-- Three Pillars of Contemplation -->
+      <section id="core-pillars" class="grid grid-cols-1 md:grid-cols-3 gap-6" aria-label="Core Pillars of the End">
+        <!-- Card 1: Husn al-Khatimah -->
+        <div class="rounded-xl bg-surface border border-border-subtle p-6 flex flex-col justify-between gap-4 shadow-xs hover:border-primary/50 hover:shadow-md transition-all">
+          <div class="flex flex-col gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+            </div>
+            <h2 class="font-subheading-card text-lg font-bold text-on-surface">
+              Husn al-Khātimah
+            </h2>
+            <span class="font-arabic-sacred text-base text-primary -mt-2" dir="rtl" lang="ar">حُسْنُ الخَاتِمَةِ</span>
+            <p class="font-body-article text-sm text-on-surface-variant leading-relaxed">
+              The blessed conclusion. In Islamic tradition, actions are judged by their conclusions (<em>al-a'mālu bi-khawātīmihā</em>). Sincerity at the finish line sanctifies the entire journey of life.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-border-subtle/50 text-xs font-code-mono text-primary font-medium">
+            Saheeh al-Bukhari 6493
+          </div>
+        </div>
+
+        <!-- Card 2: Dār us-Salām -->
+        <div class="rounded-xl bg-surface border border-border-subtle p-6 flex flex-col justify-between gap-4 shadow-xs hover:border-primary/50 hover:shadow-md transition-all">
+          <div class="flex flex-col gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+            </div>
+            <h2 class="font-subheading-card text-lg font-bold text-on-surface">
+              Dār us-Salām
+            </h2>
+            <span class="font-arabic-sacred text-base text-primary -mt-2" dir="rtl" lang="ar">دَارُ السَّلَامِ</span>
+            <p class="font-body-article text-sm text-on-surface-variant leading-relaxed">
+              The Abode of Peace. The eternal sanctuary promised by the Most Merciful where weariness dissolves, anxiety ceases, and souls are welcomed with everlasting serenity.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-border-subtle/50 text-xs font-code-mono text-primary font-medium">
+            Surah Yunus 10:25
+          </div>
+        </div>
+
+        <!-- Card 3: The Final Declaration -->
+        <div class="rounded-xl bg-surface border border-border-subtle p-6 flex flex-col justify-between gap-4 shadow-xs hover:border-primary/50 hover:shadow-md transition-all">
+          <div class="flex flex-col gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+            </div>
+            <h2 class="font-subheading-card text-lg font-bold text-on-surface">
+              The Final Supplication
+            </h2>
+            <span class="font-arabic-sacred text-base text-primary -mt-2" dir="rtl" lang="ar">الحَمْدُ لِلَّهِ رَبِّ العَالَمِينَ</span>
+            <p class="font-body-article text-sm text-on-surface-variant leading-relaxed">
+              “And the conclusion of their prayer will be: All praise is due to Allah, Lord of all the worlds.” Gratitude is both the beginning of wisdom and the final word of the faithful.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-border-subtle/50 text-xs font-code-mono text-primary font-medium">
+            Surah Yunus 10:10
+          </div>
+        </div>
+      </section>
+
+      <!-- Sacred Spotlight: The Tranquil Soul (Surah Al-Fajr) -->
+      <section id="serene-soul" class="rounded-2xl border border-border-subtle bg-surface-container-lowest p-6 sm:p-10 shadow-md">
+        <div class="flex flex-col gap-6">
+          <div class="flex items-center justify-between flex-wrap gap-4 border-b border-border-subtle pb-4">
+            <div>
+              <span class="font-code-mono text-caption-meta text-primary font-semibold">SURAH AL-FAJR (89:27-30)</span>
+              <h2 class="font-heading-section text-2xl sm:text-3xl font-bold text-on-surface tracking-tight mt-1">
+                The Call to the Serene Soul
+              </h2>
+            </div>
+            <button id="copyFajrBtn" type="button" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-ui-interactive transition-colors cursor-pointer" title="Copy Surah Al-Fajr verses">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+              <span id="copyFajrLabel" aria-live="polite" aria-atomic="true">Copy Verses</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-4 bg-surface-container-low rounded-xl p-6 sm:p-8" id="fajrVerseContent">
+            <p class="font-arabic-sacred text-2xl sm:text-4xl text-right leading-loose text-on-surface" dir="rtl" lang="ar">
+              يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ۝ ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً ۝ فَادْخُلِي فِي عِبَادِي ۝ وَادْخُلِي جَنَّتِي ۝
+            </p>
+            <div class="pt-4 border-t border-border-subtle/70 space-y-2">
+              <p class="font-body-article text-base sm:text-lg text-on-surface font-medium leading-relaxed">
+                “O tranquil soul! Return to your Lord, well-pleased and pleasing [to Him], and enter among My righteous servants, and enter My Paradise.”
+              </p>
+              <p class="font-caption-meta text-xs text-on-surface-variant font-mono">
+                Yā ayyatuhan-nafsul-muṭma'innah • Irji'ī ilā Rabbiki rāḍiyatan marḍiyyah • Fadkhulī fī 'ibādī • Wadkhulī jannatī.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Prophetic Supplication for a Blessed End -->
+      <section id="noble-conclusion" class="rounded-2xl border border-border-subtle bg-surface p-6 sm:p-10 shadow-xs">
+        <div class="flex flex-col gap-4 max-w-3xl">
+          <div class="flex items-center gap-2 text-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+            <span class="font-caption-meta text-xs uppercase font-bold tracking-wider">Prophetic Supplication</span>
+          </div>
+
+          <h2 class="font-heading-section text-xl sm:text-2xl font-bold text-on-surface">
+            Du'ā for a Noble Conclusion
+          </h2>
+
+          <div class="p-5 rounded-xl bg-surface-container-low border border-border-subtle flex flex-col gap-3">
+            <p class="font-arabic-sacred text-xl sm:text-2xl text-right leading-loose text-on-surface" dir="rtl" lang="ar" id="duaTextAr">
+              اللَّهُمَّ اجْعَلْ خَيْرَ عُمْرِي آخِرَهُ ، وَخَيْرَ عَمَلِي خَوَاتِيمَهُ ، وَخَيْرَ أَيَّامِي يَوْمَ أَلْقَاكَ فِيهِ
+            </p>
+            <p class="font-body-article text-sm sm:text-base text-on-surface-variant leading-relaxed" id="duaTextEn">
+              “O Allah, make the best of my life its end, the best of my deeds their conclusion, and the best of my days the Day I meet You.”
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3 pt-2">
+            <button id="copyDuaBtn" type="button" class="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container text-xs font-ui-interactive font-medium transition-all shadow-xs cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+              <span id="copyDuaLabel" aria-live="polite" aria-atomic="true">Copy Supplication</span>
+            </button>
+            <a href="thank-you.html" class="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-ui-interactive transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volunteer_activism</span>
+              <span>Sanctuary of Gratitude</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gateway Cards to the Archive -->
+      <section class="flex flex-col gap-4" aria-label="Explore Archive Sections">
+        <h2 class="font-subheading-card text-base font-bold text-on-surface">Continue Exploring Ruqyah Archive</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="quran.html" class="p-4 rounded-xl bg-surface border border-border-subtle hover:border-primary/50 hover:shadow-sm transition-all flex flex-col justify-between">
+            <div>
+              <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">menu_book</span>
+              <h3 class="font-ui-interactive text-sm font-bold text-on-surface mt-2">114 Surahs Directory</h3>
+              <p class="font-caption-meta text-xs text-on-surface-variant mt-1">Explore all chapters with Uthmani text and recitations.</p>
+            </div>
+            <span class="font-code-mono text-[11px] text-primary mt-4 flex items-center gap-1">Open Reader →</span>
+          </a>
+
+          <a href="quran-verses.html" class="p-4 rounded-xl bg-surface border border-border-subtle hover:border-primary/50 hover:shadow-sm transition-all flex flex-col justify-between">
+            <div>
+              <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">auto_stories</span>
+              <h3 class="font-ui-interactive text-sm font-bold text-on-surface mt-2">108 Master Verses</h3>
+              <p class="font-caption-meta text-xs text-on-surface-variant mt-1">Classically verified concordance across 62 tafsir sources.</p>
+            </div>
+            <span class="font-code-mono text-[11px] text-primary mt-4 flex items-center gap-1">View Archive →</span>
+          </a>
+
+          <a href="HadithQudsi.html" class="p-4 rounded-xl bg-surface border border-border-subtle hover:border-primary/50 hover:shadow-sm transition-all flex flex-col justify-between">
+            <div>
+              <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">sound_detection_loud_sound</span>
+              <h3 class="font-ui-interactive text-sm font-bold text-on-surface mt-2">Hadith Qudsi Experience</h3>
+              <p class="font-caption-meta text-xs text-on-surface-variant mt-1">Kinetic typography and ambient celestial soundscape.</p>
+            </div>
+            <span class="font-code-mono text-[11px] text-primary mt-4 flex items-center gap-1">Experience →</span>
+          </a>
+
+          <a href="thank-you.html" class="p-4 rounded-xl bg-surface border border-border-subtle hover:border-primary/50 hover:shadow-sm transition-all flex flex-col justify-between">
+            <div>
+              <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">favorite</span>
+              <h3 class="font-ui-interactive text-sm font-bold text-on-surface mt-2">Thank You, Allah</h3>
+              <p class="font-caption-meta text-xs text-on-surface-variant mt-1">Shukriya sanctuary: gratitude for every breath and heartbeat.</p>
+            </div>
+            <span class="font-code-mono text-[11px] text-primary mt-4 flex items-center gap-1">Enter Sanctuary →</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="altare-remix" class="rounded-2xl border border-border-subtle bg-surface-container-lowest overflow-hidden shadow-md" aria-labelledby="altare-remix-title">
+        <div class="flex flex-col gap-4 border-b border-border-subtle p-5 sm:p-7 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-3xl">
+            <div class="flex items-center gap-2 text-primary font-code-mono text-[10px] uppercase tracking-wider font-semibold">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">music_video</span>
+              Interactive video experience
+            </div>
+            <h2 id="altare-remix-title" class="font-heading-section text-xl sm:text-2xl font-bold text-on-surface mt-2">Bye (Altare Remix) — Video &amp; Lyrics</h2>
+            <p class="font-body-article text-sm text-on-surface-variant leading-relaxed mt-2">Watch the full remix with lyrics synchronized to the music, right here on the page.</p>
+          </div>
+          <a href="Byealtareremix.html" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-border-subtle bg-surface-container-low px-4 py-2 font-ui-interactive text-sm font-semibold text-on-surface hover:border-primary/50 hover:bg-surface-container transition-colors">
+            <span>Open full experience</span>
+            <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+        <div class="p-3 sm:p-4">
+          <div class="overflow-hidden rounded-xl border border-border-subtle bg-black" style="height: clamp(360px, 56.25vw, 760px);">
+            <iframe
+              class="block h-full w-full border-0"
+              src="./Byealtareremix.html"
+              title="Bye (Altare Remix) full HTML video experience with synchronized lyrics and controls"
+              loading="lazy"
+              allow="autoplay; fullscreen; picture-in-picture">
+            </iframe>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="final-frame">
+      <span class="final-edge final-edge--top" aria-hidden="true"></span>
+      <section id="final-video" class="end-bye-bye" aria-labelledby="final-video-title">
+        <div class="end-bye-bye-video-pair" aria-hidden="true">
+          <video id="final-video-background" class="end-bye-bye-video" muted playsinline preload="none" tabindex="-1">
+            <source data-media-src="assets/videos/final-video-car.mp4" type="video/mp4">
+          </video>
+          <video id="final-video-background-secondary" class="end-bye-bye-video" muted playsinline preload="none" tabindex="-1">
+            <source data-media-src="assets/videos/end-second-loop.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="end-bye-bye-scrim" aria-hidden="true"></div>
+        <div class="end-bye-bye-content">
+          <p class="end-bye-bye-arabic" dir="rtl" lang="ar">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</p>
+          <span class="end-bye-bye-kicker">A Moment of Gratitude</span>
+          <h2 id="final-video-title" class="end-bye-bye-title">Thank You, Allah</h2>
+          <div class="end-bye-bye-divider" aria-hidden="true"><span></span><span>✦</span><span></span></div>
+          <p class="end-bye-bye-copy">Alhamdulillah · Shukriya · Ash-Shukru Lillah</p>
+          <div class="end-bye-bye-actions">
+            <button id="final-video-audio-toggle" type="button" class="end-bye-bye-secondary font-ui-interactive cursor-pointer" aria-label="Listen to this moment" aria-pressed="false">
+              <span id="final-video-audio-icon" class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+              <span id="final-video-audio-label">Listen to this moment</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <span class="final-edge final-edge--bottom" aria-hidden="true"></span>
+    </div>
+  </main>
+
+  <!-- KEYBOARD SHORTCUTS MODAL (WCAG 2.1.4 compliant) -->
+  <div id="shortcutsModal" class="hidden fixed inset-0 z-[95] bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle" aria-hidden="true" inert>
+    <div class="w-full max-w-lg bg-surface rounded-xl border border-border-strong/30 shadow-2xl p-6 relative">
+      <div class="flex items-center justify-between pb-4 mb-4 border-b border-border-subtle">
+        <div class="flex items-center gap-2.5">
+          <div class="w-7 h-7 rounded bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">⌨</div>
+          <h2 id="shortcutsTitle" class="font-subheading-card text-base font-bold text-on-surface">Keyboard Shortcuts</h2>
+        </div>
+        <button id="closeShortcutsBtn" aria-label="Close shortcuts modal" class="w-7 h-7 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer" type="button">
+          ✕
+        </button>
+      </div>
+
+      <!-- Single-key shortcut toggle for accessibility -->
+      <div class="p-3 mb-4 rounded-lg bg-surface-container-low border border-primary/20 flex items-center justify-between text-xs">
+        <div>
+          <span class="font-semibold text-on-surface block">Single-Key Shortcuts</span>
+          <span class="text-on-surface-variant text-[11px]">Enable letters like T, H, A, C without Ctrl</span>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="toggleSingleShortcuts" class="sr-only peer" checked aria-label="Enable single-key shortcuts">
+          <span class="w-9 h-5 bg-surface-container rounded-full peer peer-checked:bg-primary peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all"></span>
+        </label>
+      </div>
+
+      <div class="space-y-3 max-h-72 overflow-y-auto text-xs font-ui-interactive">
+        <div class="space-y-1.5">
+          <div class="text-[10px] font-code-mono uppercase tracking-wider text-on-surface-variant font-semibold">General Navigation</div>
+          <div class="flex items-center justify-between py-1 border-b border-border-subtle/50">
+            <span class="text-on-surface">Search &amp; Command Palette</span>
+            <kbd class="px-2 py-0.5 rounded bg-surface-container border border-border-subtle font-code-mono text-[10px]">Ctrl + K</kbd>
+          </div>
+          <div class="flex items-center justify-between py-1 border-b border-border-subtle/50">
+            <span class="text-on-surface">Open Shortcuts Help</span>
+            <kbd class="px-2 py-0.5 rounded bg-surface-container border border-border-subtle font-code-mono text-[10px]">?</kbd>
+          </div>
+          <div class="flex items-center justify-between py-1 border-b border-border-subtle/50">
+            <span class="text-on-surface">Close Dialogs &amp; Overlays</span>
+            <kbd class="px-2 py-0.5 rounded bg-surface-container border border-border-subtle font-code-mono text-[10px]">Esc</kbd>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Play the decorative reflection only when it is near view; honor reduced motion. -->
+  <script>
+    (function () {
+      var videos = Array.prototype.slice.call(document.querySelectorAll('.end-bye-bye-video'));
+      if (!videos.length) return;
+
+      var finalVideos = [
+        document.getElementById('final-video-background'),
+        document.getElementById('final-video-background-secondary')
+      ].filter(Boolean);
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var visibility = new Map(videos.map(function (video) { return [video, false]; }));
+      var audioButton = document.getElementById('final-video-audio-toggle');
+      var audioLabel = document.getElementById('final-video-audio-label');
+      var audioIcon = document.getElementById('final-video-audio-icon');
+      var audioEnabled = false;
+      var sequenceIndex = 0;
+      var sequenceTimer = null;
+      var sequenceActive = false;
+      var pageHidden = document.hidden;
+
+      function updateAudioButton() {
+        if (!audioButton || !audioLabel || !audioIcon) return;
+        audioButton.setAttribute('aria-pressed', String(audioEnabled));
+        audioButton.setAttribute('aria-label', audioEnabled ? 'Mute this moment' : 'Listen to this moment');
+        audioLabel.textContent = audioEnabled ? 'Mute this moment' : 'Listen to this moment';
+        audioIcon.textContent = audioEnabled ? 'volume_up' : 'play_arrow';
+      }
+
+      function muteFinalVideos() {
+        finalVideos.forEach(function (video) { video.muted = true; });
+      }
+
+      function playFinalVideo(index) {
+        sequenceIndex = index;
+        finalVideos.forEach(function (video, videoIndex) {
+          var isActive = videoIndex === index;
+          video.classList.toggle('is-active', isActive);
+          if (!isActive) {
+            video.pause();
+            video.muted = true;
+          }
+        });
+
+        var activeVideo = finalVideos[index];
+        activeVideo.muted = !audioEnabled;
+        try {
+          activeVideo.currentTime = 0;
+        } catch (error) {
+          // The media can still be waiting for metadata; it starts at zero by default.
+        }
+
+        var playback = activeVideo.play();
+        if (playback && typeof playback.catch === 'function') {
+          playback.catch(function () {
+            if (!sequenceActive || finalVideos[sequenceIndex] !== activeVideo) return;
+            if (activeVideo.readyState === 0) {
+              activeVideo.addEventListener('canplay', function () {
+                if (sequenceActive && finalVideos[sequenceIndex] === activeVideo) {
+                  playFinalVideo(sequenceIndex);
+                }
+              }, { once: true });
+              return;
+            }
+            if (audioEnabled) {
+              audioEnabled = false;
+              muteFinalVideos();
+              updateAudioButton();
+            }
+          });
+        }
+      }
+
+      function shouldPlayFinalVideos() {
+        return !pageHidden && !reduceMotion.matches && finalVideos.some(function (video) {
+          return visibility.get(video);
+        });
+      }
+
+      function stopFinalSequence() {
+        if (sequenceTimer) window.clearTimeout(sequenceTimer);
+        sequenceTimer = null;
+        sequenceActive = false;
+        finalVideos.forEach(function (video) {
+          video.pause();
+          video.muted = true;
+          video.classList.remove('is-active');
+        });
+      }
+
+      function syncFinalSequence() {
+        if (!shouldPlayFinalVideos()) {
+          stopFinalSequence();
+          return;
+        }
+        if (!sequenceActive) {
+          sequenceActive = true;
+          playFinalVideo(sequenceIndex);
+        }
+      }
+
+      function syncPlayback(video) {
+        if (finalVideos.indexOf(video) !== -1) {
+          syncFinalSequence();
+          return;
+        }
+        if (pageHidden || reduceMotion.matches || !visibility.get(video)) {
+          video.pause();
+          return;
+        }
+        video.play().catch(function () {});
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        pageHidden = document.hidden;
+        if (pageHidden) {
+          syncFinalSequence();
+          videos.forEach(function (video) { video.pause(); });
+        } else {
+          videos.forEach(syncPlayback);
+        }
+      });
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            visibility.set(entry.target, entry.isIntersecting);
+            syncPlayback(entry.target);
+          });
+        }, { rootMargin: '120px' });
+        videos.forEach(function (video) { observer.observe(video); });
+      } else {
+        videos.forEach(function (video) {
+          visibility.set(video, true);
+          syncPlayback(video);
+        });
+      }
+
+      var motionChanged = function () { videos.forEach(syncPlayback); };
+      if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', motionChanged);
+      else if (reduceMotion.addListener) reduceMotion.addListener(motionChanged);
+
+      window.addEventListener('pageshow', function () {
+        videos.forEach(function (video) {
+          var bounds = video.getBoundingClientRect();
+          visibility.set(video, bounds.bottom > -120 && bounds.top < window.innerHeight + 120);
+          syncPlayback(video);
+        });
+      });
+
+      if (finalVideos.length === 2 && audioButton && audioLabel && audioIcon) {
+        finalVideos.forEach(function (video, index) {
+          video.muted = true;
+          video.addEventListener('ended', function () {
+            if (!sequenceActive || index !== sequenceIndex) return;
+
+            video.muted = true;
+            video.classList.remove('is-active');
+            sequenceTimer = window.setTimeout(function () {
+              sequenceTimer = null;
+              if (!shouldPlayFinalVideos()) {
+                sequenceActive = false;
+                return;
+              }
+              playFinalVideo((sequenceIndex + 1) % finalVideos.length);
+            }, 4000);
+          });
+        });
+
+        audioButton.addEventListener('click', function () {
+          if (audioEnabled) {
+            audioEnabled = false;
+            muteFinalVideos();
+            updateAudioButton();
+            return;
+          }
+
+          audioEnabled = true;
+          sequenceIndex = 0;
+          if (sequenceTimer) window.clearTimeout(sequenceTimer);
+          sequenceTimer = null;
+          sequenceActive = true;
+          updateAudioButton();
+          playFinalVideo(sequenceIndex);
+        });
+      }
+    })();
+  </script>
+
+  <!-- Interactive Script for Copy Actions -->
+  <script>
+    (function () {
+      function setupCopy(buttonId, labelId, textToCopy) {
+        var btn = document.getElementById(buttonId);
+        var label = document.getElementById(labelId);
+        if (!btn || !label) return;
+        var originalText = label.textContent;
+        var resetTimer = null;
+
+        function legacyCopy() {
+          var textarea = document.createElement('textarea');
+          textarea.value = textToCopy;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          var copied = false;
+          try {
+            copied = document.execCommand('copy');
+          } catch (e) {
+            copied = false;
+          }
+          textarea.remove();
+          return copied;
+        }
+
+        function showCopyResult(copied) {
+          label.textContent = copied ? 'Copied!' : 'Copy failed';
+          if (resetTimer) window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(function () {
+            resetTimer = null;
+            label.textContent = originalText;
+          }, 2000);
+        }
+
+        btn.addEventListener('click', function () {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            try {
+              navigator.clipboard.writeText(textToCopy).then(function () {
+                showCopyResult(true);
+              }, function () {
+                showCopyResult(legacyCopy());
+              });
+              return;
+            } catch (e) {
+              showCopyResult(legacyCopy());
+              return;
+            }
+          }
+          showCopyResult(legacyCopy());
+        });
+      }
+
+      var fajrText = "يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ۝ ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً ۝ فَادْخُلِي فِي عِبَادِي ۝ وَادْخُلِي جَنَّتِي ۝\n\n“O tranquil soul! Return to your Lord, well-pleased and pleasing [to Him], and enter among My righteous servants, and enter My Paradise.” (Surah Al-Fajr 89:27-30)";
+      setupCopy('copyFajrBtn', 'copyFajrLabel', fajrText);
+
+      var duaText = "اللَّهُمَّ اجْعَلْ خَيْرَ عُمْرِي آخِرَهُ ، وَخَيْرَ عَمَلِي خَوَاتِيمَهُ ، وَخَيْرَ أَيَّامِي يَوْمَ أَلْقَاكَ فِيهِ\n\n“O Allah, make the best of my life its end, the best of my deeds their conclusion, and the best of my days the Day I meet You.”";
+      setupCopy('copyDuaBtn', 'copyDuaLabel', duaText);
+    })();
+  </script>
+
+  <script src="js/script.min.js" defer></script>
+  <!-- Shared Layout: Injects Header, Footer, Theme Switcher -->
+
+</body>
+</html>

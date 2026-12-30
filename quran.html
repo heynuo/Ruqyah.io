@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+  <meta content="web_standard" name="shell-type">
+  <meta name="theme-color" content="#005c55">
+  <meta name="color-scheme" content="light">
+  <meta name="heynuo-build" content="2026-12-14-css-polish-5">
+
+  <!-- Theme Pre-Hydration: Prevents Flash of Unstyled Content (FOUC) -->
+  <script>
+    (function () {
+      try {
+        var theme = 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Primary SEO -->
+  <title>Ruqyah — Holy Qur’an Platform: 114 Surahs Directory &amp; Reader</title>
+  <meta name="description"
+    content="Explore all 114 Surahs with Uthmani Arabic text, Saheeh International translation, recitations, surah details, and a page-by-page Mushaf reader.">
+  <meta name="keywords"
+    content="Quran, Holy Quran, 114 Surahs, Quran audio player, Mishary Alafasy, Madinah Mushaf PDF, Tajweed Quran PDF, download Quran, Surah Al-Fatihah, Ruqyah">
+  <meta name="author" content="Ruqyah Scholastic Archive">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://heynuo.github.io/Ruqyah.io/quran.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Ruqyah — Holy Qur’an Platform: 114 Surahs Directory &amp; Reader">
+  <meta property="og:description"
+    content="Explore all 114 Surahs with Uthmani Arabic text, Saheeh International translation, recitations, and a page-by-page Mushaf reader.">
+  <meta property="og:image" content="https://heynuo.github.io/Ruqyah.io/assets/banners/quran-cover.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Ruqyah Holy Qur'an Platform 114 Surahs Directory">
+  <meta property="og:url" content="https://heynuo.github.io/Ruqyah.io/quran.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ruqyah">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ruqyah — Holy Qur’an Platform: 114 Surahs Directory &amp; Reader">
+  <meta name="twitter:description"
+    content="Explore all 114 Surahs with Uthmani Arabic text, Saheeh International translation, recitations, and a page-by-page Mushaf reader.">
+  <meta name="twitter:image" content="https://heynuo.github.io/Ruqyah.io/assets/banners/quran-cover.jpg">
+  <meta name="twitter:image:alt" content="Ruqyah Holy Qur'an Platform 114 Surahs Directory">
+
+  <!-- Favicon, Manifest & RSS Feed Links -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='20'%20fill='%23005c55'/%3E%3Cpath%20d='M25%2025h50v50H25z'%20fill='none'%20stroke='%239cf2e8'%20stroke-width='4'/%3E%3Ccircle%20cx='50'%20cy='50'%20r='14'%20fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+  <link rel="alternate" type="application/rss+xml" title="Ruqyah RSS Feed" href="rss.xml">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+  <!-- Google Fonts Preconnect & Stylesheets -->
+
+<!-- Tailwind CSS CDN and Configuration from Mockup -->
+<style>
+    /* Active surah card highlight */
+    .surah-card.active-surah {
+      border-color: #005c55 !important;
+      box-shadow: 0 4px 14px rgba(0, 92, 85, 0.15) !important;
+    }
+    .surah-card.active-surah .surah-num-badge {
+      background-color: #005c55 !important;
+      color: #ffffff !important;
+    }
+    .surah-card.active-surah .surah-card-play {
+      background-color: #005c55 !important;
+      color: #ffffff !important;
+    }
+
+    /* Font scale dynamically applied via CSS variable */
+    :root {
+      --reader-font-scale: 1;
+    }
+    .scale-text-dynamic {
+      font-size: calc(1rem * var(--reader-font-scale));
+    }
+    .scale-arabic-dynamic {
+      font-size: calc(2rem * var(--reader-font-scale));
+      line-height: calc(4.25rem * var(--reader-font-scale));
+    }
+
+    /* Toast animation */
+    @keyframes toastSlideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-toast {
+      animation: toastSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+  <!-- Typography Preconnect & Font Inclusions (Unified) -->
+  <link rel="preload" href="assets/fonts/material-symbols-outlined-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="js/script.min.js" as="script">
+  <link rel="preload" href="js/quran-page.min.js" as="script">
+  <link rel="preconnect" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev" crossorigin>
+  <link rel="dns-prefetch" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev">
+  <link rel="preconnect" href="https://everyayah.com" crossorigin>
+  <link rel="dns-prefetch" href="https://everyayah.com">
+  <link rel="preconnect" href="https://cdn.islamic.network" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.islamic.network">
+  <!-- Shared Design System Tokens (Light) -->
+  <link rel="stylesheet" href="css/shared-layout.min.css?v=2026-12-14-css-polish-5">
+
+  <link rel="stylesheet" href="css/tailwind.quran.generated.css?v=2026-12-14-css-polish-5">
+
+  <!-- Qur'an is a Light Luminous Glow Stylesheet -->
+  <link rel="stylesheet" href="css/quran-light.css?v=2026-12-18-light-base-2">
+  <link rel="stylesheet" href="css/quran-light-highlight.css?v=2026-12-18-highlight-1">
+  <script defer src="js/shared-layout.min.js?v=2026-12-14-css-polish-5"></script>
+<script defer src="js/r2-config.js"></script>
+  <script defer src="js/r2-media.js?v=2026-12-14-css-polish-5"></script>
+  <link rel="stylesheet" href="css/rgb-header-strip.css">
+</head>
+
+<body class="bg-bg-canvas font-body-article text-on-surface antialiased min-h-screen flex flex-col pb-32 transition-colors duration-200">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-on-primary focus:rounded-md focus:shadow-lg focus:outline-none">Skip to main content</a>
+
+  <main class="w-full pt-14 bg-background flex-1 pb-32" id="main-content">
+    <div class="flex flex-col w-full">
+
+      <!-- Interactive Sub-Header Navigation & Reading Controls Bar -->
+      <section class="sticky top-14 z-30 w-full bg-surface-container-lowest/95 shadow-sm border-b border-subtle">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-2 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-space-sm">
+
+          <!-- Main Category Tabs -->
+          <nav aria-label="Qur'an Functional Modes" class="flex items-center gap-1 overflow-x-auto no-scrollbar font-ui-interactive text-ui-interactive py-1" id="mode-tabs">
+            <button class="mode-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-semibold whitespace-nowrap shadow-sm cursor-pointer transition-all" data-mode="directory" type="button">
+              <span class="material-symbols-outlined text-[18px]">menu_book</span>
+              <span>114 Surahs Directory</span>
+            </button>
+            <button class="mode-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors whitespace-nowrap cursor-pointer" data-mode="reader" type="button" id="tab-reader">
+              <span class="material-symbols-outlined text-[18px]">format_align_right</span>
+              <span>Surah Reader (Ayah-by-Ayah)</span>
+            </button>
+            <button class="mode-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors whitespace-nowrap cursor-pointer" data-mode="mushaf" type="button" id="tab-mushaf">
+              <span class="material-symbols-outlined text-[18px]">auto_stories</span>
+              <span>Mushaf Mode (Madinah)</span>
+            </button>
+            <button class="mode-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors whitespace-nowrap cursor-pointer" data-mode="juz" type="button" id="tab-juz">
+              <span class="material-symbols-outlined text-[18px]">grid_view</span>
+              <span>Juz &amp; Hizb Index</span>
+            </button>
+            <button class="mode-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors whitespace-nowrap cursor-pointer" data-mode="reciters" type="button" id="tab-reciters">
+              <span class="material-symbols-outlined text-[18px]">record_voice_over</span>
+              <span>Verified Reciters</span>
+            </button>
+            <button class="mode-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors whitespace-nowrap cursor-pointer" data-mode="pdf" type="button" id="tab-pdf">
+              <span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+              <span>PDF Library</span>
+            </button>
+          </nav>
+
+          <!-- Fast Ergonomic Toggles -->
+          <div class="flex items-center justify-end gap-space-xs overflow-x-auto py-1 shrink-0">
+            <!-- Transliteration Toggle -->
+            <button class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant transition-colors cursor-pointer" id="toggle-transliteration" title="Toggle DIN 31635 Transliteration" type="button" aria-pressed="true">
+              <span class="material-symbols-outlined text-[16px]">translate</span>
+              <span class="font-caption-meta text-caption-meta">Latin</span>
+            </button>
+            <!-- Translation Toggle -->
+            <button class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-high text-on-surface transition-colors cursor-pointer" id="toggle-translation" title="Toggle Saheeh Translation" type="button" aria-pressed="true">
+              <span class="material-symbols-outlined text-[16px] text-primary">language</span>
+              <span class="font-caption-meta text-caption-meta font-medium">English</span>
+            </button>
+            <!-- Typography Size Pills -->
+            <div class="flex items-center bg-surface-container-low rounded-lg p-0.5 ml-1">
+              <button aria-label="A-, decrease script scale" class="w-7 h-7 flex items-center justify-center font-ui-interactive text-[12px] font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface rounded cursor-pointer" id="btn-font-dec" type="button">A-</button>
+              <span class="font-code-mono text-[11px] px-2 text-on-surface-variant font-medium select-none" id="font-scale-readout">100%</span>
+              <button aria-label="A+, increase script scale" class="w-7 h-7 flex items-center justify-center font-ui-interactive text-[13px] font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface rounded cursor-pointer" id="btn-font-inc" type="button">A+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hero Spotlight: Surah Al-Fatihah (001) -->
+      <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-8 pt-space-xl pb-space-lg" id="hero-spotlight">
+        <div class="relative overflow-hidden rounded-xl bg-surface-container-lowest shadow-md p-space-lg lg:p-space-2xl border border-subtle">
+          <!-- Sacred Ambient Background Watermark -->
+          <div class="absolute -right-12 -top-12 opacity-[0.035] pointer-events-none select-none text-primary font-arabic-sacred text-[240px] leading-none" id="hero-watermark">
+            الفاتحة
+          </div>
+
+          <div class="relative z-10 flex flex-col gap-space-lg">
+            <!-- Top Metadata Ribbon -->
+            <div class="flex flex-wrap items-center justify-between gap-space-md">
+              <div class="flex items-center gap-space-sm flex-wrap">
+                <span class="font-code-mono text-caption-meta px-2.5 py-1 rounded-lg bg-primary-container text-on-primary-container font-semibold" id="hero-surah-id">
+                  SURAH 001
+                </span>
+                <span class="font-caption-meta text-caption-meta px-2.5 py-1 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-medium" id="hero-rev-badge">
+                  Makki (Revealed in Makkah)
+                </span>
+                <span class="font-caption-meta text-caption-meta text-on-surface-variant" id="hero-meta-counts">
+                  7 Ayahs • 29 Words • 139 Letters • Revelation Order: 5
+                </span>
+              </div>
+              <div class="flex items-center gap-space-xs font-code-mono text-caption-meta text-on-surface-variant" id="hero-mushaf-location">
+                <span class="material-symbols-outlined text-[16px] text-primary">verified</span>
+                <span>Mushaf Page 1 • Juz 1 • Hizb 1</span>
+              </div>
+            </div>
+
+            <!-- Surah Main Identity Header -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-baseline gap-space-sm">
+                  <h1 class="font-title-page text-title-page text-on-surface font-bold tracking-tight" id="hero-title-en">
+                    Al-Fātihah
+                  </h1>
+                  <span class="font-heading-subsection text-heading-subsection text-on-surface-variant font-normal" id="hero-meaning">
+                    / The Opening
+                  </span>
+                </div>
+                <p class="font-body-lead text-body-lead text-on-surface-variant max-w-2xl" id="hero-desc">
+                  Umm al-Kitāb (The Mother of the Book), As-Sab' al-Mathānī (The Seven Oft-Repeated Verses), and Ash-Shifā' (The Cure). An indispensable pillar of every unit of prayer.
+                </p>
+              </div>
+
+              <!-- Majestic Classical Arabic Header -->
+              <div class="flex flex-col items-start lg:items-end text-right">
+                <span class="font-arabic-sacred text-[2.75rem] leading-[3.75rem] text-primary font-normal" dir="rtl" lang="ar" id="hero-arabic-title">
+                  سُورَةُ الفَاتِحَةِ
+                </span>
+                <span class="font-caption-meta text-caption-meta text-on-surface-variant" id="hero-arabic-meta">
+                  Makkan Revelation • 7 Verses
+                </span>
+              </div>
+            </div>
+
+            <!-- Calligraphic Bismillah Centerpiece -->
+            <div class="w-full flex flex-col items-center justify-center py-space-lg px-space-md bg-surface-container-low rounded-xl">
+              <div class="flex items-center gap-space-md w-full max-w-xl justify-center opacity-60">
+                <div class="h-0.5 flex-1 bg-gradient-to-r from-transparent via-tertiary to-transparent"></div>
+                <span class="font-arabic-sacred text-tertiary text-xl">۞</span>
+                <div class="h-0.5 flex-1 bg-gradient-to-r from-transparent via-tertiary to-transparent"></div>
+              </div>
+              <p class="font-arabic-sacred text-arabic-sacred text-on-surface text-center py-space-sm tracking-wide" dir="rtl" lang="ar">
+                بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
+              </p>
+              <span class="font-body-article text-caption-meta text-on-surface-variant tracking-wide text-center">
+                In the Name of Allah—the Most Compassionate, Most Merciful.
+              </span>
+              <div class="flex items-center gap-space-md w-full max-w-xl justify-center opacity-60 mt-2">
+                <div class="h-0.5 flex-1 bg-gradient-to-r from-transparent via-tertiary to-transparent"></div>
+                <span class="font-arabic-sacred text-tertiary text-xl">۞</span>
+                <div class="h-0.5 flex-1 bg-gradient-to-r from-transparent via-tertiary to-transparent"></div>
+              </div>
+            </div>
+
+            <!-- Action Command Row -->
+            <div class="flex flex-wrap items-center justify-between gap-space-md pt-space-xs">
+              <div class="flex flex-wrap items-center gap-space-sm">
+                <button class="flex items-center gap-space-sm px-5 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-all shadow-sm font-ui-interactive text-ui-interactive font-medium cursor-pointer" type="button" id="hero-play-btn" data-surah="1">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                  <span id="hero-play-label">Play Full Surah</span>
+                </button>
+                <button class="flex items-center gap-space-sm px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors font-ui-interactive text-ui-interactive font-medium cursor-pointer" type="button" id="hero-read-btn" data-surah="1">
+                  <span class="material-symbols-outlined text-[20px]">menu_book</span>
+                  <span id="hero-read-label">Read 7 Ayahs</span>
+                </button>
+                <button class="flex items-center gap-space-sm px-4 py-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors font-ui-interactive text-ui-interactive cursor-pointer" type="button" id="hero-tafsir-btn" data-surah="1">
+                  <span class="material-symbols-outlined text-[20px]">auto_stories</span>
+                  <span>Surah Overview</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-space-xs">
+                <button aria-label="Copy Surah" class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" title="Copy Complete Surah Text" type="button" id="hero-copy-btn">
+                  <span class="material-symbols-outlined text-[18px]">content_copy</span>
+                </button>
+                <button aria-label="Bookmark Surah" class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" title="Bookmark Surah" type="button" id="hero-bookmark-btn">
+                  <span class="material-symbols-outlined text-[18px]" id="hero-bookmark-icon">bookmark_border</span>
+                </button>
+                <button aria-label="Download Audio" class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" title="Download Surah recitation (MP3)" type="button" id="hero-download-btn">
+                  <span class="material-symbols-outlined text-[18px]">download</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Qur'an as a Light: Surah An-Nisa 4:174 -->
+      <section aria-labelledby="quran-light-title" class="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-8 pb-space-lg">
+        <div class="quran-light-card grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-2xl border border-subtle bg-surface-container-lowest shadow-md">
+          <div class="flex flex-col justify-center gap-4 p-5 sm:p-8 lg:p-10">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary quran-light-icon" aria-hidden="true">light_mode</span>
+              <span class="font-caption-meta text-caption-meta text-primary font-semibold">Surah An-Nisa (4:174)</span>
+            </div>
+            <div class="quran-light-title-wrap">
+              <h2 class="font-heading-section text-heading-section tracking-tight quran-light-title" id="quran-light-title">
+                The Qur'an is a <span class="quran-light-glow-word">light</span> from Allah
+              </h2>
+              <div class="quran-light-beam" aria-hidden="true"></div>
+            </div>
+            <blockquote class="flex flex-col gap-4 rounded-xl bg-surface-container-low p-5 sm:p-6">
+              <p class="font-arabic-sacred text-arabic-sacred text-on-surface text-right leading-loose" dir="rtl" lang="ar">
+                يَا أَيُّهَا النَّاسُ قَدْ جَاءَكُم بُرْهَانٌ مِّن رَّبِّكُمْ وَأَنزَلْنَا إِلَيْكُمْ نُورًا مُّبِينًا
+              </p>
+              <p class="font-body-article text-body-article text-on-surface-variant leading-relaxed">“O mankind! Surely a clear proof has come to you from your Lord, and We have sent down to you a clear light.”</p>
+            </blockquote>
+            <blockquote class="quran-light-declaration">
+              <p>Allah is the Light of the heavens and the earth.</p>
+              <footer><cite>Surah An-Nur, 24:35</cite></footer>
+            </blockquote>
+          </div>
+          <div class="flex flex-col justify-center gap-3 p-4 sm:p-6 lg:py-8 lg:pr-8">
+            <video class="block w-full aspect-video rounded-xl bg-black object-contain shadow-sm" controls playsinline preload="none" aria-label="Video: The Qur'an is a light from Allah">
+              <source data-media-src="assets/videos/quran-light.mp4" type="video/mp4">
+              Your browser does not support in-page video playback. <a href="assets/videos/quran-light.mp4" data-media-href="assets/videos/quran-light.mp4">Download the video</a> instead.
+            </video>
+            <div class="flex flex-col gap-1.5 rounded-xl bg-surface-container-low p-3.5 sm:p-4 text-xs sm:text-sm">
+              <p class="font-body-article text-on-surface leading-relaxed">
+                Everything you see comes from that which was not seen. Like an example: RAIN.
+              </p>
+              <p class="font-body-article text-on-surface leading-relaxed">
+                Shaytan is unseen, whispering evil and leading humans away from Allah.
+              </p>
+              <p class="font-body-article italic text-on-surface-variant leading-relaxed">
+                &ldquo;The rage of Iblis was born from the arrogance of his own pride.&rdquo;
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Reflection Videos -->
+      <section aria-labelledby="reflection-videos-title" class="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-8 pb-space-lg">
+        <div class="quran-light-card rounded-2xl border border-subtle bg-surface-container-lowest shadow-md p-5 sm:p-7">
+          <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="font-caption-meta text-caption-meta text-primary font-semibold tracking-wider uppercase">Spiritual Reflection</p>
+              <h2 id="reflection-videos-title" class="mt-1 font-heading-section text-xl sm:text-2xl font-bold tracking-tight text-on-surface">Watch &amp; Reflect</h2>
+            </div>
+            <p class="max-w-xl text-sm leading-relaxed text-on-surface-variant">Two visual reflections on darkness, light, and what we cannot see.</p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <article class="overflow-hidden rounded-xl border border-subtle bg-surface-container-low">
+              <video class="block aspect-video w-full rounded-t-xl bg-black object-contain" controls playsinline preload="metadata" aria-label="DARK CIRCLES video">
+                <source data-media-src="assets/videos/dark-circles.mp4" type="video/mp4">
+                Your browser does not support HTML5 video playback.
+              </video>
+              <div class="p-4">
+                <p class="font-caption-meta text-caption-meta text-primary font-semibold tracking-wider uppercase">01 · Video reflection</p>
+                <h3 class="mt-1 font-heading-subsection text-base font-bold text-on-surface">DARK CIRCLES</h3>
+              </div>
+            </article>
+
+            <article class="overflow-hidden rounded-xl border border-subtle bg-surface-container-low">
+              <video class="block aspect-video w-full rounded-t-xl bg-black object-contain" controls playsinline preload="metadata" aria-label="HUMAN LIGHT video">
+                <source data-media-src="assets/videos/human-light.mp4" type="video/mp4">
+                Your browser does not support HTML5 video playback.
+              </video>
+              <div class="p-4">
+                <p class="font-caption-meta text-caption-meta text-primary font-semibold tracking-wider uppercase">02 · Video reflection</p>
+                <h3 class="mt-1 font-heading-subsection text-base font-bold text-on-surface">HUMAN LIGHT</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Spiritual Reflection Block: Light to Darkness -->
+      <section aria-labelledby="reflection-light-darkness-title" class="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-8 pb-space-lg">
+        <div class="quran-light-card relative overflow-hidden rounded-2xl border border-subtle bg-surface-container-lowest shadow-md p-6 sm:p-8 lg:p-10 text-center flex flex-col items-center justify-center gap-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary quran-light-icon" aria-hidden="true">brightness_medium</span>
+            <span class="font-caption-meta text-caption-meta text-primary font-semibold tracking-wider uppercase">Spiritual Reflection</span>
+          </div>
+          <div class="quran-light-title-wrap items-center text-center max-w-3xl">
+            <h3 class="font-heading-section text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-on-surface quran-light-title uppercase" id="reflection-light-darkness-title" data-reflection="EVERTHING IS IN BEETWEEN LIGHT TO DARKNESS">
+              Everything is in between <span class="quran-light-glow-word">light</span> to darkness
+            </h3>
+            <div class="quran-light-beam mx-auto" style="transform-origin: center center;" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Light of the Qur'an Study Gateway -->
+      <section aria-labelledby="noor-gateway-title" class="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-8 pb-space-lg">
+        <div class="noor-gateway">
+          <div class="noor-gateway-glow" aria-hidden="true"></div>
+          <div class="noor-gateway-grid">
+            <div class="noor-gateway-copy">
+              <p class="noor-gateway-kicker">
+                <span class="material-symbols-outlined" aria-hidden="true">light_mode</span>
+                Spiritual Reflection
+              </p>
+              <h3 class="noor-gateway-title" id="noor-gateway-title">
+                Everything is in between <span class="noor-gateway-light">light</span> to <span class="noor-gateway-dark">darkness</span>
+              </h3>
+              <div class="noor-gateway-beam" aria-hidden="true"></div>
+              <p class="noor-gateway-lead">The Quran describes light as a symbol of Allah's guidance, faith, knowledge, revelation, mercy, and the light of Paradise.</p>
+              <div class="noor-gateway-meta" aria-label="Collection summary">
+                <span>43 passages</span>
+                <span>39 unique ayahs</span>
+                <span>6 reflections</span>
+                <span>Nūr · Ḍiyāʾ · Sirāj</span>
+              </div>
+              <a class="noor-gateway-cta" href="quran-light.html">
+                Explore the Light of the Qur'an
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+            <nav class="noor-gateway-index" aria-label="Six reflections on light">
+              <p class="noor-gateway-index-label">Inside the study</p>
+              <a href="quran-light.html#divine-light">
+                <span>01</span>
+                Allah's Light and Divine Light
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+              </a>
+              <a href="quran-light.html#guidance-and-faith">
+                <span>02</span>
+                Light of Guidance and Faith
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+              </a>
+              <a href="quran-light.html#quran-and-revelation">
+                <span>03</span>
+                Light of the Quran and Revelation
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+              </a>
+              <a href="quran-light.html#hereafter-and-paradise">
+                <span>04</span>
+                Light in the Hereafter and Paradise
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+              </a>
+              <a href="quran-light.html#light-versus-darkness">
+                <span>05</span>
+                Light versus Darkness
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+              </a>
+              <a href="quran-light.html#created-light">
+                <span>06</span>
+                Physical Light, Sun, Moon and Creation
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- 114 Surahs Directory Grid & Fast Search -->
+      <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-8 py-space-xl">
+        <!-- Filter Chrome -->
+        <div class="flex flex-col gap-space-md mb-space-lg">
+          <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+            <div>
+              <h2 class="font-heading-section text-heading-section text-on-surface tracking-tight">
+                114 Surahs Directory
+              </h2>
+              <p class="font-caption-meta text-caption-meta text-on-surface-variant">
+                Explore the complete canon of the Noble Qur'an with revelation classifications and Mushaf pagination.
+              </p>
+            </div>
+
+            <!-- Revelation Filter Pills -->
+            <div class="flex min-w-0 max-w-full w-full items-center gap-1.5 overflow-x-auto p-1 bg-surface-container-low rounded-lg no-scrollbar xl:flex-1 xl:w-auto" id="filter-tabs">
+              <button class="filter-btn px-3 py-1 rounded-lg bg-surface text-on-surface font-caption-meta text-caption-meta font-semibold shadow-sm transition-all cursor-pointer" data-filter="all" type="button">
+                All 114 Surahs
+              </button>
+              <button class="filter-btn px-3 py-1 rounded-lg text-on-surface-variant hover:text-on-surface font-caption-meta text-caption-meta transition-colors cursor-pointer" data-filter="Makki" type="button">
+                Meccan (86)
+              </button>
+              <button class="filter-btn px-3 py-1 rounded-lg text-on-surface-variant hover:text-on-surface font-caption-meta text-caption-meta transition-colors cursor-pointer" data-filter="Madani" type="button">
+                Medinan (28)
+              </button>
+              <button class="filter-btn px-3 py-1 rounded-lg text-on-surface-variant hover:text-on-surface font-caption-meta text-caption-meta transition-colors cursor-pointer" data-filter="rev" type="button">
+                Revelation Order
+              </button>
+              <button class="filter-btn px-3 py-1 rounded-lg text-on-surface-variant hover:text-on-surface font-caption-meta text-caption-meta transition-colors cursor-pointer" data-filter="juz" type="button">
+                Juz View
+              </button>
+              <button class="filter-btn px-3 py-1 rounded-lg text-on-surface-variant hover:text-on-surface font-caption-meta text-caption-meta transition-colors cursor-pointer flex items-center gap-1" data-filter="bookmarks" type="button" id="filter-bookmarks-btn">
+                <span class="material-symbols-outlined text-[15px] text-primary">bookmark</span>
+                <span>Bookmarks (<span id="bookmarks-count">1</span>)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Fast Search Box with Keyboard Shortcut -->
+          <div class="relative w-full">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline/80 text-[18px] pointer-events-none">search</span>
+            <input class="w-full pl-10 pr-16 py-2.5 rounded-lg bg-surface border border-border-subtle text-on-surface font-body-article text-[13px] placeholder:text-outline/70 focus:outline-none focus:ring-1 focus:ring-primary shadow-sm transition-all" id="surah-search-input" aria-label="Search surahs by name, number, Arabic text, or English meaning" placeholder="Search by Surah name, number 1-114, Arabic e.g. الفاتحة, or English meaning..." type="text" autocomplete="off" spellcheck="false">
+            <button id="surah-search-clear" type="button" class="hidden absolute right-9 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full hover:bg-surface-container flex items-center justify-center text-outline/80 hover:text-on-surface transition-colors cursor-pointer" aria-label="Clear search input">✕</button>
+            <div class="absolute right-3.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5 pointer-events-none">
+              <span id="search-result-count" class="font-code-mono text-[11px] text-on-surface-variant hidden" role="status" aria-live="polite" aria-atomic="true"></span>
+              <kbd class="font-code-mono text-[12px] px-1.5 py-0.5 rounded text-outline/80 font-medium select-none bg-surface-container-low border border-subtle">/</kbd>
+            </div>
+          </div>
+        </div>
+
+        <!-- Surahs Grid (Auto-fill Responsive Bento 3-Column Container) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 min-h-[400px]" id="surahs-grid" aria-busy="true">
+          <!-- Empty State (Shown dynamically when no search matches) -->
+          <div id="surahs-empty-state" class="hidden col-span-full py-16 px-6 text-center flex flex-col items-center justify-center rounded-2xl border border-dashed border-border-subtle bg-surface/50">
+            <div class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center text-primary mb-3">
+              <span class="material-symbols-outlined text-[28px]">search_off</span>
+            </div>
+            <h3 class="font-ui-interactive font-bold text-base text-on-surface mb-1">No Surahs Found</h3>
+            <p class="font-caption-meta text-xs text-on-surface-variant max-w-sm mb-4" id="empty-state-msg">
+              No chapters match your search query. Try searching by number (1-114), name, or Juz.
+            </p>
+            <button type="button" id="btn-reset-surah-search" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition-all cursor-pointer">
+              Reset Filters &amp; Search
+            </button>
+          </div>
+          <div id="surah-directory-loading" class="col-span-full rounded-xl border border-border-subtle bg-surface p-5 text-center text-sm text-on-surface-variant" role="status">
+            Loading the complete surah directory…
+          </div>
+          
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Ayah-by-Ayah Surah Reader Modal -->
+  <div id="readerModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" data-dialog-group="quran" role="dialog" aria-modal="true" aria-labelledby="readerModalTitle" tabindex="-1">
+    <div class="w-full max-w-4xl max-h-[90vh] bg-surface-container-lowest rounded-2xl border border-subtle shadow-2xl flex flex-col overflow-hidden">
+      <!-- Reader Header -->
+      <div class="px-6 py-4 border-b border-subtle flex items-center justify-between bg-surface-container-low">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-primary text-on-primary font-mono text-xs font-bold flex items-center justify-center" id="readerModalNum">001</span>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="font-ui-interactive font-bold text-base text-on-surface" id="readerModalTitle">Al-Fātihah</h2>
+              <span class="font-arabic-sacred text-lg text-primary" id="readerModalArabic">سُورَةُ الفَاتِحَةِ</span>
+            </div>
+            <p class="font-caption-meta text-xs text-on-surface-variant" id="readerModalSubtitle">7 Verses • Makki • Revelation Order: 5</p>
+            <p class="font-caption-meta text-[10px] text-on-surface-variant mt-1" id="readerModalSource">Arabic text: Uthmani script • English translation: Saheeh International</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1">
+            <button class="min-h-9 px-2 rounded-lg border border-border-subtle hover:bg-surface-container text-xs flex items-center gap-1 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" id="readerPrevSurahBtn" type="button" aria-label="Previous Surah" title="Previous Surah">
+              <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+              <span class="hidden sm:inline">Prev</span>
+            </button>
+            <button class="min-h-9 px-2 rounded-lg border border-border-subtle hover:bg-surface-container text-xs flex items-center gap-1 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" id="readerNextSurahBtn" type="button" aria-label="Next Surah" title="Next Surah">
+              <span class="hidden sm:inline">Next</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </button>
+          </div>
+          <button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer" id="readerPlaySurahBtn" type="button">
+            <span class="material-symbols-outlined text-[16px]">play_arrow</span>
+            <span>Listen</span>
+          </button>
+          <button class="w-8 h-8 rounded-lg hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="readerCloseBtn" type="button" aria-label="Close reader">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ayahs Scrollable Stream -->
+      <div class="hidden px-6 py-2 text-xs text-on-surface-variant bg-surface-container-low" id="readerDataStatus" role="status" aria-live="polite"></div>
+      <div class="p-6 overflow-y-auto space-y-6 flex-1" id="readerAyahsList">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Surah Overview Modal -->
+  <div id="tafsirModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" data-dialog-group="quran" role="dialog" aria-modal="true" aria-labelledby="tafsirModalTitle">
+    <div class="w-full max-w-3xl max-h-[85vh] bg-surface-container-lowest rounded-2xl border border-subtle shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-subtle flex items-center justify-between bg-surface-container-low">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-primary text-[22px]">auto_stories</span>
+          <div>
+            <h2 class="font-ui-interactive font-bold text-base text-on-surface" id="tafsirModalTitle">Surah Overview</h2>
+            <p class="font-caption-meta text-xs text-on-surface-variant" id="tafsirModalSubtitle">Surah metadata and a short description</p>
+          </div>
+        </div>
+        <button class="w-8 h-8 rounded-lg hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="tafsirCloseBtn" type="button" aria-label="Close surah overview">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 flex-1 text-sm leading-relaxed text-on-surface" id="tafsirContentBody">
+        <!-- Dynamic content filled by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Madinah Mushaf Page Viewer Modal -->
+  <div id="mushafModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" data-dialog-group="quran" role="dialog" aria-modal="true" aria-labelledby="mushafModalTitle" tabindex="-1">
+    <div class="w-full max-w-2xl max-h-[90vh] bg-surface-container-lowest rounded-2xl border border-subtle shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-subtle flex items-center justify-between bg-surface-container-low">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-primary text-[22px]">menu_book</span>
+          <div>
+            <h2 class="font-ui-interactive font-bold text-base text-on-surface" id="mushafModalTitle">Mushaf Page 1 of 604</h2>
+            <p class="font-caption-meta text-xs text-on-surface-variant">Uthmani Arabic text • cached after first load</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap justify-end">
+          <div class="flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded-lg text-xs">
+            <label for="mushafPageInput" class="text-[11px] text-on-surface-variant">Page</label>
+            <input id="mushafPageInput" type="number" min="1" max="604" value="1" class="w-12 h-7 px-1 text-center text-xs rounded border border-border-subtle bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-primary font-mono" aria-label="Jump to Mushaf page number">
+            <span class="text-[11px] text-on-surface-variant">/ 604</span>
+            <button id="mushafPageGoBtn" type="button" class="h-7 px-2 rounded bg-surface hover:bg-surface-container-high text-xs text-on-surface font-semibold cursor-pointer">Go</button>
+          </div>
+          <button class="min-h-10 px-2 rounded-lg hover:bg-surface-container text-xs text-on-surface-variant disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer" id="mushafPrevPageBtn" type="button" aria-label="Previous Mushaf page" disabled>Previous</button>
+          <button class="min-h-10 px-2 rounded-lg hover:bg-surface-container text-xs text-on-surface-variant disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer" id="mushafNextPageBtn" type="button" aria-label="Next Mushaf page">Next</button>
+          <button class="w-10 h-10 rounded-lg hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="mushafCloseBtn" type="button" aria-label="Close Mushaf viewer">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+      </div>
+      <div class="p-6 overflow-y-auto flex flex-col items-center justify-center bg-[#FAF7EE] dark:bg-[#0c1424] min-h-[400px]">
+        <p class="w-full max-w-2xl mb-3 text-center text-xs text-stone-600 dark:text-stone-300" id="mushafPageStatus" role="status" aria-live="polite">Choose Mushaf mode to load a page.</p>
+        <div class="max-w-2xl w-full border-4 border-[#8B7B63]/40 rounded-xl p-4 sm:p-6 shadow-inner text-center space-y-4">
+          <div class="border-b border-[#8B7B63]/30 pb-2">
+            <span class="font-arabic-sacred text-2xl text-[#0F5F58] font-bold" id="mushafSurahHeader"></span>
+          </div>
+          <div class="font-arabic-sacred text-xl leading-[3.25rem] text-right text-stone-900 dark:text-stone-100" dir="rtl" id="mushafSurahText"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Verified Reciters Selection Modal -->
+  <div id="recitersModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" data-dialog-group="quran" role="dialog" aria-modal="true" aria-labelledby="recitersModalTitle">
+    <div class="w-full max-w-xl max-h-[85vh] bg-surface-container-lowest rounded-2xl border border-subtle shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-subtle flex items-center justify-between bg-surface-container-low">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-primary text-[22px]">record_voice_over</span>
+          <div>
+            <h2 class="font-ui-interactive font-bold text-base text-on-surface" id="recitersModalTitle">Verified Qur'an Reciters</h2>
+            <p class="font-caption-meta text-xs text-on-surface-variant">Select your preferred authentic recitation style</p>
+          </div>
+        </div>
+        <button class="w-8 h-8 rounded-lg hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="recitersCloseBtn" type="button" aria-label="Close reciters modal">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-2 flex-1" id="recitersList">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF Library Modal -->
+  <div id="pdfModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" data-dialog-group="quran" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="w-full max-w-2xl max-h-[85vh] bg-surface-container-lowest rounded-2xl border border-subtle shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-subtle flex items-center justify-between bg-surface-container-low">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-primary text-[22px]">picture_as_pdf</span>
+          <div>
+            <h2 class="font-ui-interactive font-bold text-base text-on-surface" id="pdfModalTitle">Authentic Mushaf PDF Library</h2>
+            <p class="font-caption-meta text-xs text-on-surface-variant">King Fahd Complex, Color Tajweed, and Scholarly Compilations</p>
+          </div>
+        </div>
+        <button class="w-8 h-8 rounded-lg hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="pdfCloseBtn" type="button" aria-label="Close PDF modal">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-3.5 flex-1" id="pdfCatalogList">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Docked Recitation Player -->
+  <section id="dockedQuranPlayer" aria-label="Qur'an recitation player" aria-busy="false" class="fixed bottom-0 left-0 right-0 z-40 bg-surface/95 dark:bg-[#111A2E]/95 border-t border-subtle shadow-lg transition-transform duration-300 transform translate-y-0">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <!-- Track Metadata -->
+      <div class="flex items-center gap-3 w-full sm:w-auto shrink-0 justify-between sm:justify-start">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-primary text-on-primary font-mono text-sm font-bold flex items-center justify-center shadow-xs" id="playerTrackBadge">
+            001
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2">
+              <span class="font-ui-interactive font-bold text-sm text-on-surface" id="playerTrackTitle">Al-Fātihah</span>
+              <span class="font-arabic-sacred text-base text-primary" id="playerTrackArabic">سُورَةُ الفَاتِحَةِ</span>
+            </div>
+            <span class="font-caption-meta text-[11px] text-on-surface-variant" id="playerTrackReciter">Sheikh Mishary Rashid Alafasy • Hafs</span>
+          </div>
+        </div>
+
+        <button class="sm:hidden w-8 h-8 rounded-lg hover:bg-surface-container flex items-center justify-center text-on-surface-variant cursor-pointer" id="playerToggleBtnMobile" type="button" aria-controls="playerControlsMobileGroup" aria-expanded="true" aria-label="Collapse player controls">
+          <span class="material-symbols-outlined text-[20px]">expand_less</span>
+        </button>
+      </div>
+
+      <!-- Playback Controls & Progress Bar -->
+      <div id="playerControlsMobileGroup" class="flex flex-col items-center gap-1 w-full max-w-xl">
+        <div class="flex items-center gap-3">
+          <button class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="playerBack10Btn" title="Back 10 seconds" type="button" aria-label="Back 10 seconds">
+            <span class="material-symbols-outlined text-[19px]">replay_10</span>
+          </button>
+          <button class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="playerPrevBtn" title="Previous Surah" type="button" aria-label="Previous Surah">
+            <span class="material-symbols-outlined text-[20px]">skip_previous</span>
+          </button>
+          <button class="w-10 h-10 rounded-full bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container flex items-center justify-center shadow-sm transition-all cursor-pointer" id="playerPlayPauseBtn" title="Play / Pause" type="button" aria-label="Play / Pause" aria-pressed="false">
+            <span class="material-symbols-outlined text-[24px]" id="playerPlayPauseIcon">play_arrow</span>
+          </button>
+          <button class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="playerNextBtn" title="Next Surah" type="button" aria-label="Next Surah">
+            <span class="material-symbols-outlined text-[20px]">skip_next</span>
+          </button>
+          <button class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="playerForward10Btn" title="Forward 10 seconds" type="button" aria-label="Forward 10 seconds">
+            <span class="material-symbols-outlined text-[19px]">forward_10</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2.5 w-full">
+          <span class="font-code-mono text-[10px] text-on-surface-variant w-10 text-right select-none" id="playerCurrentTime">00:00</span>
+          <div class="relative flex flex-1 items-center h-6 cursor-pointer touch-pan-y focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" id="playerProgressBarContainer" role="slider" tabindex="0" aria-label="Seek in current recording" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="00:00 of 00:00" title="Drag to seek; use left and right arrow keys for 5-second steps">
+            <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden pointer-events-none">
+              <div class="h-full bg-primary rounded-full transition-[width]" id="playerProgressBar" style="width: 0%;"></div>
+            </div>
+          </div>
+          <span class="font-code-mono text-[10px] text-on-surface-variant w-10 select-none" id="playerDuration">00:00</span>
+        </div>
+        <span id="playerStatus" class="sr-only" aria-live="polite"></span>
+      </div>
+
+      <!-- Right Utility Actions -->
+      <div class="flex items-center gap-1 sm:gap-3 shrink-0">
+        <button class="flex items-center gap-1 px-2 py-1 rounded bg-surface-container-low hover:bg-surface-container text-xs font-code-mono text-on-surface-variant transition-colors cursor-pointer" id="playerSpeedBtn" type="button" title="Playback speed">
+          <span id="playerSpeedReadout">1.0x</span>
+        </button>
+        <button class="w-7 h-7 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer" id="playerRepeatBtn" type="button" title="Repeat surah: off" aria-label="Repeat surah: off" aria-pressed="false">
+          <span class="material-symbols-outlined text-[18px]">repeat</span>
+        </button>
+        <div class="flex items-center gap-1.5" title="Volume boost up to 500%, with peak limiting">
+          <button class="w-7 h-7 flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer" id="playerMuteBtn" type="button" title="Mute audio" aria-label="Mute audio">
+            <span class="material-symbols-outlined text-[18px]" id="playerVolumeIcon">volume_up</span>
+          </button>
+          <input class="w-12 sm:w-16 h-1 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary" id="playerVolumeSlider" max="5" min="0" step="0.05" type="range" value="1" aria-label="Volume, up to 500 percent" aria-valuetext="100 percent" title="Volume up to 500 percent">
+          <output class="w-8 text-[10px] font-code-mono text-on-surface-variant" id="playerVolumeReadout" for="playerVolumeSlider">100%</output>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toastContainer" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
+
+<!-- Keyboard Shortcuts Modal & Command Palette (WCAG 2.1.4 compliant) -->
+  <div id="searchModal" class="hidden fixed inset-0 z-[90] bg-on-surface/40 backdrop-blur-sm flex items-start justify-center pt-20 px-4" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle" aria-hidden="true" inert>
+    <div class="w-full max-w-xl bg-surface rounded-xl border border-border-strong/30 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+      <div class="flex items-center px-4 border-b border-border-subtle bg-bg-canvas/50">
+        <svg class="w-4 h-4 stroke-current text-primary mr-3" fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20L16 16"></path></svg>
+        <input id="searchModalInput" type="text" placeholder="Search documentation, articles, surahs..." class="w-full py-3.5 bg-transparent border-0 text-on-surface text-sm font-ui-interactive" autocomplete="off" spellcheck="false" aria-label="Search documentation, articles, surahs">
+        <kbd class="px-2 py-0.5 rounded text-[10px] font-code-mono bg-surface border border-border-subtle text-on-surface-variant">Esc</kbd>
+      </div>
+
+      <div id="searchResultsList" class="p-3 max-h-96 overflow-y-auto space-y-1">
+        <div id="searchModalTitle" class="px-2 py-1 text-[10px] font-code-mono uppercase tracking-wider text-on-surface-variant font-semibold">Suggested Entries</div>
+        <a href="quran-verses.html" class="search-result-item flex items-center justify-between p-2 rounded hover:bg-surface-container transition-colors">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded bg-surface-container flex items-center justify-center text-primary text-xs font-code-mono">01</span>
+            <span class="text-xs font-medium text-on-surface">108 Master Verses Concordance</span>
+          </div>
+          <span class="text-[10px] font-code-mono text-on-surface-variant">Corpus</span>
+        </a>
+        <a href="quran.html" class="search-result-item flex items-center justify-between p-2 rounded hover:bg-surface-container transition-colors">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded bg-surface-container flex items-center justify-center text-primary text-xs font-code-mono">03</span>
+            <span class="text-xs font-medium text-on-surface">Qur’an Recitation Engine (114 Surahs)</span>
+          </div>
+          <span class="text-[10px] font-code-mono text-on-surface-variant">Audio Engine</span>
+        </a>
+        <a href="about.html" class="search-result-item flex items-center justify-between p-2 rounded hover:bg-surface-container transition-colors">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded bg-surface-container flex items-center justify-center text-primary text-xs font-code-mono">03</span>
+            <span class="text-xs font-medium text-on-surface">About Zahiruddin &amp; Ruqyah Editorial Mission</span>
+          </div>
+          <span class="text-[10px] font-code-mono text-on-surface-variant">Editorial</span>
+        </a>
+      </div>
+
+      <div class="px-4 py-2 border-t border-border-subtle bg-bg-canvas/50 flex items-center justify-between text-[11px] font-code-mono text-on-surface-variant">
+        <span>Type to filter • Press Esc to close</span>
+        <span>⌘K / Ctrl+K</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal (WCAG 2.1.4 compliant) -->
+  <div id="shortcutsModal" class="hidden fixed inset-0 z-[95] bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle" aria-hidden="true" inert>
+    <div class="w-full max-w-lg bg-surface rounded-xl border border-border-strong/30 shadow-2xl p-6 relative">
+      <div class="flex items-center justify-between pb-4 mb-4 border-b border-border-subtle">
+        <div class="flex items-center gap-2.5">
+          <div class="w-7 h-7 rounded bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">⌨</div>
+          <h2 id="shortcutsTitle" class="font-subheading-card text-base font-bold text-on-surface">Keyboard Shortcuts</h2>
+        </div>
+        <button id="closeShortcutsBtn" aria-label="Close shortcuts modal" class="w-7 h-7 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer" type="button">
+          ✕
+        </button>
+      </div>
+
+      <!-- Single-key shortcut toggle for accessibility -->
+      <div class="p-3 mb-4 rounded-lg bg-surface-container-low border border-primary/20 flex items-center justify-between text-xs">
+        <div>
+          <span class="font-semibold text-on-surface block">Single-Key Shortcuts</span>
+          <span class="text-on-surface-variant text-[11px]">Enable letters like T, H, A, C without Ctrl</span>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="toggleSingleShortcuts" class="sr-only peer" checked aria-label="Enable single-key shortcuts">
+          <span class="w-9 h-5 bg-surface-container rounded-full peer peer-checked:bg-primary peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all"></span>
+        </label>
+      </div>
+
+      <div class="space-y-3 max-h-72 overflow-y-auto text-xs font-ui-interactive">
+        <div class="space-y-1.5">
+          <div class="text-[10px] font-code-mono uppercase tracking-wider text-on-surface-variant font-semibold">General Navigation</div>
+          <div class="flex items-center justify-between py-1 border-b border-border-subtle/50">
+            <span class="text-on-surface">Search &amp; Command Palette</span>
+            <kbd class="px-2 py-0.5 rounded bg-surface-container border border-border-subtle font-code-mono text-[10px]">Ctrl + K</kbd>
+          </div>
+          <div class="flex items-center justify-between py-1 border-b border-border-subtle/50">
+            <span class="text-on-surface">Open Shortcuts Help</span>
+            <kbd class="px-2 py-0.5 rounded bg-surface-container border border-border-subtle font-code-mono text-[10px]">?</kbd>
+          </div>
+          <div class="flex items-center justify-between py-1 border-b border-border-subtle/50">
+            <span class="text-on-surface">Close Dialogs &amp; Overlays</span>
+            <kbd class="px-2 py-0.5 rounded bg-surface-container border border-border-subtle font-code-mono text-[10px]">Esc</kbd>
+          </div>
+        </div>
+
+        <div class="space-y-1.5 pt-2">
+          <div class="text-[10px] font-code-mono uppercase tracking-wider text-on-surface-variant font-semibold">Audio &amp; Quran Player</div>
+          <div class="flex items-center justify-between py-1 border-b border-border-subtle/50">
+            <span class="text-on-surface">Play / Pause Audio</span>
+            <kbd class="px-2 py-0.5 rounded bg-surface-container border border-border-subtle font-code-mono text-[10px]">Space</kbd>
+          </div>
+          <div class="flex items-center justify-between py-1 border-b border-border-subtle/50">
+            <span class="text-on-surface">Seek 5 seconds</span>
+            <kbd class="px-2 py-0.5 rounded bg-surface-container border border-border-subtle font-code-mono text-[10px]">← / →</kbd>
+          </div>
+          <div class="flex items-center justify-between py-1 border-b border-border-subtle/50">
+            <span class="text-on-surface">Minimize / Restore Audio Bar</span>
+            <kbd class="px-2 py-0.5 rounded bg-surface-container border border-border-subtle font-code-mono text-[10px]">V</kbd>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/script.min.js" defer></script>
+  <script src="js/quran-page.min.js" defer></script>
+
+</body>
+</html>

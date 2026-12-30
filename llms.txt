@@ -1,0 +1,37 @@
+# Ruqyah
+
+A Qur'anic study archive and systems laboratory — authentic Qur'anic recitation, Ruqyah healing verses, classical tafsir concordance, and engineering notes. Free, tracker-free, and built for offline study.
+
+## Site purpose
+
+Ruqyah unites classical Islamic scholarship with modern frontend systems engineering. It is a calm, non-commercial digital archive for deep scholarship, rigorous software engineering, and quiet Qur'anic reflection. Zero third-party tracking, zero ads, service-worker offline caching.
+
+## Key pages
+
+- https://heynuo.github.io/Ruqyah.io/ — Home: editorial hero, Ayat al-Kursi recitation player, site highlights, and discovery panels for engineering and scripture tracks
+- https://heynuo.github.io/Ruqyah.io/quran.html — Qur'an Reader: complete 114-Surah directory with Uthmani Arabic typography, translation streams, audio reciter selection, and persistent listening state
+- https://heynuo.github.io/Ruqyah.io/quran-verses.html — 108 Master Verses: searchable concordance checked against 62 classical tafsir sources, categorized by theme (Protection, Healing, Faith, Mercy, Victory)
+- https://heynuo.github.io/Ruqyah.io/quran-light.html — lightweight Qur'an reading view
+- https://heynuo.github.io/Ruqyah.io/videos.html — curated video reflections and visual recitations
+- https://heynuo.github.io/Ruqyah.io/about.html — project background, methodology, citations, and engineering profile
+- https://heynuo.github.io/Ruqyah.io/contact.html — correspondence, issue reporting, and accessibility feedback
+- https://heynuo.github.io/Ruqyah.io/Allah.html — Names of Allah sacred reflection
+- https://heynuo.github.io/Ruqyah.io/HadithQudsi.html — Hadith Qudsi kinetic typography experience
+- https://heynuo.github.io/Ruqyah.io/Tawakkul.html — reliance-on-Allah contemplative audio experience
+- https://heynuo.github.io/Ruqyah.io/thank-you.html — gratitude sanctuary
+- https://heynuo.github.io/Ruqyah.io/end.html — reflections on the ultimate destination
+- https://heynuo.github.io/Ruqyah.io/privacy.html — data disclosures and storage transparency
+
+## Content focus
+
+Qur'anic recitation, Ruqyah healing verses, classical tafsir and hadith methodology, Uthmani script, Hafs 'an 'Asim, Java/JVM systems engineering, distributed systems, zero-tracker web delivery, offline-first architecture.
+
+## Accessibility
+
+The site aims for WCAG 2.2 AA-aligned practices: semantic HTML, visible keyboard focus, skip-to-content links, ARIA labels on controls, Arabic passages marked with lang="ar" and dir="rtl", and defered/on-demand heavy media. Report barriers through the contact page.
+
+## Data feeds
+
+- https://heynuo.github.io/Ruqyah.io/rss.xml — RSS feed for new posts
+- https://heynuo.github.io/Ruqyah.io/sitemap.xml — XML sitemap of all pages
+- https://heynuo.github.io/Ruqyah.io/manifest.json — web app manifest for installation

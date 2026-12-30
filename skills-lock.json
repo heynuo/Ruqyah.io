@@ -1,0 +1,1097 @@
+{
+  "version": 2,
+  "skills": {
+    "academy-guide": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "cc7e2ace6f4953fc564189865fb5529ba557a322826bbc73f3599d6441ce741f",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/academy-guide/SKILL.md"
+    },
+    "accessibility-engineering": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "a707e1fa740914470fbc9544eb725e08e9c7816cafad6bd4ed5f4e0d44b23170",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/accessibility-engineering/SKILL.md"
+    },
+    "addy-test-driven-development": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "f3d3ecc84e4993e3efce17d45dcecd1cc9cd2fc32eb95c882240b6a80fc8e2f3",
+      "skillName": "test-driven-development",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/test-driven-development/SKILL.md"
+    },
+    "algorithmic-art": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "4a85abfeaa09f2dd2c4b76c85d57b65f61dc10d55c3cca245989cee8897c2be5",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/algorithmic-art/SKILL.md"
+    },
+    "api-and-interface-design": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "f8cb4ee59fe787bf94bfe40086ca4652d3cb738e16805d10acca2da3b80a001e",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/api-and-interface-design/SKILL.md"
+    },
+    "ask-matt": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "7ff2383b40fe9d8f3e753d267d964fb2b44d120a948fd2a57c3b26ddfc318370",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/ask-matt/SKILL.md"
+    },
+    "brainstorming": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "a7424777b7f81e3eb9b4556d29fe233553736d8255780d3e1feea190fef61fef",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "ref": "main",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/brainstorming/SKILL.md"
+    },
+    "brand-guidelines": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "10067cdd9be9cd5d97c741fc6e25830135afa0e11cc71e567b75763e26d08799",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/brand-guidelines/SKILL.md"
+    },
+    "browser-testing-with-devtools": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "4e76269b455e079e76f29e11fdd80c61a7dd6ef0ab12e26432ea1b782c0a245e",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/browser-testing-with-devtools/SKILL.md"
+    },
+    "canvas-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "1866477474e694f562261008bb6a817e53f027b6347b062fbd1e2ee2eb83f20d",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/canvas-design/SKILL.md"
+    },
+    "chief-of-staff": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "a429ec90dfd59d2fc00d1d6ebae34a315068856b5b4b64a9e2f6a1c9c86e7e0f",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/in-progress/chief-of-staff/SKILL.md"
+    },
+    "ci-cd-and-automation": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "307f1eeee27c29693dd6b229b1706f6a867eef5a7f381d4d6f06736a4c230576",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/ci-cd-and-automation/SKILL.md"
+    },
+    "claude-api": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "c567eeb8da5332098cb747d97f1a1f482c401a80e089ee069e673744575191bf",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/claude-api/SKILL.md"
+    },
+    "claude-handoff": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "e903af941877ac195671a1eff550ba42266f5f5a4028ebeae4cd1fec82b88dd4",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/in-progress/claude-handoff/SKILL.md"
+    },
+    "code-review": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "ce86b40a3d1648a0018b712f0c70704e6c2316b2a9b9e915ab116916a31273dc",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/code-review/SKILL.md"
+    },
+    "code-review-and-quality": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "c04b5cb0f38ea3aec41b0219478124a9b38d467c3cecd82cdf0ad694d9403628",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/code-review-and-quality/SKILL.md"
+    },
+    "code-simplification": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "48e59225ea45232623e47d35d4ac6028fb2f37a9fbbc0563313d67bab448f664",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/code-simplification/SKILL.md"
+    },
+    "codebase-design": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "d40f025dc1b0f2020663260f38f2bcb8d6ed3523afb11e5fda624b01238677e8",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/codebase-design/SKILL.md"
+    },
+    "constraint-driven-development": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "c0a86ba67b8de55c2b48a1110f294db90c380db0ad9329fae871eeb43d9b5efb",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/constraint-driven-development/SKILL.md"
+    },
+    "context-engineering": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "0b9e3d177ec4e42d9b39c76ef8ee751f88cce40e3879c785a1a8c6eeabc6119d",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/context-engineering/SKILL.md"
+    },
+    "debugging-and-error-recovery": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "aa26ffd65f2e2759c66806c4a3111c6fbaad612c5f39799bd3bc6cd942abd0fc",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/debugging-and-error-recovery/SKILL.md"
+    },
+    "deploy-to-vercel": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "computedHash": "66b99dfa063b1c405155e9bffd99c04ca3e312e81b168d540b757bb194b7400a",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "ref": "main",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "skillPath": "skills/deploy-to-vercel/SKILL.md"
+    },
+    "deprecation-and-migration": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "0f86b1fd18c377eb69fd1991046d49f0a848bd32f7318d1399020b79a6391cec",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/deprecation-and-migration/SKILL.md"
+    },
+    "design-taste-frontend": {
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github",
+      "computedHash": "b10eab0a9684cd09cf34c31ef04a3bf530a5f4404422f9c520d42372d670c7fc",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill",
+      "ref": "main",
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "skillPath": "skills/taste-skill/SKILL.md"
+    },
+    "diagnosing-bugs": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "87c78ae966e591f9ceb177789cc5cc9de69277cd26679ffd36ca5300f430d513",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md"
+    },
+    "diagnosing-superpowers": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "44d0295c3d59d6418f80c96e40d8e7b7ece99513ab6e63e5d04b1cf87cc5bbab",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "ref": "main",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/diagnosing-superpowers/SKILL.md"
+    },
+    "discernment-nudge": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "c3f503f343e5e32f7c8539e47853ca4d69e0cfdbd294789510c8203ae8f92e1d",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/discernment-nudge/SKILL.md"
+    },
+    "dispatching-parallel-agents": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "d799e464fdfb0edc80b3b7ad7cce03e64ee07fc5db231c988688a81438503659",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "ref": "main",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/dispatching-parallel-agents/SKILL.md"
+    },
+    "doc-coauthoring": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "d32facc16a25b47a21a90e79c1e6c072d342a9e41b595b58b86f869ff33ccc26",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/doc-coauthoring/SKILL.md"
+    },
+    "documentation-and-adrs": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "deb39d7c8157563bc14a48f0d22003c82f4d8370b69c96efde476fe12318d188",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/documentation-and-adrs/SKILL.md"
+    },
+    "docx": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "20881307726dc87b9a1b0b2f9770ae869c2753081faedb5f89249d89a94e30a2",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/docx/SKILL.md"
+    },
+    "domain-modeling": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "ac7f5e4da794edf7939deeef09bce56c3e5d24de32d63c04eea2b8adb8b05880",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/domain-modeling/SKILL.md"
+    },
+    "doubt-driven-development": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "3369c97f3c95f4bec25a956d54b86b19241e2dcf93b8f1c83bdc5bd2c07351b6",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/doubt-driven-development/SKILL.md"
+    },
+    "executing-plans": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "58b364f6e3f64602c7cfd0b34ceaad9de95d41fe7e4b46b274843ba19fc01ccc",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "ref": "main",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/executing-plans/SKILL.md"
+    },
+    "finishing-a-development-branch": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "7e24d821d45b8f10773edd9f1a4be2fac90eedae4f8fc8e70e34e27e44d3f3c0",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "ref": "main",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/finishing-a-development-branch/SKILL.md"
+    },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/frontend-design/SKILL.md"
+    },
+    "frontend-ui-engineering": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "ed0577a6473f4c90b809115925b34402658d320a4da3e47a7614fbe6733a1a82",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/frontend-ui-engineering/SKILL.md"
+    },
+    "git-guardrails-claude-code": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "7aa92e9d469c6cd0b24ed8accb2e4be681c44c1524d71604c06b4055b7b56482",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/misc/git-guardrails-claude-code/SKILL.md"
+    },
+    "git-workflow-and-versioning": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "860b88bf82d823eaed15b9b9fa9ce4273f94c7bdcf3aeaa3e6649eb578763d4b",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/git-workflow-and-versioning/SKILL.md"
+    },
+    "grill-me": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/productivity/grill-me/SKILL.md"
+    },
+    "grill-with-docs": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/grill-with-docs/SKILL.md"
+    },
+    "grilling": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "485451958784497cd4c4dbea13cb5bbb579da58fac0d0e45f3bcb310fab68ac7",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/productivity/grilling/SKILL.md"
+    },
+    "handoff": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "f60a2c3688379b7a306b3a7b8dd4120eab39da44c74fa2cb62d6424935f04aa7",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/productivity/handoff/SKILL.md"
+    },
+    "idea-refine": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "f93acea3b4a197e2fda976bc9b7aa1aafedfd819fe190c7b33e70eaf745820fb",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/idea-refine/SKILL.md"
+    },
+    "implement": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "560465496ad0669329993bfdd0604e5c93b5c2446309a76f486040010b063908",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/implement/SKILL.md"
+    },
+    "implement-spec": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "c3474ef320861d793e8b30d41fbdd2cb0ceaa1081bb5c81b7f26c455eb776573",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/implement-spec/SKILL.md"
+    },
+    "improve-codebase-architecture": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "f0820b18426a7d9a6c823a890988ba0ac70bf0fd596d30d7ef07c88558728c23",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md"
+    },
+    "incremental-implementation": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "0d61dbaaa3a1222ea1cd7b497f65694c793b256b7f82d227b856cde25057ebfa",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/incremental-implementation/SKILL.md"
+    },
+    "internal-comms": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "a864e111fed981a514102493dafd2bf426929af06cf35e8943ccbdeb4be65724",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/internal-comms/SKILL.md"
+    },
+    "interview-me": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "68615337944c1d56cd9db6b934e247ff1d67600dd9db3d41cc9bf7236b9d986c",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/interview-me/SKILL.md"
+    },
+    "loop-me": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "5dac8f9919f3e1a528a4f1f00db07c81c3e6092e706376d81c697d16422ab163",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/in-progress/loop-me/SKILL.md"
+    },
+    "mcp-builder": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "5a699fa929d99d7e6b1ebe10f13bf960d9ad452b70bd0733efd5d1de9524e285",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/mcp-builder/SKILL.md"
+    },
+    "migrate-to-shoehorn": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "a63549df6d5b5c6595029f8c504ccf31a12f01312f03db70da4b45cb10ba5ca8",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/misc/migrate-to-shoehorn/SKILL.md"
+    },
+    "observability-and-instrumentation": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "3720071b84c8ee80bd5649dbc66da14a5a7b94262c672ca56bcb5b7480b463c4",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/observability-and-instrumentation/SKILL.md"
+    },
+    "pdf": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "c9c58ce1e1c334d4beb50dfe97aee27aee1d074aed17b3aa1df03b8982028200",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/pdf/SKILL.md"
+    },
+    "performance-optimization": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "5408f84feeed8c4e5abf5ee6b557e6d4e22a838c95e9d98bf64f49f4d1d16c7e",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/performance-optimization/SKILL.md"
+    },
+    "planning-and-task-breakdown": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "fcce61a29cf1364e78761639c0eaddd97c033e64531749f62b000c9d0a257f21",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/planning-and-task-breakdown/SKILL.md"
+    },
+    "pptx": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "e3c37c284de3a271a7e135d0cea5ead7cfaf002b83719d72e958963ccc5dd52f",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/pptx/SKILL.md"
+    },
+    "pr": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "a66195583d0f9323004cdd4da169f93449071f29023671f3e31a916e740f6861",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/pr/SKILL.md"
+    },
+    "prototype": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "1e3ba2202a5b77b8aa50bc4447432331d6e42590e53ec0935689662cfed199ca",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/prototype/SKILL.md"
+    },
+    "receiving-code-review": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "528d336858d6f7d22cfcb887a249409ce682cb7d37a939cb15a82f2576a35876",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "ref": "main",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/receiving-code-review/SKILL.md"
+    },
+    "requesting-code-review": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "32bcc25e8c3315d0150f646ee0067c9d4bfbc7719c34012db9c202e17cce8a14",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "ref": "main",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/requesting-code-review/SKILL.md"
+    },
+    "research": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "7662666af51f8b1672ed7d88360d4b82656da21bb7b11c49e956eeb3036b85d5",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/research/SKILL.md"
+    },
+    "retro": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "e260aefb7b75b3548a3ee9883afbf8808e521f2e86feec92399617894f83b7c2",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/retro/SKILL.md"
+    },
+    "scaffold-exercises": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "019bbcc250992c776244aa1c818aed4015364f65bb9d1dbfd3bef9bae196b065",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/misc/scaffold-exercises/SKILL.md"
+    },
+    "security-and-hardening": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "208e6266166f4a97792a391487f8df528c6a02ad70a0a86ada699836b2a70730",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/security-and-hardening/SKILL.md"
+    },
+    "setup-matt-pocock-skills": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "250dfb7ffcadc1e860f3fb5a9b33772a906e8ed6f95a0ce601b1e8ecbe05a306",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md"
+    },
+    "setup-pre-commit": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "98523a8db5977c41a095834df8697123bb845ff6ddbb9500733b161f11441a37",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/misc/setup-pre-commit/SKILL.md"
+    },
+    "setup-ts-deep-modules": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "8a3136caaea8fa439521917a624496769eba40cf8c59f62b4113a0dc916288a3",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/in-progress/setup-ts-deep-modules/SKILL.md"
+    },
+    "shipping-and-launch": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "19d787c1f9daaf7a2982cd181dbed5f014d2fc208a8b2f37a550a594f83ed9c3",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/shipping-and-launch/SKILL.md"
+    },
+    "skill-creator": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "2d7f889e6ae93c6c27d699856942c336b5b8644537496987d5571043d059b1dc",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/skill-creator/SKILL.md"
+    },
+    "slack-gif-creator": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "25581243f719e75121f9051ec671e810e53375fe648a6362d673d6bfbbe9d479",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/slack-gif-creator/SKILL.md"
+    },
+    "software-factory": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "2b1ea5b8cd7d5c122f1503c71326a231791908d4f0aa107f1cec57bb6255e118",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/in-progress/software-factory/SKILL.md"
+    },
+    "source-driven-development": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "60cff6e7bfaeebf37929399786730b260ea0441b23e1a05fdb4d7244eac3fae4",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/source-driven-development/SKILL.md"
+    },
+    "spec-driven-development": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "e560111a2823150a1be6d5a264cd3449dbdb9c67de011eea29204b4dee438e58",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/spec-driven-development/SKILL.md"
+    },
+    "subagent-driven-development": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "da0ad5e635b6ff70c2b6dbf25e51ae6ca1cad6beebfc61a791195675468c492e",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "ref": "main",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/subagent-driven-development/SKILL.md"
+    },
+    "systematic-debugging": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "79ff0583175346e39431b0dc713b223edd1bd7a7ea2b6c8b78b2fb9a3fed6782",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "ref": "main",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/systematic-debugging/SKILL.md"
+    },
+    "tdd": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "e3e0f78ff1c2d52ffefa0378baa1e80e129d359288cf9a56f4e59afcd2aac86c",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/tdd/SKILL.md"
+    },
+    "teach": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "31bb3eed09dd2787e290e933def99fbf7d65044a29119c224af47c01404ab228",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/productivity/teach/SKILL.md"
+    },
+    "test-driven-development": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "2782702b2cf69ace085ed30d067b6f8bfd2d777ad51770fc5bdae9cb5c1b5c04",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "ref": "main",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/test-driven-development/SKILL.md"
+    },
+    "theme-factory": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "f426a07c06316201360be19324f2689c5bd3ab2d1669848c9383c321efa4386f",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/theme-factory/SKILL.md"
+    },
+    "to-questionnaire": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "0bcb2b31a45a3d176daa07c16d6532ee7819b802de081090c3fa856702767b13",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/productivity/to-questionnaire/SKILL.md"
+    },
+    "to-spec": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "eb934b5eda9523c7853a2741544bd4721ee1bea471f5a04f8397827f67bdbdda",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/to-spec/SKILL.md"
+    },
+    "to-tickets": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "47fd8213fdeb06518742443d9acee53deeded22572a88d8528dfca523234503b",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/to-tickets/SKILL.md"
+    },
+    "triage": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "4342a07c9ebe0696713ec93a883c46e56503a587a34d824fabab5ca61e3bdfbb",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/triage/SKILL.md"
+    },
+    "using-agent-skills": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "computedHash": "741fa4facdd7970231184d621f4c5eaa5c52dedc3cf53e87b25f9daf4873d2cc",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "ref": "main",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "skillPath": "skills/using-agent-skills/SKILL.md"
+    },
+    "using-git-worktrees": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "b69324cb5e5ba5b846fc2ae2811616008dc6f19858245100e472713190d4c9e4",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "ref": "main",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/using-git-worktrees/SKILL.md"
+    },
+    "using-superpowers": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "6a9104fac7e16c3cec2bc118943aefd331cac35b4cfabd427cea4dc16337c6a5",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "ref": "main",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/using-superpowers/SKILL.md"
+    },
+    "vercel-cli-with-tokens": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "computedHash": "a294080c5464284c5ed06bde9e5bf0fb16981958600f4ae829eaab5d7f17d29a",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "ref": "main",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "skillPath": "skills/vercel-cli-with-tokens/SKILL.md"
+    },
+    "vercel-composition-patterns": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "computedHash": "f711ed8b16162eaa712abbcdbbae6c926f86c57e60127735fecc3ad0dd85b3fa",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "ref": "main",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "skillPath": "skills/composition-patterns/SKILL.md"
+    },
+    "vercel-optimize": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "computedHash": "f69b2d70e9928eb4ae0b0acdaabb2ba2f42ba694aa33df52b4ee41e8fb9ced60",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "ref": "main",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "skillPath": "skills/vercel-optimize/SKILL.md"
+    },
+    "vercel-react-best-practices": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "ref": "main",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "skillPath": "skills/react-best-practices/SKILL.md"
+    },
+    "vercel-react-native-skills": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "computedHash": "4c160f1f4e623b989cadb71f42a0813be574d172acf5e32a6411c87f3e28c05a",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "ref": "main",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "skillPath": "skills/react-native-skills/SKILL.md"
+    },
+    "vercel-react-view-transitions": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "computedHash": "d5bdffc1f132ae0d6d9260c260ae206d48cd83cb148e3e3b75fc1a3b94b249fa",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "ref": "main",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "skillPath": "skills/react-view-transitions/SKILL.md"
+    },
+    "vercel-web-design-guidelines": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "computedHash": "71fc21b48b3dbeee5fbbb09aebe1c17871a40574a3243d6fcdc88e2e417e493d",
+      "skillName": "web-design-guidelines",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "ref": "main",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "skillPath": "skills/web-design-guidelines/SKILL.md"
+    },
+    "verification-before-completion": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "09b0e3a4689c1c38a3b8fc6ef57a1d4165aa33c0013d546dbde9dd348941a319",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "ref": "main",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/verification-before-completion/SKILL.md"
+    },
+    "wait-what": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "70c9bf9f5a84b6849760f9492f569d5aa12307a0310323fde5f583144730c26c",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/productivity/wait-what/SKILL.md"
+    },
+    "wayfinder": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "bd82983c105881f6cb0c15e5d029c0d5fca756939b69eebe94e49003069a276f",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/wayfinder/SKILL.md"
+    },
+    "web-artifacts-builder": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "7a081b86fd5068d3ca2c4d9c059956634feff65ccbf1c39c3d34a6e5d0971139",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/web-artifacts-builder/SKILL.md"
+    },
+    "webapp-testing": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/webapp-testing/SKILL.md"
+    },
+    "wizard": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "806f7f7461824054ffaf3344e1e56e5e8a42344e22bdf8d22c6a8117eb9b1c38",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/engineering/wizard/SKILL.md"
+    },
+    "writing-beats": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "5af3ce4383f995c76a4780b3d3029af8e9c69aa1a44d57a6c8bc13a820836b8a",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/in-progress/writing-beats/SKILL.md"
+    },
+    "writing-for-agents": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/productivity/writing-for-agents/SKILL.md"
+    },
+    "writing-fragments": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "00d286876c139f3f764e5021923f632c785dba1eb2fd7afdd9f44854a12772d2",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/in-progress/writing-fragments/SKILL.md"
+    },
+    "writing-guidelines": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "computedHash": "fe1390adbe2f7ba68d5fb85d3b14a1d55e71ce04cff5c175245c550d1c3a6f7e",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "ref": "main",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "skillPath": "skills/writing-guidelines/SKILL.md"
+    },
+    "writing-plans": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "ef082ddb5354d736059397133b3682e8a0c85c57906affe47c9da354cbb7c91e",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "ref": "main",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/writing-plans/SKILL.md"
+    },
+    "writing-shape": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "7e06f4ca8a96c83b5b9a540c0279e998ba449e74586c77d44f9b8183c1bd8ef8",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+      "skillPath": "skills/in-progress/writing-shape/SKILL.md"
+    },
+    "writing-skills": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "50d87a4c2c6a9d60156ccfdbe844e0a11678968157e494a8a8c02377c273483a",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "ref": "main",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/writing-skills/SKILL.md"
+    },
+    "xlsx": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "5100b54957a73ce2cb55933b224a483793f5f71555a181f287f43f94a9c1e149",
+      "installMode": "copy",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/xlsx/SKILL.md"
+    }
+  }
+}

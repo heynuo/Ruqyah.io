@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="heynuo-build" content="2026-12-14-css-polish-5">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7faf7">
+  <title>Animated Movie Heart Emoji | Ruqyah.io</title>
+  <meta name="description"
+    content="Animated movie heart emoji with film strip ribbon, soft glow, and twinkling sparkles.">
+  <link rel="canonical" href="https://heynuo.github.io/Ruqyah.io/animated-heart-emoji.html">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="assets/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+
+  <script>
+    (function () {
+      try {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.documentElement.classList.remove('dark', 'sepia');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Animated Movie Heart Emoji | Ruqyah.io">
+  <meta property="og:description"
+    content="Animated movie heart emoji with film strip ribbon, soft glow, and twinkling sparkles.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://heynuo.github.io/Ruqyah.io/animated-heart-emoji.html">
+  <meta property="og:image" content="https://heynuo.github.io/Ruqyah.io/assets/banners/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Animated Movie Heart Emoji | Ruqyah.io">
+  <meta name="twitter:description"
+    content="Animated movie heart emoji with film strip ribbon, soft glow, and twinkling sparkles.">
+  <meta name="twitter:image" content="https://heynuo.github.io/Ruqyah.io/assets/banners/og-banner.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev" crossorigin>
+  <link rel="dns-prefetch" href="https://pub-d881766908374a05ad89716ad70518eb.r2.dev">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="css/animated-heart.css?v=2026-11-15-bg-1">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      color-scheme: light;
+      --page-solid: #f7faf7;
+      --page-background: radial-gradient(circle at 50% 30%, rgba(255, 241, 242, 0.68) 0%, rgba(241, 237, 255, 0.74) 48%, rgba(248, 250, 252, 0.82) 100%);
+      --page-foreground: #332742;
+      --page-muted: #64748b;
+      --page-surface: rgba(255, 255, 255, 0.78);
+      --page-surface-hover: rgba(255, 255, 255, 0.96);
+      --page-border: rgba(51, 39, 66, 0.12);
+      --page-accent: #6d3c88;
+      --page-accent-border: rgba(139, 92, 246, 0.28);
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      position: relative;
+      isolation: isolate;
+      background-color: var(--page-solid);
+      color: var(--page-foreground);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background: var(--page-background);
+      pointer-events: none;
+    }
+
+    .heart-page-background-video {
+      position: fixed;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.58;
+      filter: blur(1.5px) saturate(0.72) brightness(0.82);
+      pointer-events: none;
+    }
+
+    header.top-nav {
+      width: 100%;
+      max-width: 900px;
+      padding: max(16px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 16px max(24px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      background: var(--page-surface);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--page-border);
+      color: var(--page-foreground);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .back-btn:hover {
+      transform: translateX(-2px);
+      background: var(--page-surface-hover);
+    }
+
+    .back-btn:focus-visible,
+    .control-btn:focus-visible {
+      outline: 3px solid var(--page-accent);
+      outline-offset: 3px;
+    }
+
+    main#emoji-app {
+      flex: 1;
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px 48px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--page-accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 6vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      margin: 10px 0 20px;
+      color: var(--page-muted);
+      font-size: 16px;
+      max-width: 380px;
+    }
+
+    .control-btn {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      min-width: 160px;
+      padding: 13px 24px;
+      margin-top: 18px;
+      border: 1px solid var(--page-accent-border);
+      border-radius: 999px;
+      background: var(--page-surface);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 25px rgba(80, 52, 112, 0.1);
+      color: var(--page-accent);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .control-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(80, 52, 112, 0.18);
+    }
+
+    .control-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    footer.site-footer {
+      width: 100%;
+      max-width: 900px;
+      padding: 24px;
+      font-size: 13px;
+      color: var(--page-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--page-border);
+    }
+
+    footer.site-footer a {
+      color: inherit;
+      text-decoration: underline;
+      margin-left: 12px;
+    }
+
+    @media (max-width: 520px) {
+      header.top-nav {
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right));
+      }
+
+      .back-btn {
+        gap: 6px;
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      main#emoji-app {
+        padding: 16px 16px 32px;
+      }
+
+      footer.site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px max(16px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      }
+
+      footer.site-footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      footer.site-footer a {
+        margin-left: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body,
+      .back-btn,
+      .control-btn {
+        transition: none;
+      }
+
+      .heart-page-background-video {
+        display: none;
+      }
+
+      .back-btn:hover,
+      .control-btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+  <script defer src="js/r2-config.js"></script>
+  <script defer src="js/r2-media.js?v=2026-12-14-css-polish-5"></script>
+  <link rel="stylesheet" href="css/rgb-header-strip.css">
+</head>
+
+<body>
+  <!-- Autoplay is intentional: decorative, muted, looping ambient background, hidden from AT -->
+  <!-- [html-validate-disable-next no-autoplay] -->
+  <video class="heart-page-background-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+    <source data-media-src="assets/videos/ambient-end-loop.mp4" type="video/mp4">
+  </video>
+  <header class="top-nav">
+    <a href="end.html" class="back-btn" title="Back to The End section">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span>Back to The End</span>
+    </a>
+    <a href="index.html" class="back-btn" title="Home">
+      <span>Ruqyah.io</span>
+    </a>
+  </header>
+
+  <main id="emoji-app" class="heart-app">
+    <p class="eyebrow">A little love in motion</p>
+    <h1 id="page-title">A Heart in Motion</h1>
+    <p class="subtitle">A cinematic heart, floating gently with a touch of sparkle.</p>
+
+    <div id="emoji-stage" class="heart-stage" role="img"
+      aria-label="Animated red movie heart with a film-strip ribbon and sparkling stars">
+      <div class="heart-glow" aria-hidden="true"></div>
+      <span class="heart-sparkle one" aria-hidden="true">✦</span>
+      <span class="heart-sparkle two" aria-hidden="true">✧</span>
+      <span class="heart-sparkle three" aria-hidden="true">✦</span>
+
+      <svg class="heart-emoji" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="heart-gradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FF738A" />
+            <stop offset="55%" stop-color="#F8325F" />
+            <stop offset="100%" stop-color="#BD174C" />
+          </linearGradient>
+          <clipPath id="heart-clip">
+            <path
+              d="M120 216C96 196 21 143 21 84c0-32 23-54 52-54 21 0 37 11 47 28 10-17 26-28 47-28 29 0 52 22 52 54 0 59-75 112-99 132Z" />
+          </clipPath>
+        </defs>
+        <path
+          d="M120 216C96 196 21 143 21 84c0-32 23-54 52-54 21 0 37 11 47 28 10-17 26-28 47-28 29 0 52 22 52 54 0 59-75 112-99 132Z"
+          fill="url(#heart-gradient)" stroke="#AD1448" stroke-width="3" />
+        <path d="M42 77c5-20 18-29 34-29" fill="none" stroke="white" stroke-opacity=".55" stroke-width="8"
+          stroke-linecap="round" />
+        <g clip-path="url(#heart-clip)" transform="rotate(-12 120 120)">
+          <rect x="9" y="110" width="224" height="45" rx="3" fill="#2E2441" />
+          <rect x="9" y="117" width="224" height="31" fill="#FFF5E8" />
+          <path d="M52 117v31m45-31v31m45-31v31m45-31v31" stroke="#2E2441" stroke-width="5" />
+          <path d="M20 122h12m33 0h12m33 0h12m33 0h12m33 0h12M20 143h12m33 0h12m33 0h12m33 0h12m33 0h12"
+            stroke="#2E2441" stroke-width="4" />
+        </g>
+        <path d="m120 78 5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1Z" fill="#FFF4C6" />
+      </svg>
+      <div class="heart-shadow" aria-hidden="true"></div>
+    </div>
+
+    <button id="animation-toggle" class="control-btn" type="button">
+      <span id="btn-icon" aria-hidden="true">
+        <!-- Pause Icon -->
+        <svg viewBox="0 0 24 24">
+          <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+          <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+        </svg>
+      </span>
+      <span id="toggle-label" aria-live="polite" aria-atomic="true">Pause animation</span>
+    </button>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; Ruqyah.io &bull; Standalone Component</span>
+    <nav aria-label="Footer links">
+      <a href="privacy.html">Privacy</a>
+      <a href="rss.xml">RSS</a>
+      <a href="end.html">The End</a>
+    </nav>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('animation-toggle');
+      const label = document.getElementById('toggle-label');
+      const iconSpan = document.getElementById('btn-icon');
+      const app = document.getElementById('emoji-app');
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const pauseIconSvg = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>';
+      const playIconSvg = '<svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>';
+
+      function setPaused(isPaused) {
+        app.classList.toggle('paused', isPaused);
+        app.classList.toggle('motion-enabled', reduceMotion && !isPaused);
+        label.textContent = isPaused ? 'Play animation' : 'Pause animation';
+        iconSpan.innerHTML = isPaused ? playIconSvg : pauseIconSvg;
+      }
+
+      if (reduceMotion) setPaused(true);
+
+      toggle.addEventListener('click', function () {
+        setPaused(!app.classList.contains('paused'));
+      });
+    })();
+  </script>
+</body>
+
+</html>

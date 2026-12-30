@@ -1,0 +1,26 @@
+.freebuff/
+.DS_Store
+Thumbs.db
+
+.workbuddy-ai/
+.workflow-kit/
+.playwright-mcp/
+
+node_modules/
+
+# Heavy media is uploaded to Cloudflare R2 instead of being added to GitHub.
+# Existing tracked files stay tracked until `npm run r2:untrack` is run.
+assets/videos/
+assets/allah-background-videos/
+assets/audio/
+assets/pdf/
+
+# Local storage credentials. Never commit these files.
+.env.r2
+.env.r2-2
+.env.b2
+.env.e2
+.env.imagekit
+.env.dbbyte
+.env.sia
+.env*.local

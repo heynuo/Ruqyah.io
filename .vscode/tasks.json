@@ -1,0 +1,152 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "R2: Preview media upload",
+      "type": "shell",
+      "command": "npm run r2:upload -- --dry-run",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "R2: Upload heavy media",
+      "type": "shell",
+      "command": "npm run r2:upload",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "R2: Stop tracking uploaded media",
+      "type": "shell",
+      "command": "npm run r2:untrack",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "IDrive e2: Preview media sync",
+      "type": "shell",
+      "command": "npm run e2:sync -- --dry-run",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "IDrive e2: Sync media files",
+      "type": "shell",
+      "command": "npm run e2:sync",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "IDrive e2: List bucket files",
+      "type": "shell",
+      "command": "npm run e2:sync -- --list",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "IDrive e2: Sync Milan (eu-south-1)",
+      "type": "shell",
+      "command": "npm run e2:sync:milan",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "IDrive e2: Sync Frankfurt (eu-central-2)",
+      "type": "shell",
+      "command": "npm run e2:sync:frankfurt",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "IDrive e2: Sync London (eu-west-3)",
+      "type": "shell",
+      "command": "npm run e2:sync:london",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "IDrive e2: Sync All Regions",
+      "type": "shell",
+      "command": "npm run e2:sync:all",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "ImageKit: Preview media sync",
+      "type": "shell",
+      "command": "npm run imagekit:sync -- --dry-run",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "ImageKit: Sync media files",
+      "type": "shell",
+      "command": "npm run imagekit:sync",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "ImageKit: List files",
+      "type": "shell",
+      "command": "npm run imagekit:sync -- --list",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "ImageKit: Sync Account 2 (6vyidckdo)",
+      "type": "shell",
+      "command": "npm run imagekit:sync:2",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "ImageKit: Sync Account 3 (wwj3gmj12)",
+      "type": "shell",
+      "command": "npm run imagekit:sync:3",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "ImageKit: Sync Account 4 (ofapqtlnv)",
+      "type": "shell",
+      "command": "npm run imagekit:sync:4",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "ImageKit: Sync Account 5 (dzq4rl4uto)",
+      "type": "shell",
+      "command": "npm run imagekit:sync:5",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "ImageKit: Sync Account 6 (yykzeurhf)",
+      "type": "shell",
+      "command": "npm run imagekit:sync:6",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "ImageKit: Sync Account 7 (pg7oyq2kd)",
+      "type": "shell",
+      "command": "npm run imagekit:sync:7",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "ImageKit: Sync Account 8 (bs7xykshf)",
+      "type": "shell",
+      "command": "npm run imagekit:sync:8",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "ImageKit: Sync All Accounts",
+      "type": "shell",
+      "command": "npm run imagekit:sync:all",
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}

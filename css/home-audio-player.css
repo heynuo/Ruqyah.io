@@ -1,0 +1,250 @@
+/* Home dock: larger seek/volume targets without enlarging their visible tracks. */
+@media (min-width: 768px) {
+  #audio-player-bar #player-scrub-bar {
+    min-height: 24px;
+  }
+
+  #audio-player-bar #volume-track {
+    position: relative;
+    height: 24px;
+    overflow: visible;
+    background: transparent;
+  }
+
+  #audio-player-bar #volume-track::before {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 50%;
+    height: 5px;
+    border-radius: 999px;
+    background: rgb(var(--color-surface-container));
+    content: "";
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  #audio-player-bar #volume-bar {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 50%;
+    height: 5px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  #audio-player-bar #player-repeat-btn,
+  #audio-player-bar #audio-mute-btn {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  #audio-player-bar #player-time-curr,
+  #audio-player-bar #player-time-total {
+    min-width: 2.9em;
+    font-size: 0.6875rem;
+  }
+}
+
+#audio-player-bar #player-settings-toggle[aria-expanded="true"] {
+  color: rgb(var(--color-primary));
+  background: rgb(var(--color-primary) / 0.09);
+  box-shadow: inset 0 0 0 1px rgb(var(--color-primary) / 0.18);
+}
+
+#audio-player-bar #audio-mute-btn[aria-pressed="true"] {
+  color: rgb(var(--color-primary));
+  background: rgb(var(--color-primary) / 0.08);
+}
+
+@media (hover: hover) {
+  #audio-player-bar #player-settings-toggle[aria-expanded="true"]:hover,
+  #audio-player-bar #audio-mute-btn[aria-pressed="true"]:hover {
+    background: rgb(var(--color-primary) / 0.14);
+  }
+}
+
+@media (forced-colors: active) {
+  #audio-player-bar #volume-track::before {
+    background: CanvasText;
+  }
+
+  #audio-player-bar #volume-bar {
+    background: Highlight;
+  }
+}
+
+/* A themed, keyboard-operable replacement for the OS-native reciter menu. */
+.player-reciter-control {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+#player-reciter-trigger[hidden] {
+  display: none !important;
+}
+
+.player-reciter-trigger {
+  display: inline-flex;
+  width: 8.25rem;
+  min-width: 8.25rem;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.6rem;
+  border: 1px solid rgb(var(--color-border-subtle));
+  border-radius: 0.5rem;
+  background: rgb(var(--color-surface));
+  color: rgb(var(--color-on-surface));
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 160ms ease-out, background-color 160ms ease-out, color 160ms ease-out;
+}
+
+.player-reciter-trigger > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-reciter-trigger:focus-visible {
+  outline: 2px solid rgb(var(--color-primary));
+  outline-offset: 2px;
+}
+
+.player-reciter-trigger[aria-expanded="true"] {
+  border-color: rgb(var(--color-primary) / 0.48);
+  background: rgb(var(--color-primary) / 0.06);
+  color: rgb(var(--color-primary));
+}
+
+.player-reciter-chevron {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: 0 0 auto;
+  color: rgb(var(--color-on-surface-variant));
+  transition: transform 160ms ease-out, color 160ms ease-out;
+}
+
+.player-reciter-trigger[aria-expanded="true"] .player-reciter-chevron {
+  color: rgb(var(--color-primary));
+  transform: rotate(180deg);
+}
+
+.player-reciter-popover {
+  position: absolute;
+  z-index: 120;
+  inset-inline-start: 0;
+  bottom: calc(100% + 0.5rem);
+  width: min(15rem, calc(100vw - 1.5rem));
+  padding: 0.35rem;
+  border: 1px solid rgb(var(--color-border-subtle));
+  border-radius: 0.8rem;
+  background: rgb(var(--color-surface));
+  box-shadow:
+    0 12px 32px rgb(var(--shadow-rgb) / 0.18),
+    0 1px 2px rgb(var(--shadow-rgb) / 0.06);
+}
+
+.player-reciter-list {
+  max-height: min(18rem, calc(100dvh - 7rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.player-reciter-option {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.5rem;
+  color: rgb(var(--color-on-surface-variant));
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.player-reciter-option::before {
+  width: 0.45rem;
+  height: 0.45rem;
+  flex: 0 0 auto;
+  border: 1px solid rgb(var(--color-outline-variant));
+  border-radius: 50%;
+  content: "";
+}
+
+.player-reciter-option[aria-selected="true"] {
+  color: rgb(var(--color-primary));
+  font-weight: 700;
+}
+
+.player-reciter-option[aria-selected="true"]::before {
+  border-color: rgb(var(--color-primary));
+  background: rgb(var(--color-primary));
+  box-shadow: 0 0 0 3px rgb(var(--color-primary) / 0.12);
+}
+
+.player-reciter-option[data-active="true"] {
+  background: rgb(var(--color-primary) / 0.08);
+  color: rgb(var(--color-primary));
+}
+
+@media (max-width: 1279px) {
+  .player-reciter-trigger {
+    min-height: 44px;
+  }
+
+  .player-reciter-option {
+    min-height: 44px;
+  }
+}
+
+@media (hover: hover) {
+  .player-reciter-trigger:hover {
+    border-color: rgb(var(--color-primary) / 0.38);
+    background: rgb(var(--color-surface-container-low));
+  }
+
+  .player-reciter-option:hover {
+    background: rgb(var(--color-primary) / 0.06);
+    color: rgb(var(--color-primary));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-reciter-trigger,
+  .player-reciter-chevron {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .player-reciter-trigger,
+  .player-reciter-popover {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .player-reciter-trigger:focus-visible,
+  .player-reciter-option[data-active="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+
+  .player-reciter-option[aria-selected="true"]::before {
+    background: Highlight;
+  }
+}
